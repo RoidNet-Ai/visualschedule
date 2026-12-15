@@ -327,7 +327,7 @@ class _ShellState extends ConsumerState<Shell> {
           IconButton(
             tooltip: l.settings,
             icon: const Icon(Icons.settings_outlined),
-            onPressed: () => setState(() => _tab = 3),
+            onPressed: () => setState(() => _tab = 4),
           ),
         ],
       ),
@@ -344,6 +344,7 @@ class _ShellState extends ConsumerState<Shell> {
             RoutinesTab(library: data),
             FirstThenTab(library: data),
             CardsTab(library: data),
+            const SettingsTab(),
           ],
         ),
       ),
@@ -352,7 +353,9 @@ class _ShellState extends ConsumerState<Shell> {
         children: [
           const BannerAdBar(),
           NavigationBar(
-            selectedIndex: _tab,
+            // Settings is opened from the app bar and has no destination of
+            // its own, so the bar keeps a valid index while it is showing.
+            selectedIndex: _tab < 4 ? _tab : 0,
             onDestinationSelected: (i) => setState(() => _tab = i),
             destinations: [
               NavigationDestination(
@@ -948,9 +951,28 @@ class _FirstThenTabState extends ConsumerState<FirstThenTab> {
               leading: Icon(
                 cardIcon(widget.library.card(saved.first)?.icon ?? 'star'),
               ),
-              title: Text(
-                '${widget.library.card(saved.first)?.label(locale) ?? ''} → '
-                '${widget.library.card(saved.then)?.label(locale) ?? ''}',
+              title: Row(
+                children: [
+                  Flexible(
+                    child: Text(
+                      widget.library.card(saved.first)?.label(locale) ?? '',
+                    ),
+                  ),
+                  // An icon rather than an arrow character: the arrow glyph is
+                  // not in every font the app ships with.
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    child: Transform.flip(
+                      flipX: Directionality.of(context) == TextDirection.rtl,
+                      child: const Icon(Icons.arrow_forward, size: 18),
+                    ),
+                  ),
+                  Flexible(
+                    child: Text(
+                      widget.library.card(saved.then)?.label(locale) ?? '',
+                    ),
+                  ),
+                ],
               ),
               trailing: IconButton(
                 icon: const Icon(Icons.close),

@@ -1,0 +1,147 @@
+import 'dart:io';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:visualschedule/l10n/app_localizations.dart';
+import 'package:visualschedule/main.dart';
+import 'package:visualschedule/schedule.dart';
+import 'package:visualschedule/ui_shared.dart';
+
+/// Renders the app's own screens through its real widget tree and writes them
+/// as PNGs. The store art places these files inside its frames, so a frame can
+/// never show a picture of the app that the app does not actually draw.
+///
+/// Run with: flutter test --update-goldens test/capture_test.dart
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUpAll(() async {
+    await _loadFont('NotoLatin', ['NotoSans-Regular.ttf', 'NotoSans-Bold.ttf']);
+    await _loadFont('Almarai', [
+      'Almarai-Regular.ttf',
+      'Almarai-Bold.ttf',
+      'Almarai-ExtraBold.ttf',
+    ]);
+    await _loadFont('MaterialIcons', ['MaterialIcons-Regular.otf']);
+  });
+
+  for (final locale in ['en', 'ar']) {
+    testWidgets('captures the app screens in $locale', (tester) async {
+      tester.view.physicalSize = const Size(1320, 3000);
+      tester.view.devicePixelRatio = 3.0;
+      addTearDown(tester.view.reset);
+
+      final library = await Library.load(_FileBundle());
+      final seed = BoardState(
+        childName: 'Adam',
+        onboarded: true,
+        routineId: library.routines.first.id,
+        done: {
+          0: {for (final step in library.routines.first.steps.take(3)) step},
+        },
+        favourites: {library.cards.first.id},
+        boards: library.firstThen.take(6).toList(),
+        streak: 5,
+        lastDay: 0,
+      );
+
+      final shots = <(String, Widget)>[
+        ('today', const Shell(tab: 0)),
+        ('routines', const Shell(tab: 1)),
+        ('firstthen', const Shell(tab: 2)),
+        ('cards', const Shell(tab: 3)),
+        ('settings', const Shell(tab: 4)),
+        ('detail', RoutinePage(id: library.routines.first.id)),
+      ];
+
+      for (final (name, screen) in shots) {
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              boardProvider.overrideWith(() => _Seeded(seed)),
+              languageProvider.overrideWith(() => _FixedLanguage(locale)),
+              libraryProvider.overrideWith((ref) async => library),
+            ],
+            // A fresh key per shot, so each screen builds its own State
+            // instead of the previous shot's Shell being reused.
+            child: _Frame(
+              key: ValueKey('${name}_$locale'),
+              locale: locale,
+              child: screen,
+            ),
+          ),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 50));
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile('goldens/${name}_$locale.png'),
+        );
+      }
+
+      // Tear the tree down and let the ads SDK's init timeout expire, so no
+      // timer outlives the test.
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(seconds: 30));
+    });
+  }
+}
+
+class _Seeded extends BoardNotifier {
+  _Seeded(this.seed);
+  final BoardState seed;
+  @override
+  BoardState build() => seed;
+}
+
+class _FixedLanguage extends AppLanguage {
+  _FixedLanguage(this.code);
+  final String code;
+  @override
+  String build() => code;
+}
+
+class _Frame extends StatelessWidget {
+  const _Frame({super.key, required this.locale, required this.child});
+  final String locale;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+    debugShowCheckedModeBanner: false,
+    locale: Locale(locale),
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    theme: buildTheme(Brightness.light, arabic: locale == 'ar'),
+    home: child,
+  );
+}
+
+/// Reads the app's own asset JSON from the package directory. `rootBundle`
+/// never answers inside `flutter test`, and the data is the same file.
+class _FileBundle extends CachingAssetBundle {
+  @override
+  Future<ByteData> load(String key) async =>
+      ByteData.sublistView(File(key).readAsBytesSync());
+
+  // Overridden because the inherited loadString hands large assets to an
+  // isolate, and an isolate's result never arrives inside the fake-async
+  // zone a widget test runs in.
+  @override
+  Future<String> loadString(String key, {bool cache = true}) async =>
+      File(key).readAsStringSync();
+}
+
+Future<void> _loadFont(String family, List<String> files) async {
+  final loader = FontLoader(family);
+  for (final file in files) {
+    final path = 'assets/fonts/$file';
+    if (!File(path).existsSync()) continue;
+    loader.addFont(
+      Future.value(ByteData.sublistView(File(path).readAsBytesSync())),
+    );
+  }
+  await loader.load();
+}
