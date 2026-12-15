@@ -1,0 +1,185 @@
+name: Android QA
+
+on:
+  workflow_dispatch:
+    inputs:
+      emulator:
+        description: 'Unused: the emulator job now runs on every dispatch. Kept so dispatch commands that pass it keep working.'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-qa-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FLUTTER_VERSION: '3.50.3'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Set up Flutter and Android
+        run: |
+          echo "JAVA_HOME=${JAVA_HOME_21_X64}" >> "$GITHUB_ENV"
+          echo "${JAVA_HOME_21_X64}/bin" >> "$GITHUB_PATH"
+          git clone --quiet --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "FLUTTER_ROOT=$RUNNER_TEMP/flutter" >> "$GITHUB_ENV"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-36' 'build-tools;36.0.0'
+      - name: Analyze, test and compile an Android debug APK
+        run: |
+          flutter --version
+          flutter pub get
+          flutter analyze
+          flutter test
+          if ! flutter build apk --debug --target-platform android-arm64; then
+            echo "first attempt failed, waiting 30s, then running it once more"
+            sleep 30
+            echo "attempt 2 of 2, retry after a failed first attempt, not a clean build"
+            flutter build apk --debug --target-platform android-arm64
+          fi
+
+      - name: Fleet rules guard (Latin digits, no visible phone, WhatsApp text)
+        run: python3 tools/rules_guard.py
+      - name: Locale content gate
+        run: python3 tools/l10n_content_gate.py
+  emulator:
+    # Every dispatch boots a device. This job used to be gated behind an input, so a
+    # plain dispatch went green while nothing ran, which is worse than no dispatch.
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: emulator-${{ github.ref }}
+      cancel-in-progress: true
+    env:
+      FLUTTER_VERSION: '3.50.3'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Cache the Gradle artifacts
+        # A refused artifact mirror (429 from repo.maven.apache.org) killed two
+        # emulator runs on 2026-12-13 before the build even started. With the
+        # caches and the wrapper on disk a repeat run resolves from disk instead
+        # of asking the mirror again.
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('android/**/*.gradle*', 'android/**/gradle-wrapper.properties', 'android/**/libs.versions.toml') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Set up Flutter and Android
+        run: |
+          echo "JAVA_HOME=${JAVA_HOME_21_X64}" >> "$GITHUB_ENV"
+          echo "${JAVA_HOME_21_X64}/bin" >> "$GITHUB_PATH"
+          git clone --quiet --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "FLUTTER_ROOT=$RUNNER_TEMP/flutter" >> "$GITHUB_ENV"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          echo "$ANDROID_HOME/emulator" >> "$GITHUB_PATH"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-36' \
+            'build-tools;36.0.0' 'platform-tools' 'emulator' \
+            'system-images;android-34;google_apis;x86_64'
+      - name: Boot the emulator
+        run: |
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd \
+            -n qa -k 'system-images;android-34;google_apis;x86_64' --force
+          # A bare avdmanager AVD boots at 320dp, which is not a phone anyone holds.
+          cfg="$ANDROID_AVD_HOME/qa.avd/config.ini"
+          sed -i '/^hw\.lcd/d' "$cfg"
+          printf 'hw.lcd.width=1080\nhw.lcd.height=2400\nhw.lcd.density=420\n' >> "$cfg"
+          grep -E '^hw\.lcd' "$cfg"
+          "$ANDROID_HOME/emulator/emulator" -list-avds
+          "$ANDROID_HOME/emulator/emulator" -avd qa -no-window -no-audio -no-boot-anim \
+            -no-snapshot -gpu swiftshader_indirect -accel on > /tmp/emulator.log 2>&1 &
+          for i in $(seq 1 60); do
+            if adb devices | grep -q 'emulator-'; then
+              echo "device visible after $((i * 3))s"
+              break
+            fi
+            sleep 3
+          done
+          adb wait-for-device
+          booted=no
+          for i in $(seq 1 90); do
+            if [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; then
+              echo "emulator booted after $((i * 2))s"
+              booted=yes
+              break
+            fi
+            sleep 2
+          done
+          if [ "$booted" != "yes" ]; then
+            echo '--- emulator log ---'
+            tail -60 /tmp/emulator.log
+            exit 1
+          fi
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+          # The crosshair overlay lands in the screenshots and is not the app.
+          adb shell settings put system pointer_location 0
+          adb shell settings put system show_touches 0
+      - name: Walk the app and capture real screenshots
+        run: |
+          flutter pub get
+          mkdir -p screenshots-display
+          # Photograph the phone's own screen while the walk runs: this is the only
+          # way the status bar and navigation bar are in the evidence, and the app
+          # under test is the app on screen.
+          ( i=0; while [ $i -lt 150 ]; do
+              i=$((i + 1))
+              adb exec-out screencap -p > "screenshots-display/display-$i.png" 2>/dev/null || true
+              sleep 2
+            done ) &
+          capture=$!
+          # The walk itself, with the one retry a refused artifact mirror earns,
+          # lives in tools/walk_emulator.sh: a script can be run against stub
+          # commands and watched failing, a workflow line cannot.
+          walk_status=0
+          bash tools/walk_emulator.sh || walk_status=$?
+          kill "$capture" 2>/dev/null || true
+          # Keep a spread of frames, not a hundred near-identical ones.
+          ls screenshots-display | head -3
+          exit "$walk_status"
+      # The frames above come from inside the app and carry no system bars. The
+      # ones in screenshots-display are the phone's own screen, so the bars are
+      # there and their contrast can be checked.
+      - name: Check the frames are screens and not a splash
+        if: always()
+        # A capture that never left the launch screen looks like evidence and is
+        # not, so this holds the app frames over a size floor and holds that the
+        # phone's own frames are not all identical to the launch frame.
+        run: bash tools/check_frames.sh screenshots screenshots-display
+      - name: Upload the screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: emulator-screenshots
+          path: screenshots/
+          if-no-files-found: error
+      - name: Upload the whole-display frames
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: emulator-display
+          path: screenshots-display/
+          if-no-files-found: error

@@ -1,0 +1,2386 @@
+{
+ "categories": [
+  {
+   "id": "morning"
+  },
+  {
+   "id": "hygiene"
+  },
+  {
+   "id": "dressing"
+  },
+  {
+   "id": "meals"
+  },
+  {
+   "id": "school"
+  },
+  {
+   "id": "homework"
+  },
+  {
+   "id": "play"
+  },
+  {
+   "id": "tidy"
+  },
+  {
+   "id": "bedtime"
+  },
+  {
+   "id": "outings"
+  },
+  {
+   "id": "health"
+  },
+  {
+   "id": "feelings"
+  },
+  {
+   "id": "special"
+  },
+  {
+   "id": "family"
+  }
+ ],
+ "cards": [
+  {
+   "id": "c001",
+   "cat": "morning",
+   "icon": "wake",
+   "en": "Wake up",
+   "ar": "أصحى"
+  },
+  {
+   "id": "c002",
+   "cat": "morning",
+   "icon": "wake",
+   "en": "Turn off the alarm",
+   "ar": "أطفئ المنبه"
+  },
+  {
+   "id": "c003",
+   "cat": "morning",
+   "icon": "sun",
+   "en": "Open the curtains",
+   "ar": "أفتح الستارة"
+  },
+  {
+   "id": "c004",
+   "cat": "morning",
+   "icon": "bed",
+   "en": "Make the bed",
+   "ar": "أرتب السرير"
+  },
+  {
+   "id": "c005",
+   "cat": "morning",
+   "icon": "water",
+   "en": "Drink water",
+   "ar": "أشرب ماء"
+  },
+  {
+   "id": "c006",
+   "cat": "morning",
+   "icon": "shirt",
+   "en": "Get dressed",
+   "ar": "ألبس"
+  },
+  {
+   "id": "c007",
+   "cat": "morning",
+   "icon": "shirt",
+   "en": "Take off pyjamas",
+   "ar": "أخلع البيجاما"
+  },
+  {
+   "id": "c008",
+   "cat": "morning",
+   "icon": "basket",
+   "en": "Put clothes in the basket",
+   "ar": "أضع الملابس في السلة"
+  },
+  {
+   "id": "c009",
+   "cat": "morning",
+   "icon": "teeth",
+   "en": "Brush teeth",
+   "ar": "أنظف أسناني"
+  },
+  {
+   "id": "c010",
+   "cat": "morning",
+   "icon": "brush",
+   "en": "Brush hair",
+   "ar": "أمشط شعري"
+  },
+  {
+   "id": "c011",
+   "cat": "morning",
+   "icon": "water",
+   "en": "Wash face",
+   "ar": "أغسل وجهي"
+  },
+  {
+   "id": "c012",
+   "cat": "morning",
+   "icon": "sock",
+   "en": "Put on socks",
+   "ar": "ألبس الجوارب"
+  },
+  {
+   "id": "c013",
+   "cat": "morning",
+   "icon": "shoe",
+   "en": "Put on shoes",
+   "ar": "ألبس الحذاء"
+  },
+  {
+   "id": "c014",
+   "cat": "morning",
+   "icon": "bag",
+   "en": "Pack the bag",
+   "ar": "أجهز الحقيبة"
+  },
+  {
+   "id": "c015",
+   "cat": "morning",
+   "icon": "food",
+   "en": "Eat breakfast",
+   "ar": "آكل الفطور"
+  },
+  {
+   "id": "c016",
+   "cat": "morning",
+   "icon": "pill",
+   "en": "Take vitamins",
+   "ar": "آخذ الفيتامين"
+  },
+  {
+   "id": "c017",
+   "cat": "morning",
+   "icon": "hand",
+   "en": "Say goodbye",
+   "ar": "أودّع"
+  },
+  {
+   "id": "c018",
+   "cat": "morning",
+   "icon": "coat",
+   "en": "Put on the coat",
+   "ar": "ألبس المعطف"
+  },
+  {
+   "id": "c019",
+   "cat": "morning",
+   "icon": "sun",
+   "en": "Check the weather",
+   "ar": "أشوف الجو"
+  },
+  {
+   "id": "c020",
+   "cat": "morning",
+   "icon": "pet",
+   "en": "Feed the pet",
+   "ar": "أطعم الحيوان"
+  },
+  {
+   "id": "c021",
+   "cat": "morning",
+   "icon": "plant",
+   "en": "Water the plant",
+   "ar": "أسقي النبتة"
+  },
+  {
+   "id": "c022",
+   "cat": "morning",
+   "icon": "tidy",
+   "en": "Tidy the room",
+   "ar": "أرتب الغرفة"
+  },
+  {
+   "id": "c023",
+   "cat": "morning",
+   "icon": "plate",
+   "en": "Set the table",
+   "ar": "أجهز الطاولة"
+  },
+  {
+   "id": "c024",
+   "cat": "morning",
+   "icon": "sun",
+   "en": "Sun cream on",
+   "ar": "أضع واقي الشمس"
+  },
+  {
+   "id": "c025",
+   "cat": "morning",
+   "icon": "hat",
+   "en": "Put on the hat",
+   "ar": "ألبس القبعة"
+  },
+  {
+   "id": "c026",
+   "cat": "morning",
+   "icon": "key",
+   "en": "Take the keys",
+   "ar": "آخذ المفاتيح"
+  },
+  {
+   "id": "c027",
+   "cat": "hygiene",
+   "icon": "hands",
+   "en": "Wash hands",
+   "ar": "أغسل يدي"
+  },
+  {
+   "id": "c028",
+   "cat": "hygiene",
+   "icon": "soap",
+   "en": "Use soap",
+   "ar": "أستخدم الصابون"
+  },
+  {
+   "id": "c029",
+   "cat": "hygiene",
+   "icon": "towel",
+   "en": "Dry hands",
+   "ar": "أجفف يدي"
+  },
+  {
+   "id": "c030",
+   "cat": "hygiene",
+   "icon": "toilet",
+   "en": "Go to the toilet",
+   "ar": "أدخل الحمام"
+  },
+  {
+   "id": "c031",
+   "cat": "hygiene",
+   "icon": "toilet",
+   "en": "Wipe",
+   "ar": "أنظف نفسي"
+  },
+  {
+   "id": "c032",
+   "cat": "hygiene",
+   "icon": "toilet",
+   "en": "Flush",
+   "ar": "أسحب السيفون"
+  },
+  {
+   "id": "c033",
+   "cat": "hygiene",
+   "icon": "bath",
+   "en": "Take a bath",
+   "ar": "أستحم"
+  },
+  {
+   "id": "c034",
+   "cat": "hygiene",
+   "icon": "bath",
+   "en": "Wash hair",
+   "ar": "أغسل شعري"
+  },
+  {
+   "id": "c035",
+   "cat": "hygiene",
+   "icon": "soap",
+   "en": "Use shampoo",
+   "ar": "أستخدم الشامبو"
+  },
+  {
+   "id": "c036",
+   "cat": "hygiene",
+   "icon": "water",
+   "en": "Rinse",
+   "ar": "أشطف"
+  },
+  {
+   "id": "c037",
+   "cat": "hygiene",
+   "icon": "towel",
+   "en": "Dry with a towel",
+   "ar": "أنشف بالمنشفة"
+  },
+  {
+   "id": "c038",
+   "cat": "hygiene",
+   "icon": "lotion",
+   "en": "Put on lotion",
+   "ar": "أضع الكريم"
+  },
+  {
+   "id": "c039",
+   "cat": "hygiene",
+   "icon": "nail",
+   "en": "Cut nails",
+   "ar": "أقصر أظافري"
+  },
+  {
+   "id": "c040",
+   "cat": "hygiene",
+   "icon": "tissue",
+   "en": "Blow the nose",
+   "ar": "أمخط أنفي"
+  },
+  {
+   "id": "c041",
+   "cat": "hygiene",
+   "icon": "teeth",
+   "en": "Brush teeth morning",
+   "ar": "أنظف أسناني صباحاً"
+  },
+  {
+   "id": "c042",
+   "cat": "hygiene",
+   "icon": "teeth",
+   "en": "Brush teeth night",
+   "ar": "أنظف أسناني ليلاً"
+  },
+  {
+   "id": "c043",
+   "cat": "hygiene",
+   "icon": "teeth",
+   "en": "Use floss",
+   "ar": "أستخدم الخيط"
+  },
+  {
+   "id": "c044",
+   "cat": "hygiene",
+   "icon": "cup",
+   "en": "Mouthwash",
+   "ar": "غرغرة"
+  },
+  {
+   "id": "c045",
+   "cat": "hygiene",
+   "icon": "brush",
+   "en": "Comb hair",
+   "ar": "أسرّح شعري"
+  },
+  {
+   "id": "c046",
+   "cat": "hygiene",
+   "icon": "spray",
+   "en": "Put on deodorant",
+   "ar": "أضع المزيل"
+  },
+  {
+   "id": "c047",
+   "cat": "hygiene",
+   "icon": "water",
+   "en": "Wash the face",
+   "ar": "أغسل وجهي"
+  },
+  {
+   "id": "c048",
+   "cat": "hygiene",
+   "icon": "ear",
+   "en": "Clean ears",
+   "ar": "أنظف أذني"
+  },
+  {
+   "id": "c049",
+   "cat": "hygiene",
+   "icon": "shirt",
+   "en": "Change underwear",
+   "ar": "أغيّر الملابس الداخلية"
+  },
+  {
+   "id": "c050",
+   "cat": "hygiene",
+   "icon": "nail",
+   "en": "Trim nails toes",
+   "ar": "أقصر أظافر قدمي"
+  },
+  {
+   "id": "c051",
+   "cat": "hygiene",
+   "icon": "lotion",
+   "en": "Hand cream",
+   "ar": "كريم اليدين"
+  },
+  {
+   "id": "c052",
+   "cat": "hygiene",
+   "icon": "hands",
+   "en": "Wash after toilet",
+   "ar": "أغسل يدي بعد الحمام"
+  },
+  {
+   "id": "c053",
+   "cat": "dressing",
+   "icon": "shirt",
+   "en": "Underwear",
+   "ar": "الملابس الداخلية"
+  },
+  {
+   "id": "c054",
+   "cat": "dressing",
+   "icon": "shirt",
+   "en": "T-shirt",
+   "ar": "تي شيرت"
+  },
+  {
+   "id": "c055",
+   "cat": "dressing",
+   "icon": "trousers",
+   "en": "Trousers",
+   "ar": "بنطال"
+  },
+  {
+   "id": "c056",
+   "cat": "dressing",
+   "icon": "trousers",
+   "en": "Skirt",
+   "ar": "تنورة"
+  },
+  {
+   "id": "c057",
+   "cat": "dressing",
+   "icon": "dress",
+   "en": "Dress",
+   "ar": "فستان"
+  },
+  {
+   "id": "c058",
+   "cat": "dressing",
+   "icon": "coat",
+   "en": "Sweater",
+   "ar": "كنزة"
+  },
+  {
+   "id": "c059",
+   "cat": "dressing",
+   "icon": "coat",
+   "en": "Jacket",
+   "ar": "جاكيت"
+  },
+  {
+   "id": "c060",
+   "cat": "dressing",
+   "icon": "sock",
+   "en": "Socks",
+   "ar": "جوارب"
+  },
+  {
+   "id": "c061",
+   "cat": "dressing",
+   "icon": "shoe",
+   "en": "Shoes",
+   "ar": "حذاء"
+  },
+  {
+   "id": "c062",
+   "cat": "dressing",
+   "icon": "shoe",
+   "en": "Slippers",
+   "ar": "شبشب"
+  },
+  {
+   "id": "c063",
+   "cat": "dressing",
+   "icon": "shoe",
+   "en": "Boots",
+   "ar": "بوت"
+  },
+  {
+   "id": "c064",
+   "cat": "dressing",
+   "icon": "bed",
+   "en": "Pyjamas",
+   "ar": "بيجاما"
+  },
+  {
+   "id": "c065",
+   "cat": "dressing",
+   "icon": "hat",
+   "en": "Hat",
+   "ar": "قبعة"
+  },
+  {
+   "id": "c066",
+   "cat": "dressing",
+   "icon": "scarf",
+   "en": "Scarf",
+   "ar": "وشاح"
+  },
+  {
+   "id": "c067",
+   "cat": "dressing",
+   "icon": "glove",
+   "en": "Gloves",
+   "ar": "قفازات"
+  },
+  {
+   "id": "c068",
+   "cat": "dressing",
+   "icon": "coat",
+   "en": "Raincoat",
+   "ar": "معطف مطر"
+  },
+  {
+   "id": "c069",
+   "cat": "dressing",
+   "icon": "water",
+   "en": "Swimsuit",
+   "ar": "لبس السباحة"
+  },
+  {
+   "id": "c070",
+   "cat": "dressing",
+   "icon": "shirt",
+   "en": "Uniform",
+   "ar": "الزي المدرسي"
+  },
+  {
+   "id": "c071",
+   "cat": "dressing",
+   "icon": "belt",
+   "en": "Belt",
+   "ar": "حزام"
+  },
+  {
+   "id": "c072",
+   "cat": "dressing",
+   "icon": "clock",
+   "en": "Watch",
+   "ar": "ساعة"
+  },
+  {
+   "id": "c073",
+   "cat": "dressing",
+   "icon": "bag",
+   "en": "Backpack",
+   "ar": "حقيبة الظهر"
+  },
+  {
+   "id": "c074",
+   "cat": "dressing",
+   "icon": "bag",
+   "en": "Sports bag",
+   "ar": "حقيبة الرياضة"
+  },
+  {
+   "id": "c075",
+   "cat": "dressing",
+   "icon": "glasses",
+   "en": "Sunglasses",
+   "ar": "نظارة شمسية"
+  },
+  {
+   "id": "c076",
+   "cat": "dressing",
+   "icon": "brush",
+   "en": "Hair clip",
+   "ar": "مشبك شعر"
+  },
+  {
+   "id": "c077",
+   "cat": "dressing",
+   "icon": "shirt",
+   "en": "Undress",
+   "ar": "أخلع ملابسي"
+  },
+  {
+   "id": "c078",
+   "cat": "dressing",
+   "icon": "basket",
+   "en": "Put clothes away",
+   "ar": "أرتب ملابسي"
+  },
+  {
+   "id": "c079",
+   "cat": "meals",
+   "icon": "food",
+   "en": "Breakfast",
+   "ar": "فطور"
+  },
+  {
+   "id": "c080",
+   "cat": "meals",
+   "icon": "food",
+   "en": "Snack",
+   "ar": "وجبة خفيفة"
+  },
+  {
+   "id": "c081",
+   "cat": "meals",
+   "icon": "food",
+   "en": "Lunch",
+   "ar": "غداء"
+  },
+  {
+   "id": "c082",
+   "cat": "meals",
+   "icon": "food",
+   "en": "Dinner",
+   "ar": "عشاء"
+  },
+  {
+   "id": "c083",
+   "cat": "meals",
+   "icon": "hands",
+   "en": "Wash hands first",
+   "ar": "أغسل يدي قبل الأكل"
+  },
+  {
+   "id": "c084",
+   "cat": "meals",
+   "icon": "table",
+   "en": "Sit at the table",
+   "ar": "أجلس على الطاولة"
+  },
+  {
+   "id": "c085",
+   "cat": "meals",
+   "icon": "shirt",
+   "en": "Put on the bib",
+   "ar": "ألبس المريلة"
+  },
+  {
+   "id": "c086",
+   "cat": "meals",
+   "icon": "spoon",
+   "en": "Use a spoon",
+   "ar": "أستخدم الملعقة"
+  },
+  {
+   "id": "c087",
+   "cat": "meals",
+   "icon": "spoon",
+   "en": "Use a fork",
+   "ar": "أستخدم الشوكة"
+  },
+  {
+   "id": "c088",
+   "cat": "meals",
+   "icon": "cup",
+   "en": "Drink milk",
+   "ar": "أشرب حليب"
+  },
+  {
+   "id": "c089",
+   "cat": "meals",
+   "icon": "food",
+   "en": "Eat vegetables",
+   "ar": "آكل الخضار"
+  },
+  {
+   "id": "c090",
+   "cat": "meals",
+   "icon": "food",
+   "en": "Try one bite",
+   "ar": "أجرب لقمة"
+  },
+  {
+   "id": "c091",
+   "cat": "meals",
+   "icon": "food",
+   "en": "Chew well",
+   "ar": "أمضغ جيداً"
+  },
+  {
+   "id": "c092",
+   "cat": "meals",
+   "icon": "hand",
+   "en": "Say all done",
+   "ar": "أقول انتهيت"
+  },
+  {
+   "id": "c093",
+   "cat": "meals",
+   "icon": "plate",
+   "en": "Clear the plate",
+   "ar": "أرفع طبقي"
+  },
+  {
+   "id": "c094",
+   "cat": "meals",
+   "icon": "towel",
+   "en": "Wipe the table",
+   "ar": "أمسح الطاولة"
+  },
+  {
+   "id": "c095",
+   "cat": "meals",
+   "icon": "hands",
+   "en": "Wash hands after",
+   "ar": "أغسل يدي بعد الأكل"
+  },
+  {
+   "id": "c096",
+   "cat": "meals",
+   "icon": "teeth",
+   "en": "Brush teeth after",
+   "ar": "أنظف أسناني بعد الأكل"
+  },
+  {
+   "id": "c097",
+   "cat": "meals",
+   "icon": "bag",
+   "en": "Pack the lunchbox",
+   "ar": "أجهز علبة الغداء"
+  },
+  {
+   "id": "c098",
+   "cat": "meals",
+   "icon": "water",
+   "en": "Fill the water bottle",
+   "ar": "أملأ قارورة الماء"
+  },
+  {
+   "id": "c099",
+   "cat": "meals",
+   "icon": "spoon",
+   "en": "Help cook",
+   "ar": "أساعد في الطبخ"
+  },
+  {
+   "id": "c100",
+   "cat": "meals",
+   "icon": "cup",
+   "en": "Pour the drink",
+   "ar": "أسكب الشراب"
+  },
+  {
+   "id": "c101",
+   "cat": "meals",
+   "icon": "plate",
+   "en": "Take the dishes",
+   "ar": "آخذ الصحون"
+  },
+  {
+   "id": "c102",
+   "cat": "school",
+   "icon": "wake",
+   "en": "Wake up early",
+   "ar": "أصحى مبكراً"
+  },
+  {
+   "id": "c103",
+   "cat": "school",
+   "icon": "book",
+   "en": "Check homework",
+   "ar": "أراجع الواجب"
+  },
+  {
+   "id": "c104",
+   "cat": "school",
+   "icon": "bus",
+   "en": "Walk to the bus",
+   "ar": "أمشي إلى الباص"
+  },
+  {
+   "id": "c105",
+   "cat": "school",
+   "icon": "bus",
+   "en": "Take the bus",
+   "ar": "أركب الباص"
+  },
+  {
+   "id": "c106",
+   "cat": "school",
+   "icon": "school",
+   "en": "Arrive at school",
+   "ar": "أوصل المدرسة"
+  },
+  {
+   "id": "c107",
+   "cat": "school",
+   "icon": "coat",
+   "en": "Hang the coat",
+   "ar": "أعلق المعطف"
+  },
+  {
+   "id": "c108",
+   "cat": "school",
+   "icon": "table",
+   "en": "Sit in class",
+   "ar": "أجلس في الصف"
+  },
+  {
+   "id": "c109",
+   "cat": "school",
+   "icon": "ear",
+   "en": "Listen to the teacher",
+   "ar": "أسمع المعلمة"
+  },
+  {
+   "id": "c110",
+   "cat": "school",
+   "icon": "hand",
+   "en": "Raise a hand",
+   "ar": "أرفع يدي"
+  },
+  {
+   "id": "c111",
+   "cat": "school",
+   "icon": "hand",
+   "en": "Ask for help",
+   "ar": "أطلب مساعدة"
+  },
+  {
+   "id": "c112",
+   "cat": "school",
+   "icon": "book",
+   "en": "Do the work",
+   "ar": "أعمل الواجب الصفي"
+  },
+  {
+   "id": "c113",
+   "cat": "school",
+   "icon": "food",
+   "en": "Eat lunch at school",
+   "ar": "آكل غدائي"
+  },
+  {
+   "id": "c114",
+   "cat": "school",
+   "icon": "ball",
+   "en": "Play at break",
+   "ar": "ألعب في الاستراحة"
+  },
+  {
+   "id": "c115",
+   "cat": "school",
+   "icon": "tidy",
+   "en": "Tidy the desk",
+   "ar": "أرتب الطاولة"
+  },
+  {
+   "id": "c116",
+   "cat": "school",
+   "icon": "bag",
+   "en": "Pack the bag home",
+   "ar": "أحزم حقيبتي"
+  },
+  {
+   "id": "c117",
+   "cat": "school",
+   "icon": "school",
+   "en": "Meet at the gate",
+   "ar": "ألتقي عند البوابة"
+  },
+  {
+   "id": "c118",
+   "cat": "school",
+   "icon": "home",
+   "en": "Come home",
+   "ar": "أعود للبيت"
+  },
+  {
+   "id": "c119",
+   "cat": "school",
+   "icon": "bag",
+   "en": "Empty the bag",
+   "ar": "أفرغ الحقيبة"
+  },
+  {
+   "id": "c120",
+   "cat": "school",
+   "icon": "paper",
+   "en": "Show the papers",
+   "ar": "أري الأوراق"
+  },
+  {
+   "id": "c121",
+   "cat": "school",
+   "icon": "book",
+   "en": "Do homework",
+   "ar": "أعمل الواجب"
+  },
+  {
+   "id": "c122",
+   "cat": "homework",
+   "icon": "food",
+   "en": "Eat a snack",
+   "ar": "آكل وجبة خفيفة"
+  },
+  {
+   "id": "c123",
+   "cat": "homework",
+   "icon": "table",
+   "en": "Set up the desk",
+   "ar": "أجهز المكتب"
+  },
+  {
+   "id": "c124",
+   "cat": "homework",
+   "icon": "tablet",
+   "en": "Turn off the tablet",
+   "ar": "أطفئ التابلت"
+  },
+  {
+   "id": "c125",
+   "cat": "homework",
+   "icon": "book",
+   "en": "Take out the book",
+   "ar": "أخرج الكتاب"
+  },
+  {
+   "id": "c126",
+   "cat": "homework",
+   "icon": "book",
+   "en": "Read the task",
+   "ar": "أقرأ المهمة"
+  },
+  {
+   "id": "c127",
+   "cat": "homework",
+   "icon": "clock",
+   "en": "Do five minutes",
+   "ar": "أعمل خمس دقائق"
+  },
+  {
+   "id": "c128",
+   "cat": "homework",
+   "icon": "rest",
+   "en": "Take a short break",
+   "ar": "أرتاح قليلاً"
+  },
+  {
+   "id": "c129",
+   "cat": "homework",
+   "icon": "book",
+   "en": "Check the work",
+   "ar": "أراجع العمل"
+  },
+  {
+   "id": "c130",
+   "cat": "homework",
+   "icon": "bag",
+   "en": "Put it in the bag",
+   "ar": "أضعها في الحقيبة"
+  },
+  {
+   "id": "c131",
+   "cat": "homework",
+   "icon": "book",
+   "en": "Read for ten minutes",
+   "ar": "أقرأ عشر دقائق"
+  },
+  {
+   "id": "c132",
+   "cat": "homework",
+   "icon": "paper",
+   "en": "Practise spelling",
+   "ar": "أتدرب على الإملاء"
+  },
+  {
+   "id": "c133",
+   "cat": "homework",
+   "icon": "paper",
+   "en": "Practise maths",
+   "ar": "أتدرب على الحساب"
+  },
+  {
+   "id": "c134",
+   "cat": "homework",
+   "icon": "paper",
+   "en": "Practise writing",
+   "ar": "أتدرب على الكتابة"
+  },
+  {
+   "id": "c135",
+   "cat": "homework",
+   "icon": "ear",
+   "en": "Practise reading aloud",
+   "ar": "أقرأ بصوت عالٍ"
+  },
+  {
+   "id": "c136",
+   "cat": "homework",
+   "icon": "book",
+   "en": "Learn one new word",
+   "ar": "أتعلم كلمة جديدة"
+  },
+  {
+   "id": "c137",
+   "cat": "homework",
+   "icon": "bag",
+   "en": "Pack the homework",
+   "ar": "أحزم الواجب"
+  },
+  {
+   "id": "c138",
+   "cat": "homework",
+   "icon": "talk",
+   "en": "Tell what you learned",
+   "ar": "أحكي ما تعلمته"
+  },
+  {
+   "id": "c139",
+   "cat": "homework",
+   "icon": "tidy",
+   "en": "Put the books away",
+   "ar": "أرتب الكتب"
+  },
+  {
+   "id": "c140",
+   "cat": "homework",
+   "icon": "paper",
+   "en": "Sharpen pencils",
+   "ar": "أسنّ الأقلام"
+  },
+  {
+   "id": "c141",
+   "cat": "homework",
+   "icon": "paper",
+   "en": "Sign the paper",
+   "ar": "أوقّع الورقة"
+  },
+  {
+   "id": "c142",
+   "cat": "homework",
+   "icon": "calendar",
+   "en": "Check the calendar",
+   "ar": "أشوف التقويم"
+  },
+  {
+   "id": "c143",
+   "cat": "homework",
+   "icon": "bag",
+   "en": "Set the bag by the door",
+   "ar": "أضع الحقيبة عند الباب"
+  },
+  {
+   "id": "c144",
+   "cat": "homework",
+   "icon": "star",
+   "en": "Say well done",
+   "ar": "أقول أحسنت"
+  },
+  {
+   "id": "c145",
+   "cat": "play",
+   "icon": "blocks",
+   "en": "Play blocks",
+   "ar": "ألعب بالمكعبات"
+  },
+  {
+   "id": "c146",
+   "cat": "play",
+   "icon": "car",
+   "en": "Play with cars",
+   "ar": "ألعب بالسيارات"
+  },
+  {
+   "id": "c147",
+   "cat": "play",
+   "icon": "toy",
+   "en": "Play with dolls",
+   "ar": "ألعب بالدمى"
+  },
+  {
+   "id": "c148",
+   "cat": "play",
+   "icon": "puzzle",
+   "en": "Play with puzzles",
+   "ar": "أركب الأحجية"
+  },
+  {
+   "id": "c149",
+   "cat": "play",
+   "icon": "art",
+   "en": "Draw",
+   "ar": "أرسم"
+  },
+  {
+   "id": "c150",
+   "cat": "play",
+   "icon": "art",
+   "en": "Colour",
+   "ar": "ألوّن"
+  },
+  {
+   "id": "c151",
+   "cat": "play",
+   "icon": "art",
+   "en": "Paint",
+   "ar": "أرسم بالألوان"
+  },
+  {
+   "id": "c152",
+   "cat": "play",
+   "icon": "art",
+   "en": "Play with clay",
+   "ar": "ألعب بالصلصال"
+  },
+  {
+   "id": "c153",
+   "cat": "play",
+   "icon": "book",
+   "en": "Read a book",
+   "ar": "أقرأ كتاباً"
+  },
+  {
+   "id": "c154",
+   "cat": "play",
+   "icon": "book",
+   "en": "Listen to a story",
+   "ar": "أسمع قصة"
+  },
+  {
+   "id": "c155",
+   "cat": "play",
+   "icon": "music",
+   "en": "Sing a song",
+   "ar": "أغني"
+  },
+  {
+   "id": "c156",
+   "cat": "play",
+   "icon": "music",
+   "en": "Dance",
+   "ar": "أرقص"
+  },
+  {
+   "id": "c157",
+   "cat": "play",
+   "icon": "sun",
+   "en": "Play outside",
+   "ar": "ألعب بالخارج"
+  },
+  {
+   "id": "c158",
+   "cat": "play",
+   "icon": "ball",
+   "en": "Play with the ball",
+   "ar": "ألعب بالكرة"
+  },
+  {
+   "id": "c159",
+   "cat": "play",
+   "icon": "bike",
+   "en": "Ride the bike",
+   "ar": "أركب الدراجة"
+  },
+  {
+   "id": "c160",
+   "cat": "play",
+   "icon": "sun",
+   "en": "Play in the sand",
+   "ar": "ألعب بالرمل"
+  },
+  {
+   "id": "c161",
+   "cat": "play",
+   "icon": "sun",
+   "en": "Swing",
+   "ar": "أتأرجح"
+  },
+  {
+   "id": "c162",
+   "cat": "play",
+   "icon": "sun",
+   "en": "Slide",
+   "ar": "أنزلق"
+  },
+  {
+   "id": "c163",
+   "cat": "play",
+   "icon": "water",
+   "en": "Play with water",
+   "ar": "ألعب بالماء"
+  },
+  {
+   "id": "c164",
+   "cat": "play",
+   "icon": "bubble",
+   "en": "Play with bubbles",
+   "ar": "ألعب بالفقاعات"
+  },
+  {
+   "id": "c165",
+   "cat": "play",
+   "icon": "blocks",
+   "en": "Build a fort",
+   "ar": "أبني بيتاً"
+  },
+  {
+   "id": "c166",
+   "cat": "play",
+   "icon": "puzzle",
+   "en": "Play a board game",
+   "ar": "ألعب لعبة لوحية"
+  },
+  {
+   "id": "c167",
+   "cat": "play",
+   "icon": "toy",
+   "en": "Play pretend shop",
+   "ar": "ألعب الدكان"
+  },
+  {
+   "id": "c168",
+   "cat": "play",
+   "icon": "doctor",
+   "en": "Play doctor",
+   "ar": "ألعب الطبيب"
+  },
+  {
+   "id": "c169",
+   "cat": "play",
+   "icon": "tidy",
+   "en": "Tidy the toys",
+   "ar": "أرتب الألعاب"
+  },
+  {
+   "id": "c170",
+   "cat": "play",
+   "icon": "toy",
+   "en": "Choose a toy",
+   "ar": "أختار لعبة"
+  },
+  {
+   "id": "c171",
+   "cat": "tidy",
+   "icon": "tidy",
+   "en": "Put toys away",
+   "ar": "أرتب الألعاب"
+  },
+  {
+   "id": "c172",
+   "cat": "tidy",
+   "icon": "book",
+   "en": "Books on the shelf",
+   "ar": "أضع الكتب على الرف"
+  },
+  {
+   "id": "c173",
+   "cat": "tidy",
+   "icon": "basket",
+   "en": "Clothes in the basket",
+   "ar": "الملابس في السلة"
+  },
+  {
+   "id": "c174",
+   "cat": "tidy",
+   "icon": "shoe",
+   "en": "Shoes by the door",
+   "ar": "الأحذية عند الباب"
+  },
+  {
+   "id": "c175",
+   "cat": "tidy",
+   "icon": "plate",
+   "en": "Put dishes away",
+   "ar": "أرتب الصحون"
+  },
+  {
+   "id": "c176",
+   "cat": "tidy",
+   "icon": "bin",
+   "en": "Throw the rubbish",
+   "ar": "أرمي الزبالة"
+  },
+  {
+   "id": "c177",
+   "cat": "tidy",
+   "icon": "broom",
+   "en": "Sweep the floor",
+   "ar": "أكنس الأرض"
+  },
+  {
+   "id": "c178",
+   "cat": "tidy",
+   "icon": "bag",
+   "en": "Put the bag away",
+   "ar": "أرتب الحقيبة"
+  },
+  {
+   "id": "c179",
+   "cat": "tidy",
+   "icon": "towel",
+   "en": "Fold the towel",
+   "ar": "أطوي المنشفة"
+  },
+  {
+   "id": "c180",
+   "cat": "tidy",
+   "icon": "sock",
+   "en": "Match the socks",
+   "ar": "أطابق الجوارب"
+  },
+  {
+   "id": "c181",
+   "cat": "tidy",
+   "icon": "table",
+   "en": "Clear the desk",
+   "ar": "أرتب المكتب"
+  },
+  {
+   "id": "c182",
+   "cat": "tidy",
+   "icon": "paper",
+   "en": "Put the caps on pens",
+   "ar": "أغلق الأقلام"
+  },
+  {
+   "id": "c183",
+   "cat": "tidy",
+   "icon": "bath",
+   "en": "Wipe the sink",
+   "ar": "أمسح المغسلة"
+  },
+  {
+   "id": "c184",
+   "cat": "tidy",
+   "icon": "tidy",
+   "en": "Tidy the shelf",
+   "ar": "أرتب الرف"
+  },
+  {
+   "id": "c185",
+   "cat": "tidy",
+   "icon": "basket",
+   "en": "Sort the laundry",
+   "ar": "أفرز الغسيل"
+  },
+  {
+   "id": "c186",
+   "cat": "tidy",
+   "icon": "bin",
+   "en": "Take the bin out",
+   "ar": "أخرج الزبالة"
+  },
+  {
+   "id": "c187",
+   "cat": "tidy",
+   "icon": "shoe",
+   "en": "Put the shoes in pairs",
+   "ar": "أرتب الأحذية أزواجاً"
+  },
+  {
+   "id": "c188",
+   "cat": "tidy",
+   "icon": "cup",
+   "en": "Stack the cups",
+   "ar": "أرتب الأكواب"
+  },
+  {
+   "id": "c189",
+   "cat": "tidy",
+   "icon": "towel",
+   "en": "Clean the table after food",
+   "ar": "أنظف الطاولة بعد الأكل"
+  },
+  {
+   "id": "c190",
+   "cat": "tidy",
+   "icon": "car",
+   "en": "Tidy the car",
+   "ar": "أرتب السيارة"
+  },
+  {
+   "id": "c191",
+   "cat": "tidy",
+   "icon": "clock",
+   "en": "Five-minute tidy",
+   "ar": "ترتيب خمس دقائق"
+  },
+  {
+   "id": "c192",
+   "cat": "tidy",
+   "icon": "tidy",
+   "en": "Choose one corner",
+   "ar": "أرتب زاوية واحدة"
+  },
+  {
+   "id": "c193",
+   "cat": "bedtime",
+   "icon": "bath",
+   "en": "Bath or shower",
+   "ar": "أستحم"
+  },
+  {
+   "id": "c194",
+   "cat": "bedtime",
+   "icon": "bed",
+   "en": "Pyjamas on",
+   "ar": "ألبس البيجاما"
+  },
+  {
+   "id": "c195",
+   "cat": "bedtime",
+   "icon": "toilet",
+   "en": "Use the toilet",
+   "ar": "أدخل الحمام"
+  },
+  {
+   "id": "c196",
+   "cat": "bedtime",
+   "icon": "book",
+   "en": "Story time",
+   "ar": "وقت القصة"
+  },
+  {
+   "id": "c197",
+   "cat": "bedtime",
+   "icon": "music",
+   "en": "One song",
+   "ar": "أغنية واحدة"
+  },
+  {
+   "id": "c198",
+   "cat": "bedtime",
+   "icon": "hand",
+   "en": "Say goodnight",
+   "ar": "أقول تصبح على خير"
+  },
+  {
+   "id": "c199",
+   "cat": "bedtime",
+   "icon": "hand",
+   "en": "Hug and kiss",
+   "ar": "حضن وقبلة"
+  },
+  {
+   "id": "c200",
+   "cat": "bedtime",
+   "icon": "sun",
+   "en": "Night light on",
+   "ar": "أشعل ضوء الليل"
+  },
+  {
+   "id": "c201",
+   "cat": "bedtime",
+   "icon": "moon",
+   "en": "Curtains closed",
+   "ar": "أغلق الستارة"
+  },
+  {
+   "id": "c202",
+   "cat": "bedtime",
+   "icon": "toy",
+   "en": "Teddy in bed",
+   "ar": "الدبدوب في السرير"
+  },
+  {
+   "id": "c203",
+   "cat": "bedtime",
+   "icon": "bed",
+   "en": "Blanket on",
+   "ar": "أغطي بالبطانية"
+  },
+  {
+   "id": "c204",
+   "cat": "bedtime",
+   "icon": "toilet",
+   "en": "Last toilet trip",
+   "ar": "آخر زيارة للحمام"
+  },
+  {
+   "id": "c205",
+   "cat": "bedtime",
+   "icon": "moon",
+   "en": "Lights off",
+   "ar": "أطفئ النور"
+  },
+  {
+   "id": "c206",
+   "cat": "bedtime",
+   "icon": "quiet",
+   "en": "Quiet voice",
+   "ar": "صوت هادئ"
+  },
+  {
+   "id": "c207",
+   "cat": "bedtime",
+   "icon": "moon",
+   "en": "Eyes closed",
+   "ar": "أغمض عيني"
+  },
+  {
+   "id": "c208",
+   "cat": "bedtime",
+   "icon": "star",
+   "en": "Say a prayer or a wish",
+   "ar": "دعاء أو أمنية"
+  },
+  {
+   "id": "c209",
+   "cat": "bedtime",
+   "icon": "talk",
+   "en": "Talk about the day",
+   "ar": "أحكي عن يومي"
+  },
+  {
+   "id": "c210",
+   "cat": "bedtime",
+   "icon": "hand",
+   "en": "Two minutes of cuddle",
+   "ar": "دقيقتان حضن"
+  },
+  {
+   "id": "c211",
+   "cat": "bedtime",
+   "icon": "water",
+   "en": "Water by the bed",
+   "ar": "ماء جانب السرير"
+  },
+  {
+   "id": "c212",
+   "cat": "bedtime",
+   "icon": "clock",
+   "en": "Set the alarm",
+   "ar": "أضبط المنبه"
+  },
+  {
+   "id": "c213",
+   "cat": "bedtime",
+   "icon": "tablet",
+   "en": "Put the phone away",
+   "ar": "أبعد الهاتف"
+  },
+  {
+   "id": "c214",
+   "cat": "bedtime",
+   "icon": "moon",
+   "en": "Sleep",
+   "ar": "أنام"
+  },
+  {
+   "id": "c215",
+   "cat": "bedtime",
+   "icon": "moon",
+   "en": "Nap",
+   "ar": "قيلولة"
+  },
+  {
+   "id": "c216",
+   "cat": "outings",
+   "icon": "toilet",
+   "en": "Go to the toilet first",
+   "ar": "أدخل الحمام أولاً"
+  },
+  {
+   "id": "c217",
+   "cat": "outings",
+   "icon": "bag",
+   "en": "Take the bag",
+   "ar": "آخذ الحقيبة"
+  },
+  {
+   "id": "c218",
+   "cat": "outings",
+   "icon": "water",
+   "en": "Take water",
+   "ar": "آخذ الماء"
+  },
+  {
+   "id": "c219",
+   "cat": "outings",
+   "icon": "food",
+   "en": "Take a snack",
+   "ar": "آخذ وجبة خفيفة"
+  },
+  {
+   "id": "c220",
+   "cat": "outings",
+   "icon": "sun",
+   "en": "Sun cream",
+   "ar": "واقي الشمس"
+  },
+  {
+   "id": "c221",
+   "cat": "outings",
+   "icon": "door",
+   "en": "Wait by the door",
+   "ar": "أنتظر عند الباب"
+  },
+  {
+   "id": "c222",
+   "cat": "outings",
+   "icon": "hand",
+   "en": "Hold hands",
+   "ar": "أمسك اليد"
+  },
+  {
+   "id": "c223",
+   "cat": "outings",
+   "icon": "car",
+   "en": "Walk to the car",
+   "ar": "أمشي إلى السيارة"
+  },
+  {
+   "id": "c224",
+   "cat": "outings",
+   "icon": "car",
+   "en": "Seat belt on",
+   "ar": "أربط الحزام"
+  },
+  {
+   "id": "c225",
+   "cat": "outings",
+   "icon": "car",
+   "en": "Car seat",
+   "ar": "كرسي السيارة"
+  },
+  {
+   "id": "c226",
+   "cat": "outings",
+   "icon": "bus",
+   "en": "Wait for the bus",
+   "ar": "أنتظر الباص"
+  },
+  {
+   "id": "c227",
+   "cat": "outings",
+   "icon": "bus",
+   "en": "Get on the bus",
+   "ar": "أركب الباص"
+  },
+  {
+   "id": "c228",
+   "cat": "outings",
+   "icon": "ticket",
+   "en": "Buy a ticket",
+   "ar": "أشتري تذكرة"
+  },
+  {
+   "id": "c229",
+   "cat": "outings",
+   "icon": "shop",
+   "en": "Go to the shop",
+   "ar": "أذهب إلى الدكان"
+  },
+  {
+   "id": "c230",
+   "cat": "outings",
+   "icon": "paper",
+   "en": "Take the list",
+   "ar": "آخذ القائمة"
+  },
+  {
+   "id": "c231",
+   "cat": "outings",
+   "icon": "basket",
+   "en": "Put it in the basket",
+   "ar": "أضعها في السلة"
+  },
+  {
+   "id": "c232",
+   "cat": "outings",
+   "icon": "money",
+   "en": "Pay at the till",
+   "ar": "أدفع عند الصندوق"
+  },
+  {
+   "id": "c233",
+   "cat": "outings",
+   "icon": "park",
+   "en": "Go to the park",
+   "ar": "أذهب إلى الحديقة"
+  },
+  {
+   "id": "c234",
+   "cat": "outings",
+   "icon": "park",
+   "en": "Play on the swing",
+   "ar": "ألعب بالأرجوحة"
+  },
+  {
+   "id": "c235",
+   "cat": "outings",
+   "icon": "doctor",
+   "en": "Go to the doctor",
+   "ar": "أذهب إلى الطبيب"
+  },
+  {
+   "id": "c236",
+   "cat": "outings",
+   "icon": "teeth",
+   "en": "Go to the dentist",
+   "ar": "أذهب إلى طبيب الأسنان"
+  },
+  {
+   "id": "c237",
+   "cat": "outings",
+   "icon": "scissors",
+   "en": "Get a haircut",
+   "ar": "أقص شعري"
+  },
+  {
+   "id": "c238",
+   "cat": "outings",
+   "icon": "home",
+   "en": "Visit grandma",
+   "ar": "أزور جدتي"
+  },
+  {
+   "id": "c239",
+   "cat": "outings",
+   "icon": "home",
+   "en": "Go home",
+   "ar": "أعود إلى البيت"
+  },
+  {
+   "id": "c240",
+   "cat": "health",
+   "icon": "pill",
+   "en": "Take medicine",
+   "ar": "آخذ الدواء"
+  },
+  {
+   "id": "c241",
+   "cat": "health",
+   "icon": "bed",
+   "en": "Rest in bed",
+   "ar": "أرتاح في السرير"
+  },
+  {
+   "id": "c242",
+   "cat": "health",
+   "icon": "thermometer",
+   "en": "Check temperature",
+   "ar": "أقيس الحرارة"
+  },
+  {
+   "id": "c243",
+   "cat": "health",
+   "icon": "bandage",
+   "en": "Put a plaster",
+   "ar": "أضع لاصقاً"
+  },
+  {
+   "id": "c244",
+   "cat": "health",
+   "icon": "water",
+   "en": "Wash the cut",
+   "ar": "أغسل الجرح"
+  },
+  {
+   "id": "c245",
+   "cat": "health",
+   "icon": "tissue",
+   "en": "Use a tissue",
+   "ar": "أستخدم منديلاً"
+  },
+  {
+   "id": "c246",
+   "cat": "health",
+   "icon": "hand",
+   "en": "Cough into the elbow",
+   "ar": "أكح في مرفقي"
+  },
+  {
+   "id": "c247",
+   "cat": "health",
+   "icon": "hand",
+   "en": "Keep distance",
+   "ar": "أبتعد قليلاً"
+  },
+  {
+   "id": "c248",
+   "cat": "health",
+   "icon": "mask",
+   "en": "Wear the mask",
+   "ar": "ألبس الكمامة"
+  },
+  {
+   "id": "c249",
+   "cat": "health",
+   "icon": "moon",
+   "en": "Sleep early",
+   "ar": "أنام مبكراً"
+  },
+  {
+   "id": "c250",
+   "cat": "health",
+   "icon": "food",
+   "en": "Eat fruit",
+   "ar": "آكل فاكهة"
+  },
+  {
+   "id": "c251",
+   "cat": "health",
+   "icon": "ball",
+   "en": "Move your body",
+   "ar": "أتحرك"
+  },
+  {
+   "id": "c252",
+   "cat": "health",
+   "icon": "walk",
+   "en": "Go for a walk",
+   "ar": "أتمشى"
+  },
+  {
+   "id": "c253",
+   "cat": "health",
+   "icon": "walk",
+   "en": "Stretch",
+   "ar": "أتمدد"
+  },
+  {
+   "id": "c254",
+   "cat": "health",
+   "icon": "sun",
+   "en": "Sunscreen",
+   "ar": "واقي الشمس"
+  },
+  {
+   "id": "c255",
+   "cat": "health",
+   "icon": "car",
+   "en": "Seat belt",
+   "ar": "حزام الأمان"
+  },
+  {
+   "id": "c256",
+   "cat": "health",
+   "icon": "bike",
+   "en": "Helmet on",
+   "ar": "ألبس الخوذة"
+  },
+  {
+   "id": "c257",
+   "cat": "health",
+   "icon": "eye",
+   "en": "Look both ways",
+   "ar": "أنظر للجهتين"
+  },
+  {
+   "id": "c258",
+   "cat": "health",
+   "icon": "hand",
+   "en": "Call for help",
+   "ar": "أطلب المساعدة"
+  },
+  {
+   "id": "c259",
+   "cat": "feelings",
+   "icon": "happy",
+   "en": "I feel happy",
+   "ar": "أنا سعيد"
+  },
+  {
+   "id": "c260",
+   "cat": "feelings",
+   "icon": "sad",
+   "en": "I feel sad",
+   "ar": "أنا حزين"
+  },
+  {
+   "id": "c261",
+   "cat": "feelings",
+   "icon": "angry",
+   "en": "I feel angry",
+   "ar": "أنا غاضب"
+  },
+  {
+   "id": "c262",
+   "cat": "feelings",
+   "icon": "scared",
+   "en": "I feel scared",
+   "ar": "أنا خائف"
+  },
+  {
+   "id": "c263",
+   "cat": "feelings",
+   "icon": "tired",
+   "en": "I feel tired",
+   "ar": "أنا تعبان"
+  },
+  {
+   "id": "c264",
+   "cat": "feelings",
+   "icon": "food",
+   "en": "I feel hungry",
+   "ar": "أنا جائع"
+  },
+  {
+   "id": "c265",
+   "cat": "feelings",
+   "icon": "water",
+   "en": "I feel thirsty",
+   "ar": "أنا عطشان"
+  },
+  {
+   "id": "c266",
+   "cat": "feelings",
+   "icon": "hand",
+   "en": "I need a hug",
+   "ar": "أحتاج حضناً"
+  },
+  {
+   "id": "c267",
+   "cat": "feelings",
+   "icon": "quiet",
+   "en": "I need quiet",
+   "ar": "أحتاج هدوءاً"
+  },
+  {
+   "id": "c268",
+   "cat": "feelings",
+   "icon": "hand",
+   "en": "I need help",
+   "ar": "أحتاج مساعدة"
+  },
+  {
+   "id": "c269",
+   "cat": "feelings",
+   "icon": "talk",
+   "en": "I want to talk",
+   "ar": "أريد أن أتكلم"
+  },
+  {
+   "id": "c270",
+   "cat": "feelings",
+   "icon": "door",
+   "en": "I want to be alone",
+   "ar": "أريد أن أبقى وحدي"
+  },
+  {
+   "id": "c271",
+   "cat": "feelings",
+   "icon": "wind",
+   "en": "Take a deep breath",
+   "ar": "أتنفس بعمق"
+  },
+  {
+   "id": "c272",
+   "cat": "feelings",
+   "icon": "clock",
+   "en": "Count to ten",
+   "ar": "أعد إلى عشرة"
+  },
+  {
+   "id": "c273",
+   "cat": "feelings",
+   "icon": "bed",
+   "en": "Squeeze a pillow",
+   "ar": "أضغط الوسادة"
+  },
+  {
+   "id": "c274",
+   "cat": "feelings",
+   "icon": "home",
+   "en": "Go to my calm corner",
+   "ar": "أذهب إلى ركن الهدوء"
+  },
+  {
+   "id": "c275",
+   "cat": "feelings",
+   "icon": "talk",
+   "en": "Tell what happened",
+   "ar": "أحكي ما حدث"
+  },
+  {
+   "id": "c276",
+   "cat": "feelings",
+   "icon": "rest",
+   "en": "Ask for a break",
+   "ar": "أطلب استراحة"
+  },
+  {
+   "id": "c277",
+   "cat": "feelings",
+   "icon": "hand",
+   "en": "Say sorry",
+   "ar": "أقول آسف"
+  },
+  {
+   "id": "c278",
+   "cat": "feelings",
+   "icon": "hand",
+   "en": "Say thank you",
+   "ar": "أقول شكراً"
+  },
+  {
+   "id": "c279",
+   "cat": "feelings",
+   "icon": "hand",
+   "en": "Say please",
+   "ar": "أقول من فضلك"
+  },
+  {
+   "id": "c280",
+   "cat": "feelings",
+   "icon": "hand",
+   "en": "Say excuse me",
+   "ar": "أقول عفواً"
+  },
+  {
+   "id": "c281",
+   "cat": "feelings",
+   "icon": "hand",
+   "en": "Share",
+   "ar": "أشارك"
+  },
+  {
+   "id": "c282",
+   "cat": "feelings",
+   "icon": "clock",
+   "en": "Take turns",
+   "ar": "أتبادل الدور"
+  },
+  {
+   "id": "c283",
+   "cat": "feelings",
+   "icon": "clock",
+   "en": "Wait",
+   "ar": "أنتظر"
+  },
+  {
+   "id": "c284",
+   "cat": "special",
+   "icon": "food",
+   "en": "Eat dinner",
+   "ar": "آكل العشاء"
+  },
+  {
+   "id": "c285",
+   "cat": "special",
+   "icon": "hand",
+   "en": "Say hello",
+   "ar": "أقول مرحبا"
+  },
+  {
+   "id": "c286",
+   "cat": "special",
+   "icon": "doctor",
+   "en": "Listen to the chest",
+   "ar": "يسمع الصدر"
+  },
+  {
+   "id": "c287",
+   "cat": "special",
+   "icon": "teeth",
+   "en": "Open the mouth",
+   "ar": "أفتح فمي"
+  },
+  {
+   "id": "c288",
+   "cat": "special",
+   "icon": "teeth",
+   "en": "Count the teeth",
+   "ar": "يعد الأسنان"
+  },
+  {
+   "id": "c289",
+   "cat": "special",
+   "icon": "star",
+   "en": "Choose a sticker",
+   "ar": "أختار ملصقاً"
+  },
+  {
+   "id": "c290",
+   "cat": "special",
+   "icon": "shirt",
+   "en": "Put on the cape",
+   "ar": "ألبس المشمع"
+  },
+  {
+   "id": "c291",
+   "cat": "special",
+   "icon": "scissors",
+   "en": "Cut the hair",
+   "ar": "يقص الشعر"
+  },
+  {
+   "id": "c292",
+   "cat": "special",
+   "icon": "mirror",
+   "en": "Look in the mirror",
+   "ar": "أنظر في المرآة"
+  },
+  {
+   "id": "c293",
+   "cat": "special",
+   "icon": "tablet",
+   "en": "Screen time",
+   "ar": "وقت الشاشة"
+  },
+  {
+   "id": "c294",
+   "cat": "special",
+   "icon": "food",
+   "en": "Dessert",
+   "ar": "حلوى"
+  },
+  {
+   "id": "c295",
+   "cat": "special",
+   "icon": "tv",
+   "en": "Cartoon",
+   "ar": "كرتون"
+  },
+  {
+   "id": "c296",
+   "cat": "special",
+   "icon": "puzzle",
+   "en": "Family game",
+   "ar": "لعبة عائلية"
+  },
+  {
+   "id": "c297",
+   "cat": "special",
+   "icon": "music",
+   "en": "Music on",
+   "ar": "أشغل الموسيقى"
+  },
+  {
+   "id": "c298",
+   "cat": "special",
+   "icon": "walk",
+   "en": "Cross the road",
+   "ar": "أعبر الطريق"
+  },
+  {
+   "id": "c299",
+   "cat": "special",
+   "icon": "star",
+   "en": "Try again",
+   "ar": "أحاول مرة أخرى"
+  },
+  {
+   "id": "c300",
+   "cat": "special",
+   "icon": "book",
+   "en": "Two books",
+   "ar": "كتابان"
+  },
+  {
+   "id": "c301",
+   "cat": "special",
+   "icon": "hand",
+   "en": "Cuddle",
+   "ar": "حضن"
+  },
+  {
+   "id": "c302",
+   "cat": "special",
+   "icon": "talk",
+   "en": "Talk about it",
+   "ar": "أتكلم عن الأمر"
+  },
+  {
+   "id": "c303",
+   "cat": "special",
+   "icon": "sun",
+   "en": "Go outside",
+   "ar": "أخرج"
+  },
+  {
+   "id": "c304",
+   "cat": "special",
+   "icon": "bag",
+   "en": "Leave for school",
+   "ar": "أخرج للمدرسة"
+  },
+  {
+   "id": "c305",
+   "cat": "special",
+   "icon": "plate",
+   "en": "Dinner is ready",
+   "ar": "العشاء جاهز"
+  },
+  {
+   "id": "c306",
+   "cat": "special",
+   "icon": "pet",
+   "en": "Play with the pet",
+   "ar": "ألعب مع الحيوان"
+  },
+  {
+   "id": "c307",
+   "cat": "special",
+   "icon": "toy",
+   "en": "Play",
+   "ar": "ألعب"
+  },
+  {
+   "id": "c308",
+   "cat": "special",
+   "icon": "bed",
+   "en": "Put on pyjamas",
+   "ar": "ألبس البيجاما"
+  },
+  {
+   "id": "c309",
+   "cat": "special",
+   "icon": "coat",
+   "en": "Put the coat on",
+   "ar": "ألبس المعطف"
+  },
+  {
+   "id": "c310",
+   "cat": "special",
+   "icon": "car",
+   "en": "Get in the car seat",
+   "ar": "أجلس في كرسي السيارة"
+  },
+  {
+   "id": "c311",
+   "cat": "special",
+   "icon": "book",
+   "en": "Finish homework",
+   "ar": "أنهي الواجب"
+  },
+  {
+   "id": "c312",
+   "cat": "special",
+   "icon": "tidy",
+   "en": "Tidy one box",
+   "ar": "أرتب صندوقاً"
+  },
+  {
+   "id": "c313",
+   "cat": "special",
+   "icon": "door",
+   "en": "Go out",
+   "ar": "أخرج"
+  },
+  {
+   "id": "c314",
+   "cat": "special",
+   "icon": "spoon",
+   "en": "Help with dinner",
+   "ar": "أساعد في العشاء"
+  },
+  {
+   "id": "c315",
+   "cat": "special",
+   "icon": "book",
+   "en": "Read together",
+   "ar": "نقرأ معاً"
+  },
+  {
+   "id": "c316",
+   "cat": "family",
+   "icon": "family",
+   "en": "Family meeting",
+   "ar": "اجتماع العائلة"
+  },
+  {
+   "id": "c317",
+   "cat": "family",
+   "icon": "tv",
+   "en": "Movie night",
+   "ar": "ليلة فيلم"
+  },
+  {
+   "id": "c318",
+   "cat": "family",
+   "icon": "puzzle",
+   "en": "Game night",
+   "ar": "ليلة لعبة"
+  },
+  {
+   "id": "c319",
+   "cat": "family",
+   "icon": "spoon",
+   "en": "Cook together",
+   "ar": "نطبخ معاً"
+  },
+  {
+   "id": "c320",
+   "cat": "family",
+   "icon": "food",
+   "en": "Bake",
+   "ar": "نخبز"
+  },
+  {
+   "id": "c321",
+   "cat": "family",
+   "icon": "walk",
+   "en": "Walk together",
+   "ar": "نتمشى معاً"
+  },
+  {
+   "id": "c322",
+   "cat": "family",
+   "icon": "family",
+   "en": "Visit family",
+   "ar": "نزور العائلة"
+  },
+  {
+   "id": "c323",
+   "cat": "family",
+   "icon": "talk",
+   "en": "Call grandma",
+   "ar": "نتصل بالجدة"
+  },
+  {
+   "id": "c324",
+   "cat": "family",
+   "icon": "plant",
+   "en": "Water the plants",
+   "ar": "أسقي النباتات"
+  },
+  {
+   "id": "c325",
+   "cat": "family",
+   "icon": "pet",
+   "en": "Walk the dog",
+   "ar": "أمشي الكلب"
+  },
+  {
+   "id": "c326",
+   "cat": "family",
+   "icon": "tidy",
+   "en": "Tidy together",
+   "ar": "نرتب معاً"
+  },
+  {
+   "id": "c327",
+   "cat": "family",
+   "icon": "basket",
+   "en": "Laundry in",
+   "ar": "أضع الغسيل"
+  },
+  {
+   "id": "c328",
+   "cat": "family",
+   "icon": "basket",
+   "en": "Hang the clothes",
+   "ar": "أعلق الغسيل"
+  },
+  {
+   "id": "c329",
+   "cat": "family",
+   "icon": "shirt",
+   "en": "Fold the clothes",
+   "ar": "أطوي الغسيل"
+  },
+  {
+   "id": "c330",
+   "cat": "family",
+   "icon": "plate",
+   "en": "Wash the dishes",
+   "ar": "أغسل الصحون"
+  },
+  {
+   "id": "c331",
+   "cat": "family",
+   "icon": "broom",
+   "en": "Vacuum",
+   "ar": "أنظف بالمكنسة"
+  },
+  {
+   "id": "c332",
+   "cat": "family",
+   "icon": "bin",
+   "en": "Take out the bin",
+   "ar": "أخرج الزبالة"
+  },
+  {
+   "id": "c333",
+   "cat": "family",
+   "icon": "bed",
+   "en": "Make the beds",
+   "ar": "أرتب الأسرّة"
+  },
+  {
+   "id": "c334",
+   "cat": "family",
+   "icon": "bag",
+   "en": "Pack for tomorrow",
+   "ar": "أجهز للغد"
+  }
+ ]
+}

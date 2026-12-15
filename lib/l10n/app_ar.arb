@@ -1,0 +1,207 @@
+{
+  "@@locale": "ar",
+  "brand": "ROIDNET",
+  "settings": "الإعدادات",
+  "arabic": "العربية",
+  "english": "English",
+  "language": "اللغة",
+  "appearance": "المظهر",
+  "system": "النظام",
+  "light": "فاتح",
+  "dark": "داكن",
+  "privacy": "خصوصية التطبيق",
+  "terms": "الشروط وإخلاء المسؤولية",
+  "developer": "من RoidNet",
+  "fullTerms": "افتح شروط RoidNet في المتصفح",
+  "portfolioPrivacy": "افتح سياسة RoidNet العامة في المتصفح",
+  "cannotOpen": "تعذر فتح الرابط.",
+  "cancel": "إلغاء",
+  "done": "تم",
+  "back": "رجوع",
+  "save": "حفظ",
+  "close": "إغلاق",
+  "tryAgain": "حاول مرة أخرى",
+  "remove": "إزالة",
+  "ourApps": "تطبيقاتنا الأخرى",
+  "rateApp": "قيّم التطبيق",
+  "contact": "تواصل معنا",
+  "whatsappCta": "راسلنا على واتساب",
+  "version": "الإصدار {v}",
+  "@version": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeTitle": "يوم يراه طفلك",
+  "welcomeBody": "جداول مصورة للصباح والنوم والمدرسة والخروج. 16 جدولاً جاهزاً و334 بطاقة مصورة ولوحة أولاً-ثم للحظات الصعبة.",
+  "childNameLabel": "اسم طفلك",
+  "childNameHint": "مثال: آدم",
+  "startButton": "ابدأ",
+  "skipForNow": "ليس الآن",
+  "todayTitle": "اليوم",
+  "todayEyebrow": "اليوم مع {name}",
+  "@todayEyebrow": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "todayIntro": "اضغط على البطاقة عند إنجازها، وتتقدم التالية.",
+  "nowLabel": "الآن",
+  "nextLabel": "بعدها",
+  "doneLabel": "تم",
+  "noRoutineTitle": "اختر جدولاً أولاً",
+  "noRoutineBody": "اختر أحد الجداول الجاهزة ليصبح لوحة اليوم.",
+  "chooseRoutine": "اختر جدولاً",
+  "allDone": "كل ما في اللوحة منجز.",
+  "progress": "{done} من {total} منجز",
+  "@progress": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "streak": "{n} يوم متتابع",
+  "@streak": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "routinesTitle": "الجداول",
+  "routinesIntro": "جداول جاهزة تستخدمها الليلة، مع بطاقات كل جدول.",
+  "useRoutine": "استخدم هذا الجدول",
+  "routineInUse": "جدول اليوم",
+  "stepsCount": "{n} خطوة",
+  "@stepsCount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "firstThenTitle": "أولاً، ثم",
+  "firstThenIntro": "بطاقتان كبيرتان تكفيان للإشارة. الصعب أولاً والمحبب بعده.",
+  "firstCard": "أولاً",
+  "thenCard": "ثم",
+  "pickFirst": "اختر البطاقة الأولى",
+  "pickThen": "اختر بطاقة ثم",
+  "clearBoard": "مسح",
+  "cardsTitle": "البطاقات المصورة",
+  "cardsIntro": "334 بطاقة في 13 مجموعة. علّم بالمفضلة ما تستخدمه ليأتي أولاً.",
+  "searchCards": "ابحث في البطاقات",
+  "favourites": "المفضلة",
+  "allCards": "كل البطاقات",
+  "catMorning": "الصباح",
+  "catHygiene": "النظافة",
+  "catDressing": "الملابس",
+  "catMeals": "الطعام",
+  "catSchool": "المدرسة",
+  "catHomework": "الواجب",
+  "catPlay": "اللعب",
+  "catTidy": "الترتيب",
+  "catBedtime": "النوم",
+  "catOutings": "الخروج",
+  "catHealth": "الصحة",
+  "catFeelings": "المشاعر",
+  "catFamily": "مهام العائلة",
+  "catSpecial": "الزيارات وأشياء أخرى",
+  "childProfile": "ملف الطفل",
+  "childName": "الاسم",
+  "reminderTitle": "تذكير يومي",
+  "reminderBody": "تنبيه قصير لفتح لوحة اليوم.",
+  "reminderOn": "التذكير مفعّل عند {time}",
+  "@reminderOn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderOff": "التذكير متوقف",
+  "reminderDenied": "الإشعارات مغلقة لهذا التطبيق في إعدادات النظام.",
+  "proTitle": "برو",
+  "proBody": "كل الجداول وكل البطاقات ولوحات أولاً-ثم بلا حد وقائمة للطباعة.",
+  "proActive": "برو مفعّل",
+  "restore": "استعادة المشتريات",
+  "restoreDone": "تمت استعادة المشتريات.",
+  "restoreNone": "لا شيء للاستعادة في هذا الحساب.",
+  "purchaseUnavailable": "المتجر غير متاح الآن.",
+  "planWeekly": "أسبوعي",
+  "planMonthly": "شهري",
+  "planYearly": "سنوي",
+  "planYearlyDiscount": "سنوي للسنة الأولى",
+  "planLifetime": "مدى الحياة",
+  "planLifetimeDiscount": "مدى الحياة بسعر الإطلاق",
+  "planPerWeek": "في الأسبوع",
+  "planPerMonth": "في الشهر",
+  "planPerYear": "في السنة",
+  "planOnce": "مرة واحدة",
+  "termsNote": "تتجدد الاشتراكات تلقائياً حتى الإلغاء. يمكنك الإدارة أو الإلغاء من حساب المتجر.",
+  "homeTab": "اليوم",
+  "routinesTab": "الجداول",
+  "firstThenTab": "أولاً، ثم",
+  "cardsTab": "البطاقات",
+  "lockedTitle": "هذا القسم ضمن برو",
+  "lockedBody": "{n} جدولاً إضافياً وكل البطاقات ولوحات بلا حد.",
+  "@lockedBody": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "unlockPro": "افتح برو",
+  "watchAd": "شاهد إعلاناً لفتح 24 ساعة",
+  "adLoading": "جارٍ تحميل الإعلان",
+  "adFailed": "الإعلان غير جاهز. حاول بعد دقيقة.",
+  "rewardedDismissed": "أُغلق الإعلان قبل انتهائه.",
+  "rewardedConfirmTitle": "تشاهد إعلاناً قصيراً؟",
+  "rewardedConfirmBody": "يُفتح كل شيء 24 ساعة على هذا الجهاز.",
+  "watchNow": "شاهد",
+  "watchAdUnlock": "افتح كل شيء 24 ساعة",
+  "proLockedNote": "خطتك تبقى مجانية: 4 جداول و60 بطاقة ولوحة اليوم.",
+  "adLabel": "إعلان",
+  "continueFree": "تابع بالخطة المجانية",
+  "discountTitle": "شيء أخير",
+  "discountBody": "هذا السعر للسنة الأولى فقط، ويتجدد بالسعر السنوي العادي ما لم تُلغِ الاشتراك.",
+  "planAutoRenew": "يتجدد تلقائياً",
+  "planOneTime": "دفعة واحدة",
+  "proBilling": "الدفع يتم عبر حساب المتجر. يمكنك الإلغاء في أي وقت من إعدادات المتجر.",
+  "proBuy": "متابعة",
+  "proError": "لم تكتمل عملية الشراء. حاول بعد قليل.",
+  "restorePurchases": "استعادة المشتريات",
+  "rewardedFailed": "لم يكتمل الإعلان ولم يُفتح شيء.",
+  "unitTasks": "نشاطاً",
+  "unitMinutes": "دقيقة",
+  "unitRooms": "كلمة",
+  "printable": "قائمة للطباعة",
+  "printableBody": "قائمة بسيطة بخطوات اليوم للطباعة أو الإرسال إلى الجدة.",
+  "shareList": "شارك القائمة",
+  "boardSaved": "تم حفظ اللوحة.",
+  "pickTwoCards": "اختر بطاقتين لبناء اللوحة.",
+  "cardCount": "{n} بطاقة",
+  "@cardCount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "searchHint": "ابحث في البطاقات",
+  "noResults": "لا شيء يطابق هذا البحث.",
+  "openRoutine": "افتح",
+  "doneToday": "أُنجز اليوم",
+  "resetDay": "ابدأ اليوم من جديد",
+  "resetBody": "مسح علامات اليوم؟ يبقى عدد الأيام المتتابعة.",
+  "privacyBody": "كل شيء في هذا التطبيق يبقى على هاتفك. اسم الطفل والجدول الذي اخترته وعلامات اليوم واللوحات المحفوظة تُخزَّن في مساحة التطبيق على هذا الجهاز. لا يوجد نظام حسابات ولا نستلم هذه البيانات.\n\nيعرض التطبيق إعلانات عبر Google AdMob، وقد تستخدم AdMob معرّفاً للجهاز لاختيار الإعلان وقياسه وفق سياسة خصوصية Google. شراء برو يزيل كل الإعلانات. التطبيق لا يطلب موقعك ولا جهات اتصالك ولا الكاميرا ولا الميكروفون.\n\nإذا راسلتنا نرى رسالتك فقط. حذف التطبيق يحذف كل ما خزّنه.",
+  "termsBody": "هذا التطبيق أداة جداول مصورة للوالدين ومقدمي الرعاية، وليس جهازاً طبياً ولا يشخّص أي حالة. الجداول المصورة دعم شائع للأطفال الذين يفهمون أفضل عندما يرون ما سيحدث، وهي ليست علاجاً ولا بديلاً عن نصيحة مختص يعرف طفلك.\n\nالبطاقات اقتراحات، وتبقى مسؤولاً عن مراقبة طفلك واختيار ما يناسبه.\n\nيُباع برو عبر Google Play أو App Store. الاشتراكات تتجدد تلقائياً حتى الإلغاء، ويمكنك الإلغاء من حساب المتجر. الأسعار تظهر في المتجر قبل الدفع."
+}

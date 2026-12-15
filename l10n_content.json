@@ -1,0 +1,21 @@
+{
+ "locales": ["en", "ar"],
+ "min_coverage": 1.0,
+ "sources": [
+  {
+   "kind": "json",
+   "path": "assets/cards.json",
+   "neutral": ["id", "cat", "icon"],
+   "fields": [{"name": "label", "style": "sidecar", "keys": {"en": "en", "ar": "ar"}}]
+  },
+  {
+   "kind": "json",
+   "path": "assets/routines.json",
+   "neutral": ["id", "icon", "steps", "first", "then"],
+   "fields": [
+    {"name": "title", "style": "suffix", "suffix": {"en": "en", "ar": "ar"}},
+    {"name": "note", "style": "suffix", "suffix": {"en": "noteEn", "ar": "noteAr"}}
+   ]
+  }
+ ]
+}

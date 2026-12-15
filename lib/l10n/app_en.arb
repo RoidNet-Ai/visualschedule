@@ -1,0 +1,207 @@
+{
+  "@@locale": "en",
+  "brand": "ROIDNET",
+  "settings": "Settings",
+  "arabic": "العربية",
+  "english": "English",
+  "language": "Language",
+  "appearance": "Appearance",
+  "system": "System",
+  "light": "Light",
+  "dark": "Dark",
+  "privacy": "App privacy",
+  "terms": "Terms and disclaimer",
+  "developer": "Made by RoidNet",
+  "fullTerms": "Open RoidNet terms in a browser",
+  "portfolioPrivacy": "Open the general RoidNet policy in a browser",
+  "cannotOpen": "Could not open the link.",
+  "cancel": "Cancel",
+  "done": "Done",
+  "back": "Back",
+  "save": "Save",
+  "close": "Close",
+  "tryAgain": "Try again",
+  "remove": "Remove",
+  "ourApps": "Our other apps",
+  "rateApp": "Rate this app",
+  "contact": "Contact us",
+  "whatsappCta": "Message us on WhatsApp",
+  "version": "Version {v}",
+  "@version": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeTitle": "A day your child can see",
+  "welcomeBody": "Picture routines for mornings, bedtime, school and outings. 16 ready routines, 334 picture cards, and a first-then board for the hard moments.",
+  "childNameLabel": "Your child's name",
+  "childNameHint": "For example: Adam",
+  "startButton": "Start",
+  "skipForNow": "Not now",
+  "todayTitle": "Today",
+  "todayEyebrow": "TODAY WITH {name}",
+  "@todayEyebrow": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "todayIntro": "Tap a card when it is done. The next one moves up.",
+  "nowLabel": "Now",
+  "nextLabel": "Next",
+  "doneLabel": "Done",
+  "noRoutineTitle": "Pick a routine first",
+  "noRoutineBody": "Choose one of the ready routines and it becomes today's board.",
+  "chooseRoutine": "Choose a routine",
+  "allDone": "Everything on the board is done.",
+  "progress": "{done} of {total} done",
+  "@progress": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "streak": "{n} day streak",
+  "@streak": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "routinesTitle": "Routines",
+  "routinesIntro": "Ready routines you can use tonight, and the cards inside each one.",
+  "useRoutine": "Use this routine",
+  "routineInUse": "Today's routine",
+  "stepsCount": "{n} steps",
+  "@stepsCount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "firstThenTitle": "First, then",
+  "firstThenIntro": "Two cards, big enough to point at. The hard thing first, the good thing after.",
+  "firstCard": "First",
+  "thenCard": "Then",
+  "pickFirst": "Pick the first card",
+  "pickThen": "Pick the then card",
+  "clearBoard": "Clear",
+  "cardsTitle": "Picture cards",
+  "cardsIntro": "334 cards in 13 groups. Star the ones you use and they come first.",
+  "searchCards": "Search cards",
+  "favourites": "Favourites",
+  "allCards": "All cards",
+  "catMorning": "Morning",
+  "catHygiene": "Hygiene",
+  "catDressing": "Dressing",
+  "catMeals": "Meals",
+  "catSchool": "School",
+  "catHomework": "Homework",
+  "catPlay": "Play",
+  "catTidy": "Tidy up",
+  "catBedtime": "Bedtime",
+  "catOutings": "Outings",
+  "catHealth": "Health",
+  "catFeelings": "Feelings",
+  "catFamily": "Family jobs",
+  "catSpecial": "Visits and extras",
+  "childProfile": "Child profile",
+  "childName": "Name",
+  "reminderTitle": "Daily reminder",
+  "reminderBody": "One short nudge to open today's board.",
+  "reminderOn": "Reminder on at {time}",
+  "@reminderOn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderOff": "Reminder off",
+  "reminderDenied": "Notifications are turned off for this app in the system settings.",
+  "proTitle": "Pro",
+  "proBody": "All routines, all cards, unlimited first-then boards and the printable list.",
+  "proActive": "Pro is active",
+  "restore": "Restore purchases",
+  "restoreDone": "Purchases restored.",
+  "restoreNone": "Nothing to restore on this account.",
+  "purchaseUnavailable": "The store is not reachable right now.",
+  "planWeekly": "Weekly",
+  "planMonthly": "Monthly",
+  "planYearly": "Yearly",
+  "planYearlyDiscount": "Yearly, first year",
+  "planLifetime": "Lifetime",
+  "planLifetimeDiscount": "Lifetime, launch price",
+  "planPerWeek": "per week",
+  "planPerMonth": "per month",
+  "planPerYear": "per year",
+  "planOnce": "one time",
+  "termsNote": "Subscriptions renew automatically until cancelled. Manage or cancel in your store account.",
+  "homeTab": "Today",
+  "routinesTab": "Routines",
+  "firstThenTab": "First, then",
+  "cardsTab": "Cards",
+  "lockedTitle": "This part is in Pro",
+  "lockedBody": "{n} more routines, all the cards and unlimited boards.",
+  "@lockedBody": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "unlockPro": "Open Pro",
+  "watchAd": "Watch an ad to open 24 hours",
+  "adLoading": "Loading the ad",
+  "adFailed": "The ad is not ready. Try again in a minute.",
+  "rewardedDismissed": "The ad was closed before it finished.",
+  "rewardedConfirmTitle": "Watch a short ad?",
+  "rewardedConfirmBody": "Everything opens for 24 hours on this device.",
+  "watchNow": "Watch",
+  "watchAdUnlock": "Unlock everything for 24 hours",
+  "proLockedNote": "Your plan stays free: 4 routines, 60 cards and today's board.",
+  "adLabel": "Ad",
+  "continueFree": "Continue with the free plan",
+  "discountTitle": "One more thing",
+  "discountBody": "This price is for the first year only. It renews at the regular yearly price unless you cancel.",
+  "planAutoRenew": "Renews automatically",
+  "planOneTime": "One payment",
+  "proBilling": "Payment goes through your store account. Cancel any time in the store settings.",
+  "proBuy": "Continue",
+  "proError": "The purchase did not go through. Try again in a moment.",
+  "restorePurchases": "Restore purchases",
+  "rewardedFailed": "The ad did not finish. Nothing was unlocked.",
+  "unitTasks": "activities",
+  "unitMinutes": "minutes",
+  "unitRooms": "words",
+  "printable": "Printable list",
+  "printableBody": "A plain list of today's steps to print or send to a grandparent.",
+  "shareList": "Share the list",
+  "boardSaved": "Board saved.",
+  "pickTwoCards": "Pick two cards to build the board.",
+  "cardCount": "{n} cards",
+  "@cardCount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "searchHint": "Search cards",
+  "noResults": "Nothing matches this search.",
+  "openRoutine": "Open",
+  "doneToday": "Done today",
+  "resetDay": "Start the day again",
+  "resetBody": "Clear today's ticks? The streak stays.",
+  "privacyBody": "This app keeps everything on your phone. The child's name, the routine you chose, the ticks of the day and your saved boards stay in the app's own storage on this device. There is no account and we never receive that data.\n\nThe app shows ads through Google AdMob. AdMob may use a device identifier to choose and measure ads, under Google's own privacy policy. Purchasing Pro removes every ad. The app does not ask for your location, your contacts, your camera or your microphone.\n\nIf you write to us, we see the message you send and nothing else. Deleting the app deletes everything it stored.",
+  "termsBody": "This app is a picture routine tool for parents and carers. It is not a medical device and it does not diagnose anything. Visual schedules are a common support for children who do better when they can see what happens next; they are not a treatment, and they do not replace advice from a professional who knows your child.\n\nThe cards are suggestions. You stay responsible for supervising your child and for choosing steps that suit them.\n\nPro is sold through Google Play or the App Store. Subscriptions renew automatically until cancelled, and you can cancel in your store account. Prices are shown by the store before you pay."
+}

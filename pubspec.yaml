@@ -1,0 +1,52 @@
+name: visualschedule
+description: "Picture routines for children: 16 ready routines, 334 cards, first-then boards (EN+AR)."
+publish_to: none
+version: 1.0.0+1
+environment:
+  sdk: '>=3.12.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  material_ui: ^1.13.0
+  flutter_riverpod: ^3.5.0
+  go_router: ^18.2.0
+  shared_preferences: ^2.5.6
+  url_launcher: ^6.3.3
+  google_mobile_ads: ^9.2.0
+  purchases_flutter: ^11.0.0
+  share_plus: ^13.3.1
+  in_app_review: ^2.0.12
+  package_info_plus: ^10.2.2
+  flutter_local_notifications: ^20.0.0
+  timezone: ^0.10.1
+  gma_mediation_unity: ^1.13.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  shared_preferences_platform_interface: ^2.4.2
+flutter:
+  generate: true
+  uses-material-design: true
+  assets:
+    - assets/
+    - assets/fonts/NOTICE.txt
+    - assets/fonts/Almarai-OFL.txt
+  fonts:
+    - family: Almarai
+      fonts:
+        - asset: assets/fonts/Almarai-Regular.ttf
+        - asset: assets/fonts/Almarai-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Almarai-ExtraBold.ttf
+          weight: 800
+    - family: NotoLatin
+      fonts:
+        - asset: assets/fonts/NotoSans-Regular.ttf
+        - asset: assets/fonts/NotoSans-Bold.ttf
+          weight: 700

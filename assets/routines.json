@@ -1,0 +1,395 @@
+{
+ "routines": [
+  {
+   "id": "morning",
+   "icon": "sun",
+   "en": "Morning, step by step",
+   "ar": "الصباح خطوة بخطوة",
+   "noteEn": "The weekday morning, in the order it usually goes.",
+   "noteAr": "صباح أيام الدراسة بالترتيب المعتاد.",
+   "steps": [
+    "c001",
+    "c002",
+    "c003",
+    "c030",
+    "c009",
+    "c006",
+    "c015",
+    "c014",
+    "c013",
+    "c017"
+   ]
+  },
+  {
+   "id": "bedtime",
+   "icon": "moon",
+   "en": "Bedtime wind-down",
+   "ar": "وقت النوم بهدوء",
+   "noteEn": "Ten calm steps from toys away to lights off.",
+   "noteAr": "عشر خطوات هادئة من ترتيب الألعاب إلى إطفاء النور.",
+   "steps": [
+    "c169",
+    "c193",
+    "c194",
+    "c009",
+    "c195",
+    "c196",
+    "c197",
+    "c199",
+    "c200",
+    "c205"
+   ]
+  },
+  {
+   "id": "bath",
+   "icon": "bath",
+   "en": "Bath time",
+   "ar": "وقت الحمام",
+   "noteEn": "Six steps so the bath ends without a fight.",
+   "noteAr": "ست خطوات لينتهي الحمام بلا معركة.",
+   "steps": [
+    "c077",
+    "c033",
+    "c034",
+    "c036",
+    "c037",
+    "c194"
+   ]
+  },
+  {
+   "id": "dress",
+   "icon": "shirt",
+   "en": "Getting dressed",
+   "ar": "ألبس لوحدي",
+   "noteEn": "From underwear to shoes, in the order that works.",
+   "noteAr": "من الملابس الداخلية إلى الحذاء بالترتيب الذي ينجح.",
+   "steps": [
+    "c053",
+    "c054",
+    "c055",
+    "c060",
+    "c061",
+    "c059"
+   ]
+  },
+  {
+   "id": "school",
+   "icon": "school",
+   "en": "School morning",
+   "ar": "صباح المدرسة",
+   "noteEn": "Everything before the gate.",
+   "noteAr": "كل شيء قبل البوابة.",
+   "steps": [
+    "c102",
+    "c015",
+    "c009",
+    "c006",
+    "c014",
+    "c103",
+    "c013",
+    "c017",
+    "c104",
+    "c106"
+   ]
+  },
+  {
+   "id": "afterschool",
+   "icon": "home",
+   "en": "After school",
+   "ar": "بعد المدرسة",
+   "noteEn": "Arrive, empty the bag, then rest.",
+   "noteAr": "الوصول، تفريغ الحقيبة، ثم الراحة.",
+   "steps": [
+    "c118",
+    "c013",
+    "c027",
+    "c122",
+    "c119",
+    "c120"
+   ]
+  },
+  {
+   "id": "homework",
+   "icon": "book",
+   "en": "Homework time",
+   "ar": "وقت الواجب",
+   "noteEn": "Snack, desk, five minutes, break, check.",
+   "noteAr": "وجبة خفيفة، مكتب، خمس دقائق، راحة، مراجعة.",
+   "steps": [
+    "c027",
+    "c122",
+    "c123",
+    "c124",
+    "c125",
+    "c127",
+    "c128",
+    "c129",
+    "c130"
+   ]
+  },
+  {
+   "id": "dinner",
+   "icon": "food",
+   "en": "Dinner time",
+   "ar": "وقت العشاء",
+   "noteEn": "Hands, table, plate, clear.",
+   "noteAr": "يدين، طاولة، طبق، ترتيب.",
+   "steps": [
+    "c083",
+    "c084",
+    "c284",
+    "c092",
+    "c093",
+    "c094",
+    "c096"
+   ]
+  },
+  {
+   "id": "tidy",
+   "icon": "tidy",
+   "en": "Tidy up, five minutes",
+   "ar": "ترتيب خمس دقائق",
+   "noteEn": "Five minutes, one job each.",
+   "noteAr": "خمس دقائق، مهمة لكل واحد.",
+   "steps": [
+    "c191",
+    "c171",
+    "c172",
+    "c173",
+    "c174",
+    "c176"
+   ]
+  },
+  {
+   "id": "outing",
+   "icon": "car",
+   "en": "Going out",
+   "ar": "الخروج",
+   "noteEn": "Toilet, shoes, bag, water, door.",
+   "noteAr": "حمام، حذاء، حقيبة، ماء، باب.",
+   "steps": [
+    "c216",
+    "c013",
+    "c217",
+    "c218",
+    "c219",
+    "c018",
+    "c221",
+    "c222"
+   ]
+  },
+  {
+   "id": "doctor",
+   "icon": "doctor",
+   "en": "Doctor visit",
+   "ar": "زيارة الطبيب",
+   "noteEn": "What happens at the clinic, in order.",
+   "noteAr": "ما يحدث في العيادة بالترتيب.",
+   "steps": [
+    "c221",
+    "c108",
+    "c285",
+    "c242",
+    "c286",
+    "c240"
+   ]
+  },
+  {
+   "id": "dentist",
+   "icon": "teeth",
+   "en": "Dentist visit",
+   "ar": "زيارة طبيب الأسنان",
+   "noteEn": "A known order makes the chair less scary.",
+   "noteAr": "الترتيب المعروف يجعل الكرسي أقل إخافة.",
+   "steps": [
+    "c221",
+    "c108",
+    "c287",
+    "c288",
+    "c036",
+    "c289"
+   ]
+  },
+  {
+   "id": "haircut",
+   "icon": "scissors",
+   "en": "Haircut",
+   "ar": "قص الشعر",
+   "noteEn": "Six steps, with the cape and the mirror.",
+   "noteAr": "ست خطوات مع المشمع والمرآة.",
+   "steps": [
+    "c221",
+    "c108",
+    "c290",
+    "c291",
+    "c292",
+    "c278"
+   ]
+  },
+  {
+   "id": "weekend",
+   "icon": "sun",
+   "en": "Weekend morning",
+   "ar": "صباح نهاية الأسبوع",
+   "noteEn": "Slow morning with a plan.",
+   "noteAr": "صباح هادئ مع خطة.",
+   "steps": [
+    "c001",
+    "c003",
+    "c015",
+    "c006",
+    "c157",
+    "c169"
+   ]
+  },
+  {
+   "id": "sick",
+   "icon": "thermometer",
+   "en": "Sick day",
+   "ar": "يوم المرض",
+   "noteEn": "Rest, water, medicine, quiet.",
+   "noteAr": "راحة، ماء، دواء، هدوء.",
+   "steps": [
+    "c242",
+    "c005",
+    "c240",
+    "c241",
+    "c245",
+    "c249"
+   ]
+  },
+  {
+   "id": "evening",
+   "icon": "family",
+   "en": "Family evening",
+   "ar": "مساء العائلة",
+   "noteEn": "Dinner, play, tidy, bed.",
+   "noteAr": "عشاء، لعب، ترتيب، نوم.",
+   "steps": [
+    "c314",
+    "c023",
+    "c284",
+    "c315",
+    "c169",
+    "c196"
+   ]
+  }
+ ],
+ "firstThen": [
+  {
+   "id": "f01",
+   "first": "c009",
+   "then": "c196"
+  },
+  {
+   "id": "f02",
+   "first": "c006",
+   "then": "c079"
+  },
+  {
+   "id": "f03",
+   "first": "c169",
+   "then": "c293"
+  },
+  {
+   "id": "f04",
+   "first": "c013",
+   "then": "c233"
+  },
+  {
+   "id": "f05",
+   "first": "c027",
+   "then": "c080"
+  },
+  {
+   "id": "f06",
+   "first": "c084",
+   "then": "c082"
+  },
+  {
+   "id": "f07",
+   "first": "c089",
+   "then": "c294"
+  },
+  {
+   "id": "f08",
+   "first": "c178",
+   "then": "c307"
+  },
+  {
+   "id": "f09",
+   "first": "c010",
+   "then": "c313"
+  },
+  {
+   "id": "f10",
+   "first": "c310",
+   "then": "c297"
+  },
+  {
+   "id": "f11",
+   "first": "c222",
+   "then": "c298"
+  },
+  {
+   "id": "f12",
+   "first": "c312",
+   "then": "c170"
+  },
+  {
+   "id": "f13",
+   "first": "c191",
+   "then": "c296"
+  },
+  {
+   "id": "f14",
+   "first": "c308",
+   "then": "c300"
+  },
+  {
+   "id": "f15",
+   "first": "c011",
+   "then": "c301"
+  },
+  {
+   "id": "f16",
+   "first": "c272",
+   "then": "c302"
+  },
+  {
+   "id": "f17",
+   "first": "c111",
+   "then": "c299"
+  },
+  {
+   "id": "f18",
+   "first": "c195",
+   "then": "c027"
+  },
+  {
+   "id": "f19",
+   "first": "c309",
+   "then": "c303"
+  },
+  {
+   "id": "f20",
+   "first": "c023",
+   "then": "c305"
+  },
+  {
+   "id": "f21",
+   "first": "c020",
+   "then": "c306"
+  },
+  {
+   "id": "f22",
+   "first": "c014",
+   "then": "c304"
+  },
+  {
+   "id": "f23",
+   "first": "c021",
+   "then": "c289"
+  }
+ ]
+}

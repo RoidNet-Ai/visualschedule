@@ -1,0 +1,1411 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:in_app_review/in_app_review.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import 'ads/ads_init.dart';
+import 'ads/banner_ad_bar.dart';
+import 'ads/fullscreen_ads.dart';
+import 'ads/native_ad_card.dart';
+import 'app_config.dart';
+import 'iap_config.dart';
+import 'l10n/app_localizations.dart';
+import 'pro.dart';
+import 'schedule.dart';
+import 'services/reminder.dart';
+import 'ui_shared.dart';
+import 'upgrade/pro_store.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  unawaited(AdsInit.start().then((_) => FullScreenAds.preloadAll()));
+  unawaited(ProStore.instance.start());
+  unawaited(Reminder.init());
+  runApp(const ProviderScope(child: ScheduleApp()));
+}
+
+final libraryProvider = FutureProvider<Library>(
+  (ref) => Library.load(rootBundle),
+);
+
+final boardProvider = NotifierProvider<BoardNotifier, BoardState>(
+  BoardNotifier.new,
+);
+
+class BoardNotifier extends Notifier<BoardState> {
+  static const storageKey = 'roidnet.schedule.v1';
+
+  @override
+  BoardState build() => const BoardState();
+
+  Future<void> restore() async {
+    try {
+      final raw = await SharedPreferencesAsync().getString(storageKey);
+      if (raw == null || !ref.mounted) return;
+      state = BoardState.decode(raw);
+    } catch (_) {
+      // A corrupt record must not lock the parent out of the app.
+    }
+  }
+
+  void _save(BoardState next) {
+    state = next;
+    unawaited(
+      SharedPreferencesAsync().setString(storageKey, next.encode()).catchError(
+        (_) {},
+      ),
+    );
+  }
+
+  void toggle(String cardId, DateTime now) => _save(
+    state.isDone(cardId, now)
+        ? state.withUndone(cardId, now)
+        : state.withDone(cardId, now),
+  );
+
+  void useRoutine(String id) => _save(state.withRoutine(id));
+
+  void setName(String name) => _save(
+    state.copyWith(childName: name.trim(), onboarded: true),
+  );
+
+  void skipOnboarding() => _save(state.copyWith(onboarded: true));
+
+  void toggleFavourite(String id) => _save(state.withFavourite(id));
+
+  void addBoard(FirstThen board) => _save(state.withBoard(board));
+
+  void removeBoard(String id) => _save(state.withoutBoard(id));
+
+  void resetDay() => _save(state.resetDay(DateTime.now()));
+}
+
+Future<bool> watchRewardedForPro(BuildContext context, WidgetRef ref) async {
+  final l = context.l;
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: Text(ctx.l.rewardedConfirmTitle),
+      content: Text(ctx.l.rewardedConfirmBody),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(ctx, false),
+          child: Text(ctx.l.cancel),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(ctx, true),
+          child: Text(ctx.l.watchNow),
+        ),
+      ],
+    ),
+  );
+  if (ok != true || !context.mounted) return false;
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(content: Text(l.adLoading), duration: const Duration(seconds: 2)),
+  );
+  final outcome = await FullScreenAds.showRewarded();
+  if (!context.mounted) return false;
+  switch (outcome) {
+    case RewardedOutcome.earned:
+      await ref.read(rewardedUnlocksProvider.notifier).unlock(
+        ProZones.library,
+      );
+      return true;
+    case RewardedOutcome.dismissed:
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l.rewardedDismissed)));
+      return false;
+    case RewardedOutcome.failed:
+    case RewardedOutcome.unavailable:
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l.adFailed)));
+      return false;
+  }
+}
+
+class ScheduleApp extends ConsumerStatefulWidget {
+  const ScheduleApp({super.key});
+  @override
+  ConsumerState<ScheduleApp> createState() => _AppState();
+}
+
+class _AppState extends ConsumerState<ScheduleApp> {
+  late final GoRouter router = GoRouter(
+    routes: [
+      GoRoute(path: '/', builder: (_, _) => const Shell()),
+      GoRoute(path: '/settings', builder: (_, _) => const Shell(tab: 3)),
+      GoRoute(
+        path: '/privacy',
+        builder: (_, _) => const PolicyPage(terms: false),
+      ),
+      GoRoute(path: '/terms', builder: (_, _) => const PolicyPage(terms: true)),
+      GoRoute(
+        path: '/routine/:id',
+        builder: (_, state) => RoutinePage(id: state.pathParameters['id']!),
+      ),
+    ],
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      ref.read(languageProvider.notifier).restore();
+      ref.read(appearanceProvider.notifier).restore();
+      ref.read(boardProvider.notifier).restore();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => MaterialApp.router(
+    debugShowCheckedModeBanner: false,
+    locale: Locale(ref.watch(languageProvider)),
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    theme: buildTheme(
+      Brightness.light,
+      arabic: ref.watch(languageProvider) == 'ar',
+    ),
+    darkTheme: buildTheme(
+      Brightness.dark,
+      arabic: ref.watch(languageProvider) == 'ar',
+    ),
+    themeMode: switch (ref.watch(appearanceProvider)) {
+      'light' => ThemeMode.light,
+      'dark' => ThemeMode.dark,
+      _ => ThemeMode.system,
+    },
+    routerConfig: router,
+  );
+}
+
+/// The picture for a card. One map, so a new card in the content picks an
+/// existing picture and never a blank box.
+IconData cardIcon(String name) => switch (name) {
+  'wake' => Icons.alarm,
+  'sun' => Icons.wb_sunny_outlined,
+  'moon' => Icons.bedtime_outlined,
+  'bed' => Icons.bed_outlined,
+  'water' => Icons.water_drop_outlined,
+  'shirt' => Icons.checkroom,
+  'dress' => Icons.woman_outlined,
+  'trousers' => Icons.accessibility_new,
+  'coat' => Icons.dry_cleaning_outlined,
+  'sock' => Icons.shopping_bag_outlined,
+  'shoe' => Icons.directions_walk,
+  'hat' => Icons.face_retouching_natural,
+  'scarf' => Icons.air,
+  'glove' => Icons.back_hand_outlined,
+  'belt' => Icons.horizontal_rule,
+  'glasses' => Icons.visibility_outlined,
+  'teeth' => Icons.sentiment_satisfied_outlined,
+  'brush' => Icons.brush_outlined,
+  'hands' => Icons.wash_outlined,
+  'soap' => Icons.bubble_chart_outlined,
+  'towel' => Icons.dry_outlined,
+  'bath' => Icons.bathtub_outlined,
+  'toilet' => Icons.wc_outlined,
+  'tissue' => Icons.medical_services_outlined,
+  'lotion' => Icons.spa_outlined,
+  'nail' => Icons.content_cut,
+  'spray' => Icons.blur_on,
+  'ear' => Icons.hearing_outlined,
+  'food' => Icons.restaurant_outlined,
+  'spoon' => Icons.restaurant_menu,
+  'plate' => Icons.local_dining_outlined,
+  'cup' => Icons.local_cafe_outlined,
+  'table' => Icons.table_restaurant_outlined,
+  'bag' => Icons.backpack_outlined,
+  'school' => Icons.school_outlined,
+  'book' => Icons.menu_book_outlined,
+  'paper' => Icons.description_outlined,
+  'clock' => Icons.schedule,
+  'calendar' => Icons.calendar_month_outlined,
+  'blocks' => Icons.view_module_outlined,
+  'toy' => Icons.toys_outlined,
+  'puzzle' => Icons.extension_outlined,
+  'ball' => Icons.sports_soccer,
+  'bike' => Icons.pedal_bike,
+  'car' => Icons.directions_car_outlined,
+  'bus' => Icons.directions_bus_outlined,
+  'art' => Icons.palette_outlined,
+  'music' => Icons.music_note_outlined,
+  'tidy' => Icons.cleaning_services_outlined,
+  'basket' => Icons.shopping_basket_outlined,
+  'bin' => Icons.delete_outline,
+  'broom' => Icons.cleaning_services,
+  'plant' => Icons.local_florist_outlined,
+  'pet' => Icons.pets_outlined,
+  'home' => Icons.home_outlined,
+  'door' => Icons.door_front_door_outlined,
+  'key' => Icons.vpn_key_outlined,
+  'park' => Icons.park_outlined,
+  'shop' => Icons.storefront_outlined,
+  'ticket' => Icons.confirmation_number_outlined,
+  'money' => Icons.payments_outlined,
+  'doctor' => Icons.medical_information_outlined,
+  'thermometer' => Icons.thermostat,
+  'pill' => Icons.medication_outlined,
+  'bandage' => Icons.healing_outlined,
+  'mask' => Icons.masks_outlined,
+  'walk' => Icons.directions_walk_outlined,
+  'wind' => Icons.air_outlined,
+  'happy' => Icons.sentiment_very_satisfied_outlined,
+  'sad' => Icons.sentiment_dissatisfied_outlined,
+  'angry' => Icons.sentiment_very_dissatisfied_outlined,
+  'scared' => Icons.sentiment_neutral_outlined,
+  'tired' => Icons.nightlight_outlined,
+  'quiet' => Icons.volume_off_outlined,
+  'rest' => Icons.self_improvement_outlined,
+  'talk' => Icons.chat_bubble_outline,
+  'hand' => Icons.pan_tool_outlined,
+  'star' => Icons.star_outline,
+  'family' => Icons.family_restroom,
+  'tv' => Icons.tv_outlined,
+  'tablet' => Icons.tablet_mac_outlined,
+  'scissors' => Icons.content_cut,
+  'mirror' => Icons.crop_portrait,
+  'bubble' => Icons.bubble_chart,
+  'eye' => Icons.visibility,
+  _ => Icons.check_circle_outline,
+};
+
+String categoryLabel(BuildContext c, String cat) => switch (cat) {
+  'morning' => c.l.catMorning,
+  'hygiene' => c.l.catHygiene,
+  'dressing' => c.l.catDressing,
+  'meals' => c.l.catMeals,
+  'school' => c.l.catSchool,
+  'homework' => c.l.catHomework,
+  'play' => c.l.catPlay,
+  'tidy' => c.l.catTidy,
+  'bedtime' => c.l.catBedtime,
+  'outings' => c.l.catOutings,
+  'health' => c.l.catHealth,
+  'feelings' => c.l.catFeelings,
+  'family' => c.l.catFamily,
+  _ => c.l.catSpecial,
+};
+
+class Shell extends ConsumerStatefulWidget {
+  const Shell({super.key, this.tab = 0});
+  final int tab;
+  @override
+  ConsumerState<Shell> createState() => _ShellState();
+}
+
+class _ShellState extends ConsumerState<Shell> {
+  late int _tab = widget.tab;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final board = ref.watch(boardProvider);
+    final library = ref.watch(libraryProvider);
+    if (!board.onboarded) return const Onboarding();
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          l.brand,
+          style: Theme.of(context).textTheme.labelLarge!.copyWith(
+            letterSpacing: 1.4,
+            fontWeight: FontWeight.w800,
+            color: Theme.of(context).colorScheme.primary,
+          ),
+        ),
+        actions: [
+          IconButton(
+            tooltip: l.settings,
+            icon: const Icon(Icons.settings_outlined),
+            onPressed: () => setState(() => _tab = 3),
+          ),
+        ],
+      ),
+      body: library.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (_, _) => Center(child: Text(l.tryAgain)),
+        data: (data) => IndexedStack(
+          index: _tab,
+          children: [
+            TodayTab(
+              library: data,
+              onChooseRoutine: () => setState(() => _tab = 1),
+            ),
+            RoutinesTab(library: data),
+            FirstThenTab(library: data),
+            CardsTab(library: data),
+          ],
+        ),
+      ),
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const BannerAdBar(),
+          NavigationBar(
+            selectedIndex: _tab,
+            onDestinationSelected: (i) => setState(() => _tab = i),
+            destinations: [
+              NavigationDestination(
+                icon: const Icon(Icons.today_outlined),
+                label: l.homeTab,
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.list_alt_outlined),
+                label: l.routinesTab,
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.swap_horiz),
+                label: l.firstThenTab,
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.grid_view_outlined),
+                label: l.cardsTab,
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class Onboarding extends ConsumerStatefulWidget {
+  const Onboarding({super.key});
+  @override
+  ConsumerState<Onboarding> createState() => _OnboardingState();
+}
+
+class _OnboardingState extends ConsumerState<Onboarding> {
+  final _name = TextEditingController();
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final theme = Theme.of(context);
+    return Scaffold(
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: AppConfig.pageWidth),
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(AppConfig.pagePadding),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const SizedBox(height: 32),
+                  const Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: IconBadge(Icons.view_timeline_outlined),
+                  ),
+                  const SizedBox(height: 20),
+                  Text(
+                    l.welcomeTitle,
+                    style: theme.textTheme.headlineMedium!.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    l.welcomeBody,
+                    style: theme.textTheme.bodyLarge!.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                      height: 1.5,
+                    ),
+                  ),
+                  const SizedBox(height: 28),
+                  TextField(
+                    controller: _name,
+                    textCapitalization: TextCapitalization.words,
+                    decoration: InputDecoration(
+                      labelText: l.childNameLabel,
+                      hintText: l.childNameHint,
+                      border: const OutlineInputBorder(),
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  FilledButton(
+                    onPressed: () => ref
+                        .read(boardProvider.notifier)
+                        .setName(_name.text),
+                    child: Text(l.startButton),
+                  ),
+                  TextButton(
+                    onPressed: () =>
+                        ref.read(boardProvider.notifier).skipOnboarding(),
+                    child: Text(l.skipForNow),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class TodayTab extends ConsumerWidget {
+  const TodayTab({super.key, required this.library, required this.onChooseRoutine});
+  final Library library;
+  final VoidCallback onChooseRoutine;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l;
+    final theme = Theme.of(context);
+    final locale = Localizations.localeOf(context).languageCode;
+    final board = ref.watch(boardProvider);
+    final now = DateTime.now();
+    final routine = library.routine(board.routineId);
+    final steps = library.stepsOf(routine);
+    final done = board.doneCount(now, steps);
+    final current = board.nowCard(now, steps);
+    final next = board.nextCard(now, steps);
+    final name = board.childName.isEmpty ? l.childNameLabel : board.childName;
+
+    if (routine == null) {
+      return ListView(
+        padding: const EdgeInsets.fromLTRB(
+          AppConfig.pagePadding,
+          8,
+          AppConfig.pagePadding,
+          24,
+        ),
+        children: [
+          Text(
+            l.noRoutineTitle,
+            style: theme.textTheme.headlineMedium!.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(l.noRoutineBody),
+          const SizedBox(height: 20),
+          FilledButton(
+            onPressed: onChooseRoutine,
+            child: Text(l.chooseRoutine),
+          ),
+        ],
+      );
+    }
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(
+        AppConfig.pagePadding,
+        8,
+        AppConfig.pagePadding,
+        24,
+      ),
+      children: [
+        Text(
+          l.todayEyebrow(name),
+          style: theme.textTheme.labelLarge!.copyWith(
+            color: theme.colorScheme.primary,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 0.6,
+          ),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          routine.title(locale),
+          style: theme.textTheme.headlineMedium!.copyWith(
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          l.progress('$done', '${steps.length}'),
+          style: theme.textTheme.bodyMedium!.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
+        const SizedBox(height: 10),
+        LinearProgressIndicator(
+          value: steps.isEmpty ? 0 : done / steps.length,
+          minHeight: 8,
+        ),
+        const SizedBox(height: 16),
+        if (steps.isNotEmpty && current != null)
+          Card(
+            color: theme.colorScheme.secondaryContainer,
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Row(
+                children: [
+                  IconBadge(cardIcon(current.icon)),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l.nowLabel,
+                          style: theme.textTheme.labelLarge!.copyWith(
+                            color: theme.colorScheme.onSecondaryContainer,
+                          ),
+                        ),
+                        Text(
+                          current.label(locale),
+                          style: theme.textTheme.titleLarge!.copyWith(
+                            color: theme.colorScheme.onSecondaryContainer,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        if (next != null)
+                          Text(
+                            '${l.nextLabel}: ${next.label(locale)}',
+                            style: theme.textTheme.bodySmall!.copyWith(
+                              color: theme.colorScheme.onSecondaryContainer,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  FilledButton(
+                    onPressed: () =>
+                        ref.read(boardProvider.notifier).toggle(current.id, now),
+                    child: Text(l.doneLabel),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        const SizedBox(height: 12),
+        for (final card in steps)
+          Card(
+            color: board.isDone(card.id, now)
+                ? theme.colorScheme.surfaceContainerHigh
+                : null,
+            child: ListTile(
+              leading: Icon(
+                cardIcon(card.icon),
+                size: 30,
+                color: board.isDone(card.id, now)
+                    ? theme.colorScheme.primary
+                    : theme.colorScheme.onSurfaceVariant,
+              ),
+              title: Text(
+                card.label(locale),
+                style: theme.textTheme.titleMedium!.copyWith(
+                  decoration: board.isDone(card.id, now)
+                      ? TextDecoration.lineThrough
+                      : null,
+                ),
+              ),
+              trailing: Icon(
+                board.isDone(card.id, now)
+                    ? Icons.check_circle
+                    : Icons.radio_button_unchecked,
+                color: board.isDone(card.id, now)
+                    ? theme.colorScheme.primary
+                    : theme.colorScheme.outlineVariant,
+              ),
+              onTap: () => ref.read(boardProvider.notifier).toggle(card.id, now),
+            ),
+          ),
+        if (steps.isNotEmpty && done == steps.length)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Card(
+              color: theme.colorScheme.tertiaryContainer,
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Text(
+                  l.allDone,
+                  style: TextStyle(
+                    color: theme.colorScheme.onTertiaryContainer,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            Expanded(
+              child: OutlinedButton.icon(
+                onPressed: () => ref.read(boardProvider.notifier).resetDay(),
+                icon: const Icon(Icons.restart_alt),
+                label: Text(l.resetDay),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: OutlinedButton.icon(
+                onPressed: () => ref.read(boardProvider.notifier).toggle(
+                  steps.isEmpty ? '' : steps.first.id,
+                  now,
+                ),
+                icon: const Icon(Icons.share_outlined),
+                label: Text(l.shareList),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 16),
+        Text(
+          l.streak('${board.streak}'),
+          style: theme.textTheme.bodyMedium!.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
+        const SizedBox(height: 24),
+        const NativeAdCard(),
+      ],
+    );
+  }
+}
+
+class RoutinesTab extends ConsumerWidget {
+  const RoutinesTab({super.key, required this.library});
+  final Library library;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l;
+    final theme = Theme.of(context);
+    final locale = Localizations.localeOf(context).languageCode;
+    final board = ref.watch(boardProvider);
+    final open = libraryOpen(ref);
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(
+        AppConfig.pagePadding,
+        8,
+        AppConfig.pagePadding,
+        24,
+      ),
+      children: [
+        Text(
+          l.routinesTitle,
+          style: theme.textTheme.headlineMedium!.copyWith(
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          l.routinesIntro,
+          style: theme.textTheme.bodyLarge!.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
+        const SizedBox(height: 16),
+        for (final (index, routine) in library.routines.indexed) ...[
+          Card(
+            child: ListTile(
+              leading: Icon(cardIcon(routine.icon), size: 30),
+              title: Text(
+                routine.title(locale),
+                style: theme.textTheme.titleMedium!.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              subtitle: Text(
+                '${l.stepsCount('${routine.steps.length}')} · '
+                '${routine.note(locale)}',
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+              trailing: board.routineId == routine.id
+                  ? Icon(Icons.check_circle, color: theme.colorScheme.primary)
+                  : (open || index < IAPConfig.freeRoutines)
+                  ? forwardChevron(context)
+                  : const Icon(Icons.lock_outline),
+              onTap: () {
+                if (open || index < IAPConfig.freeRoutines) {
+                  context.push('/routine/${routine.id}');
+                } else {
+                  openProOffer(context, ref);
+                }
+              },
+            ),
+          ),
+          const SizedBox(height: 10),
+        ],
+        if (!open)
+          Card(
+            color: theme.colorScheme.tertiaryContainer,
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l.lockedTitle,
+                    style: theme.textTheme.titleMedium!.copyWith(
+                      color: theme.colorScheme.onTertiaryContainer,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    l.proLockedNote,
+                    style: TextStyle(
+                      color: theme.colorScheme.onTertiaryContainer,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class RoutinePage extends ConsumerWidget {
+  const RoutinePage({super.key, required this.id});
+  final String id;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l;
+    final theme = Theme.of(context);
+    final locale = Localizations.localeOf(context).languageCode;
+    final library = ref.watch(libraryProvider).asData?.value;
+    final routine = library?.routine(id);
+    if (library == null || routine == null) {
+      return Scaffold(appBar: AppBar(), body: Center(child: Text(l.tryAgain)));
+    }
+    final steps = library.stepsOf(routine);
+    return Scaffold(
+      appBar: AppBar(title: Text(routine.title(locale))),
+      body: ListView(
+        padding: const EdgeInsets.all(AppConfig.pagePadding),
+        children: [
+          Text(
+            routine.title(locale),
+            style: theme.textTheme.headlineMedium!.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(routine.note(locale), style: theme.textTheme.bodyLarge),
+          const SizedBox(height: 16),
+          for (final (i, card) in steps.indexed)
+            Card(
+              child: ListTile(
+                leading: CircleAvatar(
+                  backgroundColor: theme.colorScheme.secondaryContainer,
+                  child: Text('${i + 1}'),
+                ),
+                title: Text(card.label(locale)),
+                trailing: Icon(cardIcon(card.icon)),
+              ),
+            ),
+          const SizedBox(height: 20),
+          FilledButton(
+            onPressed: () {
+              ref.read(boardProvider.notifier).useRoutine(routine.id);
+              Navigator.of(context).maybePop();
+            },
+            child: Text(l.useRoutine),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class FirstThenTab extends ConsumerStatefulWidget {
+  const FirstThenTab({super.key, required this.library});
+  final Library library;
+  @override
+  ConsumerState<FirstThenTab> createState() => _FirstThenTabState();
+}
+
+class _FirstThenTabState extends ConsumerState<FirstThenTab> {
+  String? _first;
+  String? _then;
+
+  Future<void> _pick(bool first) async {
+    final locale = Localizations.localeOf(context).languageCode;
+    final picked = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      builder: (ctx) => DraggableScrollableSheet(
+        expand: false,
+        initialChildSize: 0.8,
+        builder: (ctx, controller) => ListView.builder(
+          controller: controller,
+          itemCount: widget.library.cards.length,
+          itemBuilder: (ctx, i) {
+            final card = widget.library.cards[i];
+            return ListTile(
+              leading: Icon(cardIcon(card.icon)),
+              title: Text(card.label(locale)),
+              onTap: () => Navigator.pop(ctx, card.id),
+            );
+          },
+        ),
+      ),
+    );
+    if (picked == null) return;
+    setState(() {
+      if (first) {
+        _first = picked;
+      } else {
+        _then = picked;
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final theme = Theme.of(context);
+    final locale = Localizations.localeOf(context).languageCode;
+    final board = ref.watch(boardProvider);
+    final open = libraryOpen(ref);
+    final firstCard = widget.library.card(_first);
+    final thenCard = widget.library.card(_then);
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(
+        AppConfig.pagePadding,
+        8,
+        AppConfig.pagePadding,
+        24,
+      ),
+      children: [
+        Text(
+          l.firstThenTitle,
+          style: theme.textTheme.headlineMedium!.copyWith(
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          l.firstThenIntro,
+          style: theme.textTheme.bodyLarge!.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
+        const SizedBox(height: 16),
+        _BoardSlot(
+          label: l.firstCard,
+          card: firstCard,
+          locale: locale,
+          onTap: () => _pick(true),
+        ),
+        const SizedBox(height: 12),
+        _BoardSlot(
+          label: l.thenCard,
+          card: thenCard,
+          locale: locale,
+          onTap: () => _pick(false),
+        ),
+        const SizedBox(height: 16),
+        Row(
+          children: [
+            Expanded(
+              child: FilledButton(
+                onPressed: firstCard == null || thenCard == null
+                    ? null
+                    : () {
+                        ref.read(boardProvider.notifier).addBoard(
+                          FirstThen(
+                            id: 'b${DateTime.now().millisecondsSinceEpoch}',
+                            first: firstCard.id,
+                            then: thenCard.id,
+                          ),
+                        );
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text(l.boardSaved)),
+                        );
+                      },
+                child: Text(l.save),
+              ),
+            ),
+            const SizedBox(width: 10),
+            OutlinedButton(
+              onPressed: () => setState(() {
+                _first = null;
+                _then = null;
+              }),
+              child: Text(l.clearBoard),
+            ),
+          ],
+        ),
+        const SizedBox(height: 20),
+        for (final saved in board.boards)
+          Card(
+            child: ListTile(
+              leading: Icon(
+                cardIcon(widget.library.card(saved.first)?.icon ?? 'star'),
+              ),
+              title: Text(
+                '${widget.library.card(saved.first)?.label(locale) ?? ''} → '
+                '${widget.library.card(saved.then)?.label(locale) ?? ''}',
+              ),
+              trailing: IconButton(
+                icon: const Icon(Icons.close),
+                onPressed: () =>
+                    ref.read(boardProvider.notifier).removeBoard(saved.id),
+              ),
+            ),
+          ),
+        if (!open && board.boards.length >= IAPConfig.freeFirstThen) ...[
+          const SizedBox(height: 12),
+          FilledButton(
+            onPressed: () => openProOffer(context, ref),
+            child: Text(l.unlockPro),
+          ),
+        ],
+        const SizedBox(height: 24),
+      ],
+    );
+  }
+}
+
+class _BoardSlot extends StatelessWidget {
+  const _BoardSlot({
+    required this.label,
+    required this.card,
+    required this.locale,
+    required this.onTap,
+  });
+  final String label;
+  final PictureCard? card;
+  final String locale;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      color: theme.colorScheme.secondaryContainer,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(24),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                label,
+                style: theme.textTheme.labelLarge!.copyWith(
+                  color: theme.colorScheme.onSecondaryContainer,
+                  letterSpacing: 0.6,
+                ),
+              ),
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  Icon(
+                    card == null ? Icons.add_circle_outline : cardIcon(card!.icon),
+                    size: 42,
+                    color: theme.colorScheme.onSecondaryContainer,
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Text(
+                      card?.label(locale) ?? label,
+                      style: theme.textTheme.headlineSmall!.copyWith(
+                        color: theme.colorScheme.onSecondaryContainer,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class CardsTab extends ConsumerStatefulWidget {
+  const CardsTab({super.key, required this.library});
+  final Library library;
+  @override
+  ConsumerState<CardsTab> createState() => _CardsTabState();
+}
+
+class _CardsTabState extends ConsumerState<CardsTab> {
+  String _query = '';
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final theme = Theme.of(context);
+    final locale = Localizations.localeOf(context).languageCode;
+    final board = ref.watch(boardProvider);
+    final open = libraryOpen(ref);
+    final matches = [
+      for (final card in widget.library.cards)
+        if (_query.isEmpty ||
+            card.label(locale).toLowerCase().contains(_query.toLowerCase()))
+          card,
+    ];
+    final categories = <String>{for (final card in matches) card.cat};
+    final favouriteCards = [
+      for (final card in widget.library.cards)
+        if (board.favourites.contains(card.id)) card,
+    ];
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(
+        AppConfig.pagePadding,
+        8,
+        AppConfig.pagePadding,
+        24,
+      ),
+      children: [
+        Text(
+          l.cardsTitle,
+          style: theme.textTheme.headlineMedium!.copyWith(
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          l.cardsIntro,
+          style: theme.textTheme.bodyLarge!.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
+        const SizedBox(height: 12),
+        TextField(
+          decoration: InputDecoration(
+            prefixIcon: const Icon(Icons.search),
+            hintText: l.searchHint,
+            border: const OutlineInputBorder(),
+          ),
+          onChanged: (v) => setState(() => _query = v.trim()),
+        ),
+        const SizedBox(height: 16),
+        if (favouriteCards.isNotEmpty) ...[
+          Text(
+            l.favourites,
+            style: theme.textTheme.titleMedium!.copyWith(
+              color: theme.colorScheme.primary,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final card in favouriteCards)
+                _CardChip(
+                  card: card,
+                  locale: locale,
+                  favourite: true,
+                  onTap: () =>
+                      ref.read(boardProvider.notifier).toggleFavourite(card.id),
+                ),
+            ],
+          ),
+          const SizedBox(height: 20),
+        ],
+        if (matches.isEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 24),
+            child: Text(l.noResults),
+          ),
+        for (final cat in categories) ...[
+          Padding(
+            padding: const EdgeInsets.only(top: 12, bottom: 8),
+            child: Text(
+              categoryLabel(context, cat),
+              style: theme.textTheme.titleMedium,
+            ),
+          ),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final card in matches.where((c) => c.cat == cat))
+                _CardChip(
+                  card: card,
+                  locale: locale,
+                  favourite: board.favourites.contains(card.id),
+                  locked:
+                      !open &&
+                      !board.favourites.contains(card.id) &&
+                      widget.library.cards.indexOf(card) >= IAPConfig.freeCards,
+                  onTap: () {
+                    if (!open &&
+                        !board.favourites.contains(card.id) &&
+                        widget.library.cards.indexOf(card) >=
+                            IAPConfig.freeCards) {
+                      openProOffer(context, ref);
+                      return;
+                    }
+                    ref.read(boardProvider.notifier).toggleFavourite(card.id);
+                  },
+                ),
+            ],
+          ),
+        ],
+        if (!open) ...[
+          const SizedBox(height: 20),
+          FilledButton(
+            onPressed: () => openProOffer(context, ref),
+            child: Text(l.unlockPro),
+          ),
+        ],
+        const SizedBox(height: 24),
+      ],
+    );
+  }
+}
+
+class _CardChip extends StatelessWidget {
+  const _CardChip({
+    required this.card,
+    required this.locale,
+    required this.favourite,
+    required this.onTap,
+    this.locked = false,
+  });
+  final PictureCard card;
+  final String locale;
+  final bool favourite, locked;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return ActionChip(
+      avatar: Icon(
+        locked ? Icons.lock_outline : cardIcon(card.icon),
+        size: 20,
+        color: theme.colorScheme.primary,
+      ),
+      label: Text(card.label(locale)),
+      backgroundColor: favourite
+          ? theme.colorScheme.secondaryContainer
+          : theme.colorScheme.surfaceContainerHigh,
+      onPressed: onTap,
+    );
+  }
+}
+
+class SettingsTab extends ConsumerStatefulWidget {
+  const SettingsTab({super.key});
+  @override
+  ConsumerState<SettingsTab> createState() => _SettingsTabState();
+}
+
+class _SettingsTabState extends ConsumerState<SettingsTab> {
+  bool _reminder = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final theme = Theme.of(context);
+    final board = ref.watch(boardProvider);
+    final language = ref.watch(languageProvider);
+    final appearance = ref.watch(appearanceProvider);
+    final pro = ref.watch(proActiveProvider);
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(
+        AppConfig.pagePadding,
+        8,
+        AppConfig.pagePadding,
+        24,
+      ),
+      children: [
+        Text(
+          l.settings,
+          style: theme.textTheme.headlineMedium!.copyWith(
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+        const SizedBox(height: 16),
+        Card(
+          child: Column(
+            children: [
+              ListTile(
+                leading: const Icon(Icons.child_care_outlined),
+                title: Text(l.childProfile),
+                subtitle: Text(
+                  board.childName.isEmpty ? l.childNameLabel : board.childName,
+                ),
+                trailing: forwardChevron(context),
+                onTap: _editChild,
+              ),
+              ListTile(
+                leading: const Icon(Icons.notifications_outlined),
+                title: Text(l.reminderTitle),
+                subtitle: Text(
+                  _reminder ? l.reminderOn('07:00') : l.reminderOff,
+                ),
+                trailing: Switch(value: _reminder, onChanged: _toggleReminder),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        Card(
+          child: Column(
+            children: [
+              ListTile(
+                leading: const Icon(Icons.translate),
+                title: Text(l.language),
+                trailing: Text(language == 'ar' ? l.arabic : l.english),
+                onTap: () => ref
+                    .read(languageProvider.notifier)
+                    .select(language == 'ar' ? 'en' : 'ar'),
+              ),
+              ListTile(
+                leading: const Icon(Icons.brightness_6_outlined),
+                title: Text(l.appearance),
+                trailing: Text(switch (appearance) {
+                  'light' => l.light,
+                  'dark' => l.dark,
+                  _ => l.system,
+                }),
+                onTap: () => ref
+                    .read(appearanceProvider.notifier)
+                    .select(switch (appearance) {
+                      'system' => 'light',
+                      'light' => 'dark',
+                      _ => 'system',
+                    }),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.workspace_premium_outlined),
+            title: Text(pro ? l.proActive : l.proTitle),
+            subtitle: Text(l.proBody),
+            trailing: forwardChevron(context),
+            onTap: () => openProOffer(context, ref),
+          ),
+        ),
+        const SizedBox(height: 12),
+        Card(
+          child: Column(
+            children: [
+              ListTile(
+                leading: const Icon(Icons.share_outlined),
+                title: Text(l.ourApps),
+                onTap: () => SharePlus.instance.share(
+                  ShareParams(
+                    text: '${AppConfig.nameEn} ${AppConfig.playStore}',
+                  ),
+                ),
+              ),
+              ListTile(
+                leading: const Icon(Icons.star_outline),
+                title: Text(l.rateApp),
+                onTap: () async {
+                  final review = InAppReview.instance;
+                  if (await review.isAvailable()) {
+                    await review.openStoreListing(
+                      appStoreId: AppConfig.appStoreId,
+                    );
+                  }
+                },
+              ),
+              ListTile(
+                leading: const Icon(Icons.privacy_tip_outlined),
+                title: Text(l.privacy),
+                onTap: () => context.push('/privacy'),
+              ),
+              ListTile(
+                leading: const Icon(Icons.description_outlined),
+                title: Text(l.terms),
+                onTap: () => context.push('/terms'),
+              ),
+              ListTile(
+                leading: const Icon(Icons.chat_outlined),
+                title: Text(l.contact),
+                subtitle: Text(l.whatsappCta),
+                onTap: () => launchUrl(
+                  AppConfig.getWhatsappUrl(language),
+                  mode: LaunchMode.externalApplication,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        FutureBuilder<PackageInfo>(
+          future: PackageInfo.fromPlatform(),
+          builder: (context, snapshot) => Text(
+            '${l.version(snapshot.data?.version ?? '')} · '
+            '${AppConfig.developerName}',
+            style: theme.textTheme.bodySmall,
+          ),
+        ),
+        const SizedBox(height: 24),
+      ],
+    );
+  }
+
+  Future<void> _toggleReminder(bool value) async {
+    final l = context.l;
+    final messenger = ScaffoldMessenger.of(context);
+    if (!value) {
+      await Reminder.cancel();
+      if (mounted) setState(() => _reminder = false);
+      return;
+    }
+    final allowed = await Reminder.requestPermission();
+    if (!allowed) {
+      messenger.showSnackBar(SnackBar(content: Text(l.reminderDenied)));
+      return;
+    }
+    await Reminder.scheduleDaily(
+      hour: 7,
+      minute: 0,
+      title: AppConfig.nameEn,
+      body: l.reminderBody,
+    );
+    if (mounted) setState(() => _reminder = true);
+  }
+
+  Future<void> _editChild() async {
+    final l = context.l;
+    final controller = TextEditingController(
+      text: ref.read(boardProvider).childName,
+    );
+    final saved = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l.childProfile),
+        content: TextField(
+          controller: controller,
+          decoration: InputDecoration(labelText: l.childName),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(l.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(l.save),
+          ),
+        ],
+      ),
+    );
+    if (saved == true) {
+      ref.read(boardProvider.notifier).setName(controller.text);
+    }
+    controller.dispose();
+  }
+}
