@@ -28,7 +28,19 @@ Future<void> main() async {
   unawaited(AdsInit.start().then((_) => FullScreenAds.preloadAll()));
   unawaited(ProStore.instance.start());
   unawaited(Reminder.init());
-  runApp(const ProviderScope(child: ScheduleApp()));
+  runApp(
+    ProviderScope(
+      overrides: [
+        proLibraryCountsProvider.overrideWith((ref) {
+          final library = ref.watch(libraryProvider).asData?.value;
+          return library == null
+              ? null
+              : (routines: library.routines.length, cards: library.cards.length);
+        }),
+      ],
+      child: const ScheduleApp(),
+    ),
+  );
 }
 
 final libraryProvider = FutureProvider<Library>(
@@ -429,7 +441,11 @@ class _OnboardingState extends ConsumerState<Onboarding> {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    l.welcomeBody,
+                    l.welcomeBody(
+                      ref.watch(libraryProvider).asData?.value.routines.length ??
+                          0,
+                      ref.watch(libraryProvider).asData?.value.cards.length ?? 0,
+                    ),
                     style: theme.textTheme.bodyLarge!.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
                       height: 1.5,
@@ -1217,7 +1233,10 @@ class _CardsTabState extends ConsumerState<CardsTab> {
         ),
         const SizedBox(height: 8),
         Text(
-          l.cardsIntro,
+          l.cardsIntro(
+            widget.library.cards.length,
+            widget.library.cards.map((c) => c.cat).toSet().length,
+          ),
           style: theme.textTheme.bodyLarge!.copyWith(
             color: theme.colorScheme.onSurfaceVariant,
           ),

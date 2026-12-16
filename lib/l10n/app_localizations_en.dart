@@ -95,8 +95,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeTitle => 'A day your child can see';
 
   @override
-  String get welcomeBody =>
-      'Picture routines for mornings, bedtime, school and outings. 24 ready routines, 363 picture cards, and a first-then board for the hard moments.';
+  String welcomeBody(int routines, int cards) {
+    return 'Picture routines for mornings, bedtime, school and outings. $routines ready routines, $cards picture cards, and a first-then board for the hard moments.';
+  }
 
   @override
   String get childNameLabel => 'Your child\'s name';
@@ -197,8 +198,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cardsTitle => 'Picture cards';
 
   @override
-  String get cardsIntro =>
-      '363 cards in 14 groups. Star the ones you use and they come first.';
+  String cardsIntro(int cards, int groups) {
+    return '$cards cards in $groups groups. Star the ones you use and they come first.';
+  }
 
   @override
   String get searchCards => 'Search cards';

@@ -266,8 +266,8 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeBody.
   ///
   /// In en, this message translates to:
-  /// **'Picture routines for mornings, bedtime, school and outings. 24 ready routines, 363 picture cards, and a first-then board for the hard moments.'**
-  String get welcomeBody;
+  /// **'Picture routines for mornings, bedtime, school and outings. {routines} ready routines, {cards} picture cards, and a first-then board for the hard moments.'**
+  String welcomeBody(int routines, int cards);
 
   /// No description provided for @childNameLabel.
   ///
@@ -446,8 +446,8 @@ abstract class AppLocalizations {
   /// No description provided for @cardsIntro.
   ///
   /// In en, this message translates to:
-  /// **'363 cards in 14 groups. Star the ones you use and they come first.'**
-  String get cardsIntro;
+  /// **'{cards} cards in {groups} groups. Star the ones you use and they come first.'**
+  String cardsIntro(int cards, int groups);
 
   /// No description provided for @searchCards.
   ///

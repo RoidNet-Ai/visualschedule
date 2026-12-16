@@ -28,10 +28,20 @@ class StoreOffer {
 
 /// What the paid tier actually contains: the numbers are the ones in
 /// assets/checklists.json, so the sheet cannot drift from the content.
-const _benefits = <StoreBenefit>[
+/// How much the library holds, so the paywall counts it instead of typing a
+/// number. main.dart overrides this with the real content.
+final proLibraryCountsProvider =
+    Provider<({int routines, int cards})?>((ref) => null);
+
+List<StoreBenefit> _benefitsFor(({int routines, int cards})? counts) =>
+    <StoreBenefit>[
   StoreBenefit(
-    en: 'All 24 routines and all 363 picture cards',
-    ar: 'كل الجداول الـ24 وكل البطاقات الـ363',
+    en: counts == null
+        ? 'Every routine and every picture card'
+        : 'All ${counts.routines} routines and all ${counts.cards} picture cards',
+    ar: counts == null
+        ? 'كل الجداول وكل البطاقات المصورة'
+        : 'كل الجداول الـ${counts.routines} وكل البطاقات الـ${counts.cards}',
   ),
   StoreBenefit(
     en: 'Unlimited first-then boards and the printable list',
@@ -60,7 +70,7 @@ final proOffersProvider = FutureProvider<List<StoreOffer>>((ref) async {
         // Store prices can carry Arabic-Indic digits by locale; the
         // app always shows Latin digits.
         price: latinDigits(price),
-        benefits: _benefits,
+        benefits: _benefitsFor(ref.watch(proLibraryCountsProvider)),
         openPurchase: () async {
           await store.buy(id);
         },
@@ -415,7 +425,7 @@ class _ProPageState extends ConsumerState<_ProPage> {
       children: [
         for (final b in (selected?.benefits.isNotEmpty ?? false)
             ? selected!.benefits
-            : _benefits)
+            : _benefitsFor(ref.watch(proLibraryCountsProvider)))
           ListTile(
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.check),

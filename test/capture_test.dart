@@ -69,6 +69,14 @@ void main() {
               languageProvider.overrideWith(() => _FixedLanguage(locale)),
               libraryProvider.overrideWith((ref) async => library),
               proOffersProvider.overrideWith((ref) async => const <StoreOffer>[]),
+              // The app overrides this with the real library, so the capture
+              // must too or the paywall shows its no-count fallback.
+              proLibraryCountsProvider.overrideWith(
+                (ref) => (
+                  routines: library.routines.length,
+                  cards: library.cards.length,
+                ),
+              ),
             ],
             // A fresh key per shot, so each screen builds its own State
             // instead of the previous shot's Shell being reused.

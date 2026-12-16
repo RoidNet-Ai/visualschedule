@@ -95,8 +95,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get welcomeTitle => 'يوم يراه طفلك';
 
   @override
-  String get welcomeBody =>
-      'جداول مصورة للصباح والنوم والمدرسة والخروج. 24 جدولاً جاهزاً و363 بطاقة مصورة ولوحة أولاً-ثم للحظات الصعبة.';
+  String welcomeBody(int routines, int cards) {
+    return 'جداول مصورة للصباح والنوم والمدرسة والخروج. $routines جدولاً جاهزاً و$cards بطاقة مصورة ولوحة أولاً-ثم للحظات الصعبة.';
+  }
 
   @override
   String get childNameLabel => 'اسم طفلك';
@@ -195,8 +196,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cardsTitle => 'البطاقات المصورة';
 
   @override
-  String get cardsIntro =>
-      '363 بطاقة في 14 مجموعة. علّم بالمفضلة ما تستخدمه ليأتي أولاً.';
+  String cardsIntro(int cards, int groups) {
+    return '$cards بطاقة في $groups مجموعة. علّم بالمفضلة ما تستخدمه ليأتي أولاً.';
+  }
 
   @override
   String get searchCards => 'ابحث في البطاقات';
