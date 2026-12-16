@@ -836,7 +836,12 @@ class RoutinePage extends ConsumerWidget {
                   child: Text('${i + 1}'),
                 ),
                 title: Text(card.label(locale)),
-                trailing: Icon(cardIcon(card.icon)),
+                trailing: CardArt(
+                  name: card.icon,
+                  size: 26,
+                  color: theme.colorScheme.primary,
+                  fallback: Icon(cardIcon(card.icon)),
+                ),
               ),
             ),
           const SizedBox(height: 20),
@@ -1358,6 +1363,9 @@ class _CardChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return ActionChip(
+      // Small chips keep the icon font: at this size the drawn pictures read
+      // worse than a crisp glyph. The drawn pictures are used where the card
+      // is the whole screen or a full row.
       avatar: Icon(
         locked ? Icons.lock_outline : cardIcon(card.icon),
         size: 20,
