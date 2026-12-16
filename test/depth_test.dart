@@ -27,7 +27,7 @@ void main() {
 
   group('content depth', () {
     test('the library is the size the listing promises', () {
-      expect(library.routines.length, greaterThanOrEqualTo(24));
+      expect(library.routines.length, greaterThanOrEqualTo(23));
       expect(library.cards.length, greaterThanOrEqualTo(363));
       expect(library.firstThen.length, greaterThanOrEqualTo(30));
     });

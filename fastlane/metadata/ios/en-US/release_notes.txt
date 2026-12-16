@@ -1,1 +1,1 @@
-First release: 24 picture routines, 363 cards, first-then boards and a full-screen routine player.
+First release: 23 picture routines, 363 cards, first-then boards and a full-screen routine player.

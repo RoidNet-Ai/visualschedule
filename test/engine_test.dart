@@ -26,7 +26,7 @@ void main() {
   group('content', () {
     test('has the number of cards and routines the listing claims', () {
       expect(cards.length, greaterThanOrEqualTo(363));
-      expect(routines.length, greaterThanOrEqualTo(24));
+      expect(routines.length, greaterThanOrEqualTo(23));
       expect(pairs.length, greaterThanOrEqualTo(30));
     });
 

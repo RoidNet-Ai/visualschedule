@@ -44,8 +44,8 @@ List<StoreBenefit> _benefitsFor(({int routines, int cards})? counts) =>
         : 'كل الجداول الـ${counts.routines} وكل البطاقات الـ${counts.cards}',
   ),
   StoreBenefit(
-    en: 'Unlimited first-then boards and the printable list',
-    ar: 'لوحات أولاً-ثم بلا حد وقائمة للطباعة',
+    en: 'Unlimited first-then boards',
+    ar: 'لوحات أولاً-ثم بلا حد',
   ),
   StoreBenefit(
     en: 'Remove all ads, and restore on your other devices.',

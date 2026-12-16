@@ -4,7 +4,7 @@ Visual Schedule is a picture routine app for the ordinary parts of the day: the 
 
 WHAT IS INSIDE
 
-24 ready routines
+23 ready routines
 Morning, bedtime, bath, getting dressed, school, after school, homework, dinner, tidy up, outings, doctor, dentist, haircut, weekend, sick day and evening, plus toilet training, handwashing, nap time, a shopping trip, a travel day and turning the screen off. Pick one, show it, follow it.
 
 363 picture cards in 14 groups

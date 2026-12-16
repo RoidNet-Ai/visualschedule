@@ -291,21 +291,6 @@
    ]
   },
   {
-   "id": "sickday",
-   "icon": "doctor",
-   "en": "A sick day",
-   "ar": "يوم مرض",
-   "noteEn": "A quiet day at home when your child is unwell.",
-   "noteAr": "يوم هادئ في البيت عندما يكون طفلك متعباً.",
-   "steps": [
-    "c338",
-    "c240",
-    "c005",
-    "c241",
-    "c153"
-   ]
-  },
-  {
    "id": "toilet",
    "icon": "toilet",
    "en": "Toilet, step by step",
