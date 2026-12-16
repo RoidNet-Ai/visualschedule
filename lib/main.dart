@@ -15,6 +15,7 @@ import 'ads/banner_ad_bar.dart';
 import 'ads/fullscreen_ads.dart';
 import 'ads/native_ad_card.dart';
 import 'app_config.dart';
+import 'art.dart';
 import 'iap_config.dart';
 import 'l10n/app_localizations.dart';
 import 'pro.dart';
@@ -616,12 +617,19 @@ class TodayTab extends ConsumerWidget {
                 ? theme.colorScheme.surfaceContainerHigh
                 : null,
             child: ListTile(
-              leading: Icon(
-                cardIcon(card.icon),
+              leading: CardArt(
+                name: card.icon,
                 size: 30,
                 color: board.isDone(card.id, now)
                     ? theme.colorScheme.primary
                     : theme.colorScheme.onSurfaceVariant,
+                fallback: Icon(
+                  cardIcon(card.icon),
+                  size: 30,
+                  color: board.isDone(card.id, now)
+                      ? theme.colorScheme.primary
+                      : theme.colorScheme.onSurfaceVariant,
+                ),
               ),
               title: Text(
                 card.label(locale),
@@ -905,10 +913,15 @@ class _RoutinePlayerState extends ConsumerState<RoutinePlayer> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(
-                        cardIcon(card.icon),
+                      CardArt(
+                        name: card.icon,
                         size: 140,
                         color: theme.colorScheme.primary,
+                        fallback: Icon(
+                          cardIcon(card.icon),
+                          size: 140,
+                          color: theme.colorScheme.primary,
+                        ),
                       ),
                       const SizedBox(height: 24),
                       Text(
