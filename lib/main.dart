@@ -343,12 +343,19 @@ class _ShellState extends ConsumerState<Shell> {
     if (!board.onboarded) return const Onboarding();
     return Scaffold(
       appBar: AppBar(
+        // The bar carries the app's own name, in the language the phone is
+        // reading, not the studio wordmark: this is the name a parent sees
+        // while they use the app and the name they will look for in the store.
         title: Text(
-          l.brand,
-          style: Theme.of(context).textTheme.labelLarge!.copyWith(
-            letterSpacing: 1.4,
-            fontWeight: FontWeight.w800,
-            color: Theme.of(context).colorScheme.primary,
+          Localizations.localeOf(context).languageCode == 'ar'
+              ? AppConfig.nameAr
+              : AppConfig.nameEn,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: Theme.of(context).textTheme.titleMedium!.copyWith(
+            fontSize: 19,
+            fontWeight: FontWeight.w700,
+            color: Theme.of(context).colorScheme.onSurface,
           ),
         ),
         actions: [
@@ -876,7 +883,7 @@ class RoutinePage extends ConsumerWidget {
     }
     final steps = library.stepsOf(routine);
     return Scaffold(
-      appBar: AppBar(title: Text(routine.title(locale))),
+      appBar: AppBar(),
       body: ListView(
         padding: const EdgeInsets.all(AppConfig.pagePadding),
         children: [
@@ -975,7 +982,7 @@ class _RoutinePlayerState extends ConsumerState<RoutinePlayer> {
     final card = steps[_step.clamp(0, steps.length - 1)];
     final last = _step >= steps.length - 1;
     return Scaffold(
-      appBar: AppBar(title: Text(routine.title(locale))),
+      appBar: AppBar(),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(AppConfig.pagePadding),
@@ -997,9 +1004,6 @@ class _RoutinePlayerState extends ConsumerState<RoutinePlayer> {
                     // This screen exists to be held up across a room: one
                     // picture, as large as the panel allows, and the words a
                     // parent says under it.
-                    final side = box.maxWidth < box.maxHeight * 0.86
-                        ? box.maxWidth
-                        : box.maxHeight * 0.86;
                     return Container(
                       width: double.infinity,
                       decoration: BoxDecoration(
@@ -1010,13 +1014,22 @@ class _RoutinePlayerState extends ConsumerState<RoutinePlayer> {
                       child: Column(
                         children: [
                           Expanded(
-                            child: Center(
-                              child: PictureBadge(
-                                name: card.icon,
-                                size: side * 0.94,
-                                emphasis: 1,
-                                tint: theme.colorScheme.surface,
-                              ),
+                            child: LayoutBuilder(
+                              builder: (context, inner) {
+                                // The panel gives the picture every pixel it
+                                // has: no band above it, no band below it.
+                                final fit = inner.maxWidth < inner.maxHeight
+                                    ? inner.maxWidth
+                                    : inner.maxHeight;
+                                return Center(
+                                  child: PictureBadge(
+                                    name: card.icon,
+                                    size: fit,
+                                    emphasis: 1,
+                                    tint: theme.colorScheme.surface,
+                                  ),
+                                );
+                              },
                             ),
                           ),
                           const SizedBox(height: 14),
@@ -1194,38 +1207,43 @@ class _FirstThenTabState extends ConsumerState<FirstThenTab> {
         ),
         const SizedBox(height: 20),
         for (final saved in board.boards)
-          Card(
-            child: ListTile(
-              leading: Icon(
-                cardIcon(widget.library.card(saved.first)?.icon ?? 'star'),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Material(
+              color: theme.colorScheme.surfaceContainerHigh.withValues(
+                alpha: 0.5,
               ),
-              title: Row(
-                children: [
-                  Flexible(
-                    child: Text(
-                      widget.library.card(saved.first)?.label(locale) ?? '',
+              borderRadius: BorderRadius.circular(24),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
+                child: Row(
+                  children: [
+                    PictureBadge(
+                      name: widget.library.card(saved.first)?.icon ?? 'star',
+                      size: 54,
+                      tint: categoryTint(theme, 'outings'),
                     ),
-                  ),
-                  // An icon rather than an arrow character: the arrow glyph is
-                  // not in every font the app ships with.
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
-                    child: Transform.flip(
-                      flipX: Directionality.of(context) == TextDirection.rtl,
-                      child: const Icon(Icons.arrow_forward, size: 18),
+                    const SizedBox(width: 8),
+                    PictureBadge(
+                      name: widget.library.card(saved.then)?.icon ?? 'star',
+                      size: 54,
+                      tint: categoryTint(theme, 'play'),
                     ),
-                  ),
-                  Flexible(
-                    child: Text(
-                      widget.library.card(saved.then)?.label(locale) ?? '',
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: _SavedBoardLabel(
+                        first: widget.library.card(saved.first)?.label(locale),
+                        then: widget.library.card(saved.then)?.label(locale),
+                      ),
                     ),
-                  ),
-                ],
-              ),
-              trailing: IconButton(
-                icon: const Icon(Icons.close),
-                onPressed: () =>
-                    ref.read(boardProvider.notifier).removeBoard(saved.id),
+                    IconButton(
+                      icon: const Icon(Icons.close),
+                      onPressed: () => ref
+                          .read(boardProvider.notifier)
+                          .removeBoard(saved.id),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -1238,6 +1256,35 @@ class _FirstThenTabState extends ConsumerState<FirstThenTab> {
         ],
         const SizedBox(height: 24),
       ],
+    );
+  }
+}
+
+/// "First, then second" on one line, in the reading direction of the language.
+class _SavedBoardLabel extends StatelessWidget {
+  const _SavedBoardLabel({required this.first, required this.then});
+  final String? first;
+  final String? then;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = Theme.of(context).textTheme.titleSmall!.copyWith(
+      fontSize: 16,
+      fontWeight: FontWeight.w600,
+    );
+    return Text.rich(
+      TextSpan(
+        children: [
+          TextSpan(text: first ?? ''),
+          TextSpan(text: '  ←  ', style: style.copyWith(
+            color: Theme.of(context).colorScheme.primary,
+          )),
+          TextSpan(text: then ?? ''),
+        ],
+      ),
+      style: style,
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
     );
   }
 }
@@ -1379,19 +1426,16 @@ class _CardsTabState extends ConsumerState<CardsTab> {
             ),
           ),
           const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final card in favouriteCards)
-                _CardChip(
-                  card: card,
-                  locale: locale,
-                  favourite: true,
-                  onTap: () =>
-                      ref.read(boardProvider.notifier).toggleFavourite(card.id),
-                ),
-            ],
+          _CardGrid(
+            cards: favouriteCards,
+            tile: (card, width) => _CardChip(
+              card: card,
+              locale: locale,
+              favourite: true,
+              width: width,
+              onTap: () =>
+                  ref.read(boardProvider.notifier).toggleFavourite(card.id),
+            ),
           ),
           const SizedBox(height: 20),
         ],
@@ -1402,37 +1446,53 @@ class _CardsTabState extends ConsumerState<CardsTab> {
           ),
         for (final cat in categories) ...[
           Padding(
-            padding: const EdgeInsets.only(top: 12, bottom: 8),
-            child: Text(
-              categoryLabel(context, cat),
-              style: theme.textTheme.titleMedium,
+            padding: const EdgeInsets.only(top: 22, bottom: 10),
+            child: Row(
+              children: [
+                Container(
+                  width: 6,
+                  height: 22,
+                  decoration: BoxDecoration(
+                    color: categoryTint(theme, cat),
+                    borderRadius: BorderRadius.circular(3),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Text(
+                  categoryLabel(context, cat),
+                  style: theme.textTheme.titleMedium!.copyWith(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
             ),
           ),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final card in matches.where((c) => c.cat == cat))
-                _CardChip(
-                  card: card,
-                  locale: locale,
-                  favourite: board.favourites.contains(card.id),
-                  locked:
-                      !open &&
-                      !board.favourites.contains(card.id) &&
-                      widget.library.cards.indexOf(card) >= IAPConfig.freeCards,
-                  onTap: () {
-                    if (!open &&
-                        !board.favourites.contains(card.id) &&
-                        widget.library.cards.indexOf(card) >=
-                            IAPConfig.freeCards) {
-                      openProOffer(context, ref);
-                      return;
-                    }
-                    ref.read(boardProvider.notifier).toggleFavourite(card.id);
-                  },
-                ),
+          _CardGrid(
+            cards: [
+              for (final card in matches)
+                if (card.cat == cat) card,
             ],
+            tile: (card, width) => _CardChip(
+              card: card,
+              locale: locale,
+              favourite: board.favourites.contains(card.id),
+              width: width,
+              locked:
+                  !open &&
+                  !board.favourites.contains(card.id) &&
+                  widget.library.cards.indexOf(card) >= IAPConfig.freeCards,
+              onTap: () {
+                if (!open &&
+                    !board.favourites.contains(card.id) &&
+                    widget.library.cards.indexOf(card) >=
+                        IAPConfig.freeCards) {
+                  openProOffer(context, ref);
+                  return;
+                }
+                ref.read(boardProvider.notifier).toggleFavourite(card.id);
+              },
+            ),
           ),
         ],
         if (!open) ...[
@@ -1448,24 +1508,54 @@ class _CardsTabState extends ConsumerState<CardsTab> {
   }
 }
 
+/// A three-column grid of picture tiles that fills the width it is given.
+///
+/// The tiles are measured from the width available rather than fixed, so the
+/// left and right gutters are equal in both languages and no column is the
+/// only one touching an edge.
+class _CardGrid extends StatelessWidget {
+  const _CardGrid({required this.cards, required this.tile});
+  final List<PictureCard> cards;
+  final Widget Function(PictureCard card, double width) tile;
+
+  static const double _gap = 10;
+
+  @override
+  Widget build(BuildContext context) {
+    if (cards.isEmpty) return const SizedBox.shrink();
+    return LayoutBuilder(
+      builder: (context, box) {
+        final width = (box.maxWidth - _gap * 2) / 3;
+        return Wrap(
+          spacing: _gap,
+          runSpacing: _gap,
+          children: [for (final card in cards) tile(card, width)],
+        );
+      },
+    );
+  }
+}
+
 class _CardChip extends StatelessWidget {
   const _CardChip({
     required this.card,
     required this.locale,
     required this.favourite,
     required this.onTap,
+    required this.width,
     this.locked = false,
   });
   final PictureCard card;
   final String locale;
   final bool favourite, locked;
+  final double width;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return SizedBox(
-      width: 104,
+      width: width,
       child: Material(
         color: favourite
             ? theme.colorScheme.secondaryContainer
