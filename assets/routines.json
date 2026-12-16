@@ -46,7 +46,7 @@
    "en": "Bath time",
    "ar": "وقت الحمام",
    "noteEn": "Six steps so the bath ends without a fight.",
-   "noteAr": "ست خطوات لينتهي الحمام بلا معركة.",
+   "noteAr": "ست خطوات لينتهي الحمام دون معركة.",
    "steps": [
     "c077",
     "c033",
@@ -248,7 +248,7 @@
    "en": "Sick day",
    "ar": "يوم المرض",
    "noteEn": "Rest, water, medicine, quiet.",
-   "noteAr": "راحة، ماء، دواء، هدوء.",
+   "noteAr": "راحة وماء ودواء وهدوء.",
    "steps": [
     "c242",
     "c005",
@@ -378,7 +378,7 @@
    "en": "Turning the screen off",
    "ar": "إطفاء الشاشة",
    "noteEn": "The end of screen time, without a fight.",
-   "noteAr": "نهاية وقت الشاشة بلا معركة.",
+   "noteAr": "نهاية وقت الشاشة دون معركة.",
    "steps": [
     "c293",
     "c124",
@@ -508,7 +508,7 @@
    "id": "r31",
    "icon": "shirt",
    "en": "Dressing without a fight",
-   "ar": "اللبس بلا معركة",
+   "ar": "اللبس دون معركة",
    "noteEn": "Clothes laid out the night before, in order.",
    "noteAr": "ملابس مرتّبة من الليل بالترتيب.",
    "steps": [
@@ -698,7 +698,7 @@
    "en": "Prayer before school",
    "ar": "الصلاة قبل المدرسة",
    "noteEn": "A short routine so prayer fits the school morning.",
-   "noteAr": "روتين قصير لتصير الصلاة ضمن صباح المدرسة.",
+   "noteAr": "روتين قصير لتكون الصلاة جزءاً من صباح المدرسة.",
    "steps": [
     "c001",
     "c011",
@@ -712,9 +712,9 @@
    "id": "r44",
    "icon": "sun",
    "en": "Waking up slowly",
-   "ar": "أصحى على راحتي",
+   "ar": "أستيقظ على مهل",
    "noteEn": "For a child who needs a slow start.",
-   "noteAr": "لطفل بدو يبدأ يومه بهدوء.",
+   "noteAr": "لطفل يحتاج إلى بداية هادئة ليومه.",
    "steps": [
     "c468",
     "c469",
@@ -731,7 +731,7 @@
    "en": "Brushing teeth, all the way",
    "ar": "تنظيف الأسنان كامل",
    "noteEn": "Seven small steps that get every tooth.",
-   "noteAr": "سبع خطوات صغيرة توصل لكل سن.",
+   "noteAr": "سبع خطوات صغيرة تصل إلى كل سن.",
    "steps": [
     "c498",
     "c499",
@@ -747,9 +747,9 @@
    "id": "r46",
    "icon": "nail",
    "en": "Nails and hands",
-   "ar": "الأظافر والإيدين",
+   "ar": "الأظافر واليدان",
    "noteEn": "A calm way to cut nails without a fight.",
-   "noteAr": "طريقة هادية لتقصيص الأظافر بلا صراخ.",
+   "noteAr": "طريقة هادئة لتقصير الأظافر دون صراخ.",
    "steps": [
     "c027",
     "c029",
@@ -764,7 +764,7 @@
    "en": "Dressing on my own",
    "ar": "ألبس لحالي",
    "noteEn": "The order that works when a child dresses alone.",
-   "noteAr": "الترتيب اللي يمشي لما الطفل يلبس لحاله.",
+   "noteAr": "الترتيب الذي يساعد الطفل على اللبس بنفسه.",
    "steps": [
     "c530",
     "c382",
@@ -783,7 +783,7 @@
    "en": "Shoes and laces",
    "ar": "الحذاء والرباط",
    "noteEn": "Left, right, velcro, laces.",
-   "noteAr": "يمين، يسار، لاصق، رباط.",
+   "noteAr": "يماءن، يسار، لاصق، رباط.",
    "steps": [
     "c516",
     "c477",
@@ -799,7 +799,7 @@
    "en": "Packing the school bag",
    "ar": "تجهيز الحقيبة",
    "noteEn": "The night-before bag, so nothing is missing at the gate.",
-   "noteAr": "الحقيبة من الليل حتى ما ينقص شي عالبوابة.",
+   "noteAr": "نحضّر الحقيبة ليلاً حتى لا ينقص شيء عند البوابة.",
    "steps": [
     "c479",
     "c402",
@@ -815,7 +815,7 @@
    "en": "First day at school",
    "ar": "أول يوم بالمدرسة",
    "noteEn": "Slow steps for a new classroom.",
-   "noteAr": "خطوات هادية لصف جديد.",
+   "noteAr": "خطوات هادئة لصف جديد.",
    "steps": [
     "c102",
     "c405",
@@ -834,7 +834,7 @@
    "en": "Homework, ten minutes at a time",
    "ar": "الواجب عشر دقايق",
    "noteEn": "Short blocks with a break in the middle.",
-   "noteAr": "فترات قصيرة مع استراحة بالنص.",
+   "noteAr": "فترات قصيرة مع استراحة في الوسط.",
    "steps": [
     "c571",
     "c572",
@@ -854,7 +854,7 @@
    "en": "A desk ready to work",
    "ar": "مكتب جاهز للشغل",
    "noteEn": "Clear the desk before the books come out.",
-   "noteAr": "نفضّي المكتب قبل ما تطلع الكتب.",
+   "noteAr": "نفرغ المكتب قبل إخراج الكتب.",
    "steps": [
     "c575",
     "c576",
@@ -871,7 +871,7 @@
    "en": "Play, then tidy",
    "ar": "اللعب ثم الترتيب",
    "noteEn": "Ten minutes of play, then the toys go home.",
-   "noteAr": "عشر دقايق لعب وبعدها الألعاب ترجع لمحلها.",
+   "noteAr": "عشر دقائق لعب ثم تعود الألعاب إلى مكانها.",
    "steps": [
     "c170",
     "c420",
@@ -886,7 +886,7 @@
    "en": "Five-minute tidy",
    "ar": "ترتيب خمس دقايق",
    "noteEn": "One timer, one room, no arguments.",
-   "noteAr": "مؤقت واحد وغرفة وحدة بلا نقاش.",
+   "noteAr": "مؤقت واحد وغرفة واحدة دون جدال.",
    "steps": [
     "c609",
     "c434",
@@ -936,7 +936,7 @@
    "en": "Settling for sleep",
    "ar": "التهدئة قبل النوم",
    "noteEn": "For a child who cannot switch off.",
-   "noteAr": "لطفل ما بيعرف يهدى.",
+   "noteAr": "لطفل لا يستطيع التهدئة.",
    "steps": [
     "c622",
     "c619",
@@ -953,7 +953,7 @@
    "en": "Leaving the house",
    "ar": "الخروج من البيت",
    "noteEn": "Everything before the door closes.",
-   "noteAr": "كل شي قبل ما يسكّر الباب.",
+   "noteAr": "كل شيء قبل إغلاق الباب.",
    "steps": [
     "c625",
     "c626",
@@ -969,9 +969,9 @@
    "id": "r59",
    "icon": "shop",
    "en": "Shopping trip",
-   "ar": "طلعة عالدكان",
+   "ar": "طلعة إلى الدكان",
    "noteEn": "A child who knows what comes next behaves better.",
-   "noteAr": "الطفل اللي بيعرف شو الجاي بيتصرف أحسن.",
+   "noteAr": "الطفل الذي يعرف ما سيأتي يتصرف أفضل.",
    "steps": [
     "c448",
     "c341",
@@ -989,7 +989,7 @@
    "en": "Doctor visit",
    "ar": "زيارة الدكتور",
    "noteEn": "What happens in the room, in order.",
-   "noteAr": "شو بيصير بالغرفة بالترتيب.",
+   "noteAr": "ما سيحدث في الغرفة بالترتيب.",
    "steps": [
     "c651",
     "c285",
@@ -1006,7 +1006,7 @@
    "en": "Dentist visit",
    "ar": "زيارة طبيب الأسنان",
    "noteEn": "A picture for every step in the chair.",
-   "noteAr": "صورة لكل خطوة عالكرسي.",
+   "noteAr": "صورة لكل خطوة على الكرسي.",
    "steps": [
     "c651",
     "c685",
@@ -1020,9 +1020,9 @@
    "id": "r62",
    "icon": "scissors",
    "en": "Haircut without tears",
-   "ar": "قصة الشعر بلا دموع",
+   "ar": "قصة الشعر دون دموع",
    "noteEn": "Cape, still hands, then a look in the mirror.",
-   "noteAr": "الغطا وإيدين ساكنة وبعدها نظرة عالمرآة.",
+   "noteAr": "الغطاءء ويدان ساكنتان ثم نظرة في المرآة.",
    "steps": [
     "c683",
     "c684",
@@ -1050,9 +1050,9 @@
    "id": "r64",
    "icon": "face-calm",
    "en": "When I am angry",
-   "ar": "لما أكون عصبي",
+   "ar": "عندما أغضب",
    "noteEn": "Five things to do instead of hitting.",
-   "noteAr": "خمس أشياء نعملها بدل الضرب.",
+   "noteAr": "خمس خطوات بدل الضرب.",
    "steps": [
     "c461",
     "c460",
@@ -1066,9 +1066,9 @@
    "id": "r65",
    "icon": "face-sad",
    "en": "When I am sad",
-   "ar": "لما أكون زعلان",
+   "ar": "عندما أحزن",
    "noteEn": "Naming it is the first step.",
-   "noteAr": "تسمية الشعور أول خطوة.",
+   "noteAr": "تسماءة الشعور أول خطوة.",
    "steps": [
     "c461",
     "c275",
@@ -1082,9 +1082,9 @@
    "id": "r66",
    "icon": "talk",
    "en": "Telling about my day",
-   "ar": "أحكي عن يومي",
+   "ar": "أحكي عن يوماء",
    "noteEn": "Three questions, no pressure.",
-   "noteAr": "تلات أسئلة بلا ضغط.",
+   "noteAr": "ثلاثة أسئلة دون ضغط.",
    "steps": [
     "c467",
     "c672",
@@ -1097,9 +1097,9 @@
    "id": "r67",
    "icon": "family",
    "en": "Family jobs",
-   "ar": "شغل العيلة",
+   "ar": "مهام العائلة",
    "noteEn": "Everyone has one job.",
-   "noteAr": "كل واحد إله شغلة.",
+   "noteAr": "لكل فرد مهمة.",
    "steps": [
     "c464",
     "c023",
@@ -1113,9 +1113,9 @@
    "id": "r68",
    "icon": "pray",
    "en": "Praying together",
-   "ar": "نصلي سوا",
+   "ar": "نصلي معاً",
    "noteEn": "A calm five minutes for the family.",
-   "noteAr": "خمس دقايق هادية للعيلة.",
+   "noteAr": "خمس دقائق هادئة للعائلة.",
    "steps": [
     "c575",
     "c027",
@@ -1128,9 +1128,9 @@
    "id": "r69",
    "icon": "quran",
    "en": "One page together",
-   "ar": "صفحة سوا",
+   "ar": "صفحة معاً",
    "noteEn": "A short daily reading.",
-   "noteAr": "قراءة يومية قصيرة.",
+   "noteAr": "قراءة يوماءة قصيرة.",
    "steps": [
     "c575",
     "c559",
@@ -1143,7 +1143,7 @@
    "id": "r70",
    "icon": "gift",
    "en": "Birthday party",
-   "ar": "عيد ميلاد",
+   "ar": "عيد ماءلاد",
    "noteEn": "From the cake to the presents.",
    "noteAr": "من الكيك للهدايا.",
    "steps": [
@@ -1191,7 +1191,7 @@
    "en": "Sick day",
    "ar": "يوم مرض",
    "noteEn": "Rest, water, medicine, quiet.",
-   "noteAr": "راحة ومي ودوا وهدوء.",
+   "noteAr": "راحة وماء ودواء وهدوء.",
    "steps": [
     "c455",
     "c454",
@@ -1205,9 +1205,9 @@
    "id": "r74",
    "icon": "home",
    "en": "Coming home",
-   "ar": "الرجوع عالبيت",
+   "ar": "العودة إلى البيت",
    "noteEn": "Bag down, hands washed, then rest.",
-   "noteAr": "الحقيبة تنزل والإيدين تنغسل وبعدها راحة.",
+   "noteAr": "نضع الحقيبة ونغسل اليدين ثم نرتاح.",
    "steps": [
     "c118",
     "c556",
@@ -1237,9 +1237,9 @@
    "id": "r76",
    "icon": "umbrella",
    "en": "Rainy day",
-   "ar": "يوم مطرة",
+   "ar": "يوم مطر",
    "noteEn": "Boots, coat, umbrella.",
-   "noteAr": "بُط وبالطو وشمسية.",
+   "noteAr": "حذاء ومعطف ومظلة.",
    "steps": [
     "c019",
     "c018",
@@ -1254,7 +1254,7 @@
    "en": "Shower on my own",
    "ar": "الاستحمام لحالي",
    "noteEn": "From undressing to a dry towel.",
-   "noteAr": "من خلع الثياب لحد المنشفة الناشفة.",
+   "noteAr": "من خلع الثياب حتى المنشفة الجافة.",
    "steps": [
     "c007",
     "c486",
@@ -1272,7 +1272,7 @@
    "en": "Drawing time",
    "ar": "وقت الرسم",
    "noteEn": "Paper, colours, then hands washed.",
-   "noteAr": "ورقة وألوان وبعدها غسيل إيدين.",
+   "noteAr": "ورقة وألوان ثم غسل اليدين.",
    "steps": [
     "c181",
     "c560",
@@ -1286,9 +1286,9 @@
    "id": "r79",
    "icon": "moon",
    "en": "Bedtime, no battles",
-   "ar": "وقت النوم بلا معركة",
+   "ar": "وقت النوم دون معركة",
    "noteEn": "Calm, dim and short.",
-   "noteAr": "هادية وعتمة وقصيرة.",
+   "noteAr": "هادئة ومعتمة وقصيرة.",
    "steps": [
     "c611",
     "c194",
@@ -1324,7 +1324,7 @@
    "en": "Car ride",
    "ar": "الركوب بالسيارة",
    "noteEn": "Seat, belt, calm hands.",
-   "noteAr": "المقعد والحزام والإيدين هادية.",
+   "noteAr": "المقعد والحزام واليدان هادئتان.",
    "steps": [
     "c386",
     "c341",

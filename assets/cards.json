@@ -49,7 +49,7 @@
    "cat": "morning",
    "icon": "wake",
    "en": "Wake up and get up",
-   "ar": "أصحى من النوم"
+   "ar": "أصحو من النوم"
   },
   {
    "id": "c002",
@@ -154,7 +154,7 @@
    "cat": "morning",
    "icon": "pill",
    "en": "Take vitamins",
-   "ar": "آخذ الفيتامين"
+   "ar": "آخذ الفيتاماءن"
   },
   {
    "id": "c017",
@@ -175,7 +175,7 @@
    "cat": "morning",
    "icon": "sun",
    "en": "Check the weather",
-   "ar": "أشوف الجو"
+   "ar": "أتحقق من الجو"
   },
   {
    "id": "c020",
@@ -385,7 +385,7 @@
    "cat": "hygiene",
    "icon": "nail",
    "en": "Trim nails toes",
-   "ar": "أقصر أظافر قدمي"
+   "ar": "أقصر أظافر قدماء"
   },
   {
    "id": "c051",
@@ -749,7 +749,7 @@
    "cat": "school",
    "icon": "wake",
    "en": "Wake up early",
-   "ar": "أصحى مبكراً"
+   "ar": "أصحو مبكراً"
   },
   {
    "id": "c103",
@@ -1029,7 +1029,7 @@
    "cat": "homework",
    "icon": "calendar",
    "en": "Check the calendar",
-   "ar": "أشوف التقويم"
+   "ar": "أنظر إلى التقويم"
   },
   {
    "id": "c143",
@@ -1260,7 +1260,7 @@
    "cat": "tidy",
    "icon": "bin",
    "en": "Throw the rubbish",
-   "ar": "أرمي الزبالة"
+   "ar": "أرماء الزبالة"
   },
   {
    "id": "c177",
@@ -1477,7 +1477,7 @@
    "cat": "bedtime",
    "icon": "talk",
    "en": "Talk about the day",
-   "ar": "أحكي عن يومي"
+   "ar": "أحكي عن يوماء"
   },
   {
    "id": "c210",
@@ -1638,7 +1638,7 @@
    "cat": "outings",
    "icon": "park",
    "en": "Go to the park",
-   "ar": "أذهب إلى الحديقة"
+   "ar": "أذهب إلى احتىيقة"
   },
   {
    "id": "c234",
@@ -1841,7 +1841,7 @@
    "cat": "feelings",
    "icon": "tired",
    "en": "I feel tired",
-   "ar": "أنا تعبان"
+   "ar": "أنا متعب"
   },
   {
    "id": "c264",
@@ -2009,7 +2009,7 @@
    "cat": "special",
    "icon": "teeth",
    "en": "Open the mouth",
-   "ar": "أفتح فمي"
+   "ar": "أفتح فماء"
   },
   {
    "id": "c288",
@@ -2471,7 +2471,7 @@
    "cat": "special",
    "icon": "food",
    "en": "Birthday cake",
-   "ar": "كعكة عيد الميلاد"
+   "ar": "كعكة عيد الماءلاد"
   },
   {
    "id": "c360",
@@ -2527,7 +2527,7 @@
    "cat": "morning",
    "icon": "calendar",
    "en": "Check the day",
-   "ar": "أنظر إلى يومي"
+   "ar": "أنظر إلى يوماء"
   },
   {
    "id": "c372",
@@ -2576,7 +2576,7 @@
    "cat": "dressing",
    "icon": "shirt",
    "en": "Put on my shirt",
-   "ar": "ألبس قميصي"
+   "ar": "ألبس قماءصي"
   },
   {
    "id": "c385",
@@ -2646,7 +2646,7 @@
    "cat": "meals",
    "icon": "chew",
    "en": "Chew with my mouth closed",
-   "ar": "أمضغ وفمي مغلق"
+   "ar": "أمضغ وفماء مغلق"
   },
   {
    "id": "c397",
@@ -2716,7 +2716,7 @@
    "cat": "school",
    "icon": "greet",
    "en": "Greet my teacher",
-   "ar": "أسلم على معلمي"
+   "ar": "أسلم على معلماء"
   },
   {
    "id": "c409",
@@ -2744,7 +2744,7 @@
    "cat": "homework",
    "icon": "pencil",
    "en": "Sharpen my pencil",
-   "ar": "أبرّي قلمي"
+   "ar": "أبرّي قلماء"
   },
   {
    "id": "c415",
@@ -2982,7 +2982,7 @@
    "cat": "family",
    "icon": "table-talk",
    "en": "Tell one thing about my day",
-   "ar": "أقول شيئاً عن يومي"
+   "ar": "أقول شيئاً عن يوماء"
   },
   {
    "id": "c468",
@@ -3003,7 +3003,7 @@
    "cat": "morning",
    "icon": "wind",
    "en": "Stretch my arms",
-   "ar": "أمدّ إيدي وأتمطّى"
+   "ar": "أمدّ يدي وأتمطّى"
   },
   {
    "id": "c471",
@@ -3024,14 +3024,14 @@
    "cat": "morning",
    "icon": "cloud",
    "en": "Look at the sky",
-   "ar": "أشوف السما"
+   "ar": "أنظر إلى السماء"
   },
   {
    "id": "c474",
    "cat": "morning",
    "icon": "sun",
    "en": "Put the clothes out for today",
-   "ar": "أطلّع ملابس اليوم"
+   "ar": "أخرج ملابس اليوم"
   },
   {
    "id": "c475",
@@ -3045,7 +3045,7 @@
    "cat": "morning",
    "icon": "sun",
    "en": "Turn on the light",
-   "ar": "أشعل الضو"
+   "ar": "أشعل النور"
   },
   {
    "id": "c477",
@@ -3059,7 +3059,7 @@
    "cat": "morning",
    "icon": "bag",
    "en": "Zip my bag",
-   "ar": "أسكّر سحّاب الحقيبة"
+   "ar": "أغلق سحّاب الحقيبة"
   },
   {
    "id": "c479",
@@ -3087,7 +3087,7 @@
    "cat": "morning",
    "icon": "key",
    "en": "Lock the door",
-   "ar": "أسكّر الباب"
+   "ar": "أغلق الباب"
   },
   {
    "id": "c483",
@@ -3108,7 +3108,7 @@
    "cat": "morning",
    "icon": "check",
    "en": "Check myself in the mirror",
-   "ar": "أتأكد من حالي بالمرآة"
+   "ar": "أنظر إلى نفسي في المرآة"
   },
   {
    "id": "c486",
@@ -3122,14 +3122,14 @@
    "cat": "hygiene",
    "icon": "tap",
    "en": "Turn off the tap",
-   "ar": "أسكّر الحنفية"
+   "ar": "أغلق الحنفية"
   },
   {
    "id": "c488",
    "cat": "hygiene",
    "icon": "soap",
    "en": "Rub the soap in my hands",
-   "ar": "أفرك الصابون بإيديّ"
+   "ar": "أفرك الصابون بيديّ"
   },
   {
    "id": "c489",
@@ -3143,7 +3143,7 @@
    "cat": "hygiene",
    "icon": "hands",
    "en": "Wash the back of my hands",
-   "ar": "أغسل ظهر إيدي"
+   "ar": "أغسل ظهر يدي"
   },
   {
    "id": "c491",
@@ -3157,7 +3157,7 @@
    "cat": "hygiene",
    "icon": "toilet",
    "en": "Knock on the door",
-   "ar": "أخبط عالباب"
+   "ar": "أطرق الباب"
   },
   {
    "id": "c493",
@@ -3171,7 +3171,7 @@
    "cat": "hygiene",
    "icon": "toilet",
    "en": "Sit on the toilet",
-   "ar": "أجلس عالحمام"
+   "ar": "أجلس على الحمام"
   },
   {
    "id": "c495",
@@ -3206,28 +3206,28 @@
    "cat": "hygiene",
    "icon": "teeth",
    "en": "Put toothpaste on",
-   "ar": "أحط معجون الأسنان"
+   "ar": "أضع معجون الأسنان"
   },
   {
    "id": "c500",
    "cat": "hygiene",
    "icon": "teeth",
    "en": "Brush the top teeth",
-   "ar": "أنظف الأسنان الفوقانية"
+   "ar": "أنظف الأسنان العلوية"
   },
   {
    "id": "c501",
    "cat": "hygiene",
    "icon": "teeth",
    "en": "Brush the bottom teeth",
-   "ar": "أنظف الأسنان التحتانية"
+   "ar": "أنظف الأسنان السفلية"
   },
   {
    "id": "c502",
    "cat": "hygiene",
    "icon": "teeth",
    "en": "Brush the back teeth",
-   "ar": "أنظف الأسنان من ورا"
+   "ar": "أنظف الأسنان من الخلف"
   },
   {
    "id": "c503",
@@ -3269,7 +3269,7 @@
    "cat": "hygiene",
    "icon": "soap",
    "en": "Wash my body with soap",
-   "ar": "أغسل جسمي بالصابون"
+   "ar": "أغسل جسماء بالصابون"
   },
   {
    "id": "c509",
@@ -3283,7 +3283,7 @@
    "cat": "hygiene",
    "icon": "lotion",
    "en": "Put cream on my hands",
-   "ar": "أحط كريم عإيديّ"
+   "ar": "أضع كريماً على يديّ"
   },
   {
    "id": "c511",
@@ -3311,7 +3311,7 @@
    "cat": "dressing",
    "icon": "shirt",
    "en": "Put my arms in the sleeves",
-   "ar": "أدخل إيديّ بالأكمام"
+   "ar": "أدخل يديّ في الأكمام"
   },
   {
    "id": "c515",
@@ -3325,21 +3325,21 @@
    "cat": "dressing",
    "icon": "sock",
    "en": "Sit down to put socks on",
-   "ar": "أقعد لألبس الجوارب"
+   "ar": "أجلس لألبس الجوارب"
   },
   {
    "id": "c517",
    "cat": "dressing",
    "icon": "shoe",
    "en": "Do the velcro",
-   "ar": "أسكّر اللاصق"
+   "ar": "أغلق اللاصق"
   },
   {
    "id": "c518",
    "cat": "dressing",
    "icon": "shoe",
    "en": "Check the left and right shoe",
-   "ar": "أتأكد من اليمين واليسار"
+   "ar": "أتأكد من اليماءن واليسار"
   },
   {
    "id": "c519",
@@ -3381,14 +3381,14 @@
    "cat": "dressing",
    "icon": "shirt",
    "en": "Choose tomorrow clothes",
-   "ar": "أجهّز ملابس بكرة"
+   "ar": "أجهّز ملابس غداً"
   },
   {
    "id": "c525",
    "cat": "dressing",
    "icon": "glasses",
    "en": "Put on my glasses",
-   "ar": "ألبس نضاراتي"
+   "ar": "ألبس نظارتي"
   },
   {
    "id": "c526",
@@ -3423,28 +3423,28 @@
    "cat": "dressing",
    "icon": "seat",
    "en": "Sit to get dressed",
-   "ar": "أقعد لألبس"
+   "ar": "أجلس لألبس"
   },
   {
    "id": "c531",
    "cat": "meals",
    "icon": "hands",
    "en": "Wash hands before eating",
-   "ar": "أغسل إيديّ قبل الأكل"
+   "ar": "أغسل يديّ قبل الأكل"
   },
   {
    "id": "c532",
    "cat": "meals",
    "icon": "chair",
    "en": "Sit on my chair",
-   "ar": "أقعد على كرسيي"
+   "ar": "أجلس على كرسيي"
   },
   {
    "id": "c533",
    "cat": "meals",
    "icon": "table",
    "en": "Put the plate on the table",
-   "ar": "أحط الصحنة عالطاولة"
+   "ar": "أضع الطبق على الطاولة"
   },
   {
    "id": "c534",
@@ -3479,35 +3479,35 @@
    "cat": "meals",
    "icon": "plate",
    "en": "Eat slowly",
-   "ar": "آكل على راحتي"
+   "ar": "آكل على مهل"
   },
   {
    "id": "c539",
    "cat": "meals",
    "icon": "tissue",
    "en": "Wipe my mouth",
-   "ar": "أمسح فمي"
+   "ar": "أمسح فماء"
   },
   {
    "id": "c540",
    "cat": "meals",
    "icon": "plate",
    "en": "Finish my plate",
-   "ar": "أخلّص صحني"
+   "ar": "أنهي طبقي"
   },
   {
    "id": "c541",
    "cat": "meals",
    "icon": "dishes",
    "en": "Take my plate to the sink",
-   "ar": "أشيل صحني عالمجلى"
+   "ar": "أحمل طبقي إلى المغسلة"
   },
   {
    "id": "c542",
    "cat": "meals",
    "icon": "dishes",
    "en": "Put the cup away",
-   "ar": "أحط الكاسة بمحلها"
+   "ar": "أضع الكوب في مكانه"
   },
   {
    "id": "c543",
@@ -3570,7 +3570,7 @@
    "cat": "meals",
    "icon": "chicken",
    "en": "Cut the chicken",
-   "ar": "أقطّع الجاج"
+   "ar": "أقطّع الدجاج"
   },
   {
    "id": "c552",
@@ -3598,7 +3598,7 @@
    "cat": "school",
    "icon": "bag",
    "en": "Hang my bag on my hook",
-   "ar": "أعلّق حقيبتي عالعلاقة"
+   "ar": "أعلّق حقيبتي على العلاقة"
   },
   {
    "id": "c556",
@@ -3619,7 +3619,7 @@
    "cat": "school",
    "icon": "seat",
    "en": "Sit in my place",
-   "ar": "أقعد بمحلي"
+   "ar": "أجلس في مكاني"
   },
   {
    "id": "c559",
@@ -3633,7 +3633,7 @@
    "cat": "school",
    "icon": "pencil",
    "en": "Take out my pencil",
-   "ar": "أطلّع قلمي"
+   "ar": "أخرج قلماء"
   },
   {
    "id": "c561",
@@ -3668,7 +3668,7 @@
    "cat": "school",
    "icon": "book",
    "en": "Put my books away",
-   "ar": "أحط كتبي بمحلها"
+   "ar": "أضع كتبي في مكانها"
   },
   {
    "id": "c566",
@@ -3682,28 +3682,28 @@
    "cat": "school",
    "icon": "bus",
    "en": "Walk to the bus calmly",
-   "ar": "أمشي عالباص بهدوء"
+   "ar": "أمشي إلى الباص بهدوء"
   },
   {
    "id": "c568",
    "cat": "school",
    "icon": "door",
    "en": "Wait for me at the gate",
-   "ar": "أستناك عالبوابة"
+   "ar": "أنتظرك عند البوابة"
   },
   {
    "id": "c569",
    "cat": "school",
    "icon": "bag",
    "en": "Show my papers to mama",
-   "ar": "أفرجي ماما أوراقي"
+   "ar": "أعرض على ماما أوراقي"
   },
   {
    "id": "c570",
    "cat": "school",
    "icon": "tissue",
    "en": "Wash my hands after school",
-   "ar": "أغسل إيديّ بعد المدرسة"
+   "ar": "أغسل يديّ بعد المدرسة"
   },
   {
    "id": "c571",
@@ -3731,7 +3731,7 @@
    "cat": "homework",
    "icon": "water",
    "en": "Take a bottle of water",
-   "ar": "آخذ قنينة ماء"
+   "ar": "آخذ زجاجة ماء"
   },
   {
    "id": "c575",
@@ -3780,14 +3780,14 @@
    "cat": "homework",
    "icon": "bag",
    "en": "Put the work in the folder",
-   "ar": "أحط الشغل بالملف"
+   "ar": "أضع العمل في الملف"
   },
   {
    "id": "c582",
    "cat": "homework",
    "icon": "star",
    "en": "Say I finished",
-   "ar": "أقول خلّصت"
+   "ar": "أقول إنني انتهيت"
   },
   {
    "id": "c583",
@@ -3871,7 +3871,7 @@
    "cat": "play",
    "icon": "play",
    "en": "Come inside now",
-   "ar": "أدخل عالبيت هلق"
+   "ar": "أدخل البيت الآن"
   },
   {
    "id": "c595",
@@ -3892,35 +3892,35 @@
    "cat": "play",
    "icon": "tree",
    "en": "Play in the park",
-   "ar": "ألعب بالحديقة"
+   "ar": "ألعب في احتىيقة"
   },
   {
    "id": "c598",
    "cat": "tidy",
    "icon": "blocks",
    "en": "Toys in the box",
-   "ar": "أحط الألعاب بالصندوق"
+   "ar": "أضع الألعاب في الصندوق"
   },
   {
    "id": "c599",
    "cat": "tidy",
    "icon": "trash",
    "en": "Rubbish in the bin",
-   "ar": "أرمي الزبالة بالسلة"
+   "ar": "أرماء الزبالة بالسلة"
   },
   {
    "id": "c600",
    "cat": "tidy",
    "icon": "dishes",
    "en": "Cup in the sink",
-   "ar": "أحط الكاسة عالمجلى"
+   "ar": "أضع الكوب في المغسلة"
   },
   {
    "id": "c601",
    "cat": "tidy",
    "icon": "bed",
    "en": "Pull the blanket up",
-   "ar": "أرفع الغطا"
+   "ar": "أرفع الغطاء"
   },
   {
    "id": "c602",
@@ -3948,14 +3948,14 @@
    "cat": "tidy",
    "icon": "washer",
    "en": "Put clothes in the washer",
-   "ar": "أحط الملابس بالغسالة"
+   "ar": "أضع الملابس في الغسالة"
   },
   {
    "id": "c606",
    "cat": "tidy",
    "icon": "basket",
    "en": "Carry the basket",
-   "ar": "أشيل السلة"
+   "ar": "أحمل السلة"
   },
   {
    "id": "c607",
@@ -3969,7 +3969,7 @@
    "cat": "tidy",
    "icon": "check",
    "en": "Look at my clean room",
-   "ar": "أطالع غرفتي النظيفة"
+   "ar": "أنظر إلى غرفتي النظيفة"
   },
   {
    "id": "c609",
@@ -3983,7 +3983,7 @@
    "cat": "tidy",
    "icon": "teddy",
    "en": "Put my teddy on the bed",
-   "ar": "أحط دبدوبي عالسرير"
+   "ar": "أضع دبدوبي على السرير"
   },
   {
    "id": "c611",
@@ -3997,7 +3997,7 @@
    "cat": "bedtime",
    "icon": "moon",
    "en": "Turn the night light on",
-   "ar": "أشعل ضو الليل"
+   "ar": "أشعل ضوء الليل الصغير"
   },
   {
    "id": "c613",
@@ -4025,7 +4025,7 @@
    "cat": "bedtime",
    "icon": "music",
    "en": "One quiet song",
-   "ar": "أغنية هادية وحدة"
+   "ar": "أغنية هادئة وحدة"
   },
   {
    "id": "c617",
@@ -4046,63 +4046,63 @@
    "cat": "bedtime",
    "icon": "star",
    "en": "Count the stars on the wall",
-   "ar": "أعدّ النجوم عالحيط"
+   "ar": "أعدّ النجوم على الحائط"
   },
   {
    "id": "c620",
    "cat": "bedtime",
    "icon": "wind",
    "en": "Three deep breaths",
-   "ar": "أتنفس ثلاث مرات عميق"
+   "ar": "أتنفس ثلاث مرات عماءق"
   },
   {
    "id": "c621",
    "cat": "bedtime",
    "icon": "bed",
    "en": "Get under the blanket",
-   "ar": "أدخل تحت الغطا"
+   "ar": "أدخل تحت الغطاء"
   },
   {
    "id": "c622",
    "cat": "bedtime",
    "icon": "quiet",
    "en": "Quiet voice now",
-   "ar": "صوتي هادي هلق"
+   "ar": "صوتي هادئ الآن"
   },
   {
    "id": "c623",
    "cat": "bedtime",
    "icon": "moon",
    "en": "Close my eyes",
-   "ar": "أسكّر عيوني"
+   "ar": "أغلق عيني"
   },
   {
    "id": "c624",
    "cat": "bedtime",
    "icon": "bed",
    "en": "Stay in bed",
-   "ar": "أضل بالسرير"
+   "ar": "أبقى في السرير"
   },
   {
    "id": "c625",
    "cat": "outings",
    "icon": "toilet",
    "en": "Go to the toilet before we leave",
-   "ar": "أروح عالحمام قبل ما نطلع"
+   "ar": "أذهب إلى الحمام قبل أن نخرج"
   },
   {
    "id": "c626",
    "cat": "outings",
    "icon": "bag",
    "en": "Take my small bag",
-   "ar": "آخذ شنطتي الصغيرة"
+   "ar": "آخذ حقيبتي الصغيرة"
   },
   {
    "id": "c627",
    "cat": "outings",
    "icon": "biscuit",
    "en": "Pack a snack",
-   "ar": "أحط وجبة خفيفة"
+   "ar": "أضع وجبة خفيفة"
   },
   {
    "id": "c628",
@@ -4130,21 +4130,21 @@
    "cat": "outings",
    "icon": "gate",
    "en": "Hold my hand at the street",
-   "ar": "أمسك إيدك عالشارع"
+   "ar": "أمسك يدك في الشارع"
   },
   {
    "id": "c632",
    "cat": "outings",
    "icon": "walk",
    "en": "Stay close to me",
-   "ar": "أضل قريب منك"
+   "ar": "أبقى قريباً منك"
   },
   {
    "id": "c633",
    "cat": "outings",
    "icon": "shop",
    "en": "Wait while I pay",
-   "ar": "أستنى لحد ما تدفع"
+   "ar": "أنتظر حتى تدفع"
   },
   {
    "id": "c634",
@@ -4165,7 +4165,7 @@
    "cat": "outings",
    "icon": "map",
    "en": "Look where we are going",
-   "ar": "أشوف وين رايحين"
+   "ar": "أعرف إلى أين نحن ذاهبون"
   },
   {
    "id": "c637",
@@ -4179,14 +4179,14 @@
    "cat": "outings",
    "icon": "home",
    "en": "Say we are going home",
-   "ar": "أقول راجعين عالبيت"
+   "ar": "أقول إننا عائدون إلى البيت"
   },
   {
    "id": "c639",
    "cat": "health",
    "icon": "medicine",
    "en": "Take my medicine on time",
-   "ar": "آخذ دواي بوقته"
+   "ar": "آخذ دوائي في وقته"
   },
   {
    "id": "c640",
@@ -4200,7 +4200,7 @@
    "cat": "health",
    "icon": "doctor",
    "en": "Open my mouth for the doctor",
-   "ar": "أفتح فمي للدكتور"
+   "ar": "أفتح فماء للدكتور"
   },
   {
    "id": "c642",
@@ -4221,21 +4221,21 @@
    "cat": "health",
    "icon": "plaster",
    "en": "Put a plaster on",
-   "ar": "أحط لاصق عالجرح"
+   "ar": "أضع لاصقاً على الجرح"
   },
   {
    "id": "c645",
    "cat": "health",
    "icon": "medicine",
    "en": "Rinse with salt water",
-   "ar": "أتمضمض بمي وملح"
+   "ar": "أتمضمض بماء وملح"
   },
   {
    "id": "c646",
    "cat": "health",
    "icon": "hand",
    "en": "Wash my hands often",
-   "ar": "أغسل إيديّ كتير"
+   "ar": "أغسل يديّ كثيراً"
   },
   {
    "id": "c647",
@@ -4249,7 +4249,7 @@
    "cat": "health",
    "icon": "sleep",
    "en": "Sleep early tonight",
-   "ar": "أنام بكير الليلة"
+   "ar": "أنام مبكراً الليلة"
   },
   {
    "id": "c649",
@@ -4263,21 +4263,21 @@
    "cat": "health",
    "icon": "doctor",
    "en": "Say where it hurts",
-   "ar": "أقول وين يوجعني"
+   "ar": "أقول أين يؤلمني"
   },
   {
    "id": "c651",
    "cat": "health",
    "icon": "hospital",
    "en": "Wait my turn quietly",
-   "ar": "أستنى دوري بهدوء"
+   "ar": "أنتظر دوري بهدوء"
   },
   {
    "id": "c652",
    "cat": "feelings",
    "icon": "quiet",
    "en": "I need quiet time",
-   "ar": "بدي وقت هدوء"
+   "ar": "أريد وقتاً هادئاً"
   },
   {
    "id": "c653",
@@ -4312,21 +4312,21 @@
    "cat": "special",
    "icon": "doctor",
    "en": "Sit on the chair",
-   "ar": "أقعد عالكرسي"
+   "ar": "أجلس على الكرسي"
   },
   {
    "id": "c658",
    "cat": "special",
    "icon": "mirror",
    "en": "Look at my new haircut",
-   "ar": "أشوف قصّتي الجديدة"
+   "ar": "أنظر إلى قصّتي الجديدة"
   },
   {
    "id": "c659",
    "cat": "special",
    "icon": "teeth",
    "en": "Open wide",
-   "ar": "أفتح فمي كبير"
+   "ar": "أفتح فماء كبير"
   },
   {
    "id": "c660",
@@ -4354,7 +4354,7 @@
    "cat": "special",
    "icon": "cake",
    "en": "Blow the candles",
-   "ar": "أطفي الشمع"
+   "ar": "أطفئ الشموع"
   },
   {
    "id": "c664",
@@ -4382,14 +4382,14 @@
    "cat": "special",
    "icon": "seat",
    "en": "Sit in my plane seat",
-   "ar": "أقعد بمقعدي"
+   "ar": "أجلس في مقعدي في الطائرة"
   },
   {
    "id": "c668",
    "cat": "special",
    "icon": "ticket",
    "en": "Show my ticket",
-   "ar": "أفرجي التذكرة"
+   "ar": "أعرض التذكرة"
   },
   {
    "id": "c669",
@@ -4403,14 +4403,14 @@
    "cat": "family",
    "icon": "spoon",
    "en": "Cook with me",
-   "ar": "نطبخ سوا"
+   "ar": "أطبخ معي"
   },
   {
    "id": "c671",
    "cat": "family",
    "icon": "cake",
    "en": "Bake together",
-   "ar": "نخبز سوا"
+   "ar": "نخبز معاً"
   },
   {
    "id": "c672",
@@ -4438,7 +4438,7 @@
    "cat": "family",
    "icon": "basket",
    "en": "Fold the laundry together",
-   "ar": "نطبق الغسيل سوا"
+   "ar": "نطوي الغسيل معاً"
   },
   {
    "id": "c676",
@@ -4452,21 +4452,21 @@
    "cat": "family",
    "icon": "cat",
    "en": "Feed the cat together",
-   "ar": "نطعم القطة سوا"
+   "ar": "نطعم القطة معاً"
   },
   {
    "id": "c678",
    "cat": "family",
    "icon": "pray",
    "en": "Pray together",
-   "ar": "نصلي سوا"
+   "ar": "نصلي معاً"
   },
   {
    "id": "c679",
    "cat": "family",
    "icon": "quran",
    "en": "Read one page together",
-   "ar": "نقرأ صفحة سوا"
+   "ar": "نقرأ صفحة معاً"
   },
   {
    "id": "c680",
@@ -4480,7 +4480,7 @@
    "cat": "feelings",
    "icon": "face-calm",
    "en": "I feel calm",
-   "ar": "أنا هادي"
+   "ar": "أنا هادئ"
   },
   {
    "id": "c682",
@@ -4494,21 +4494,21 @@
    "cat": "special",
    "icon": "haircut",
    "en": "Sit still for the haircut",
-   "ar": "أقعد بلا حركة للقصّة"
+   "ar": "أجلس دون حركة أثناء القصّة"
   },
   {
    "id": "c684",
    "cat": "special",
    "icon": "haircut",
    "en": "Cover with the cape",
-   "ar": "ألبس الغطا"
+   "ar": "ألبس الغطاء"
   },
   {
    "id": "c685",
    "cat": "special",
    "icon": "dentist",
    "en": "Sit in the big chair",
-   "ar": "أقعد عالكرسي الكبير"
+   "ar": "أجلس على الكرسي الكبير"
   },
   {
    "id": "c686",

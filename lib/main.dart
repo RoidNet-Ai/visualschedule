@@ -765,36 +765,70 @@ class RoutinesTab extends ConsumerWidget {
         ),
         const SizedBox(height: 16),
         for (final (index, routine) in library.routines.indexed) ...[
-          Card(
-            child: ListTile(
-              leading: Icon(cardIcon(routine.icon), size: 30),
-              title: Text(
-                routine.title(locale),
-                style: theme.textTheme.titleMedium!.copyWith(
-                  fontWeight: FontWeight.w700,
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Material(
+              color: theme.colorScheme.surfaceContainerHigh.withValues(
+                alpha: 0.5,
+              ),
+              borderRadius: BorderRadius.circular(24),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(24),
+                onTap: () {
+                  if (open || index < IAPConfig.freeRoutines) {
+                    context.push('/routine/${routine.id}');
+                  } else {
+                    openProOffer(context, ref);
+                  }
+                },
+                child: Padding(
+                  padding: const EdgeInsets.all(10),
+                  child: Row(
+                    children: [
+                      PictureBadge(
+                        name: routine.icon,
+                        size: 64,
+                        tint: categoryTint(theme, routine.id),
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              routine.title(locale),
+                              style: theme.textTheme.titleMedium!.copyWith(
+                                fontSize: 21,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            Text(
+                              '${l.stepsCount('${routine.steps.length}')} · '
+                              '${routine.note(locale)}',
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.bodySmall!.copyWith(
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      if (board.routineId == routine.id)
+                        Icon(
+                          Icons.check_circle,
+                          color: theme.colorScheme.primary,
+                        )
+                      else if (open || index < IAPConfig.freeRoutines)
+                        forwardChevron(context)
+                      else
+                        const Icon(Icons.lock_outline),
+                    ],
+                  ),
                 ),
               ),
-              subtitle: Text(
-                '${l.stepsCount('${routine.steps.length}')} · '
-                '${routine.note(locale)}',
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-              trailing: board.routineId == routine.id
-                  ? Icon(Icons.check_circle, color: theme.colorScheme.primary)
-                  : (open || index < IAPConfig.freeRoutines)
-                  ? forwardChevron(context)
-                  : const Icon(Icons.lock_outline),
-              onTap: () {
-                if (open || index < IAPConfig.freeRoutines) {
-                  context.push('/routine/${routine.id}');
-                } else {
-                  openProOffer(context, ref);
-                }
-              },
             ),
           ),
-          const SizedBox(height: 10),
         ],
         if (!open)
           Card(
@@ -856,19 +890,36 @@ class RoutinePage extends ConsumerWidget {
           Text(routine.note(locale), style: theme.textTheme.bodyLarge),
           const SizedBox(height: 16),
           for (final (i, card) in steps.indexed)
-            Card(
-              child: ListTile(
-                leading: CircleAvatar(
-                  backgroundColor: theme.colorScheme.secondaryContainer,
-                  child: Text('${i + 1}'),
-                ),
-                title: Text(card.label(locale)),
-                trailing: CardArt(
-                  name: card.icon,
-                  size: 26,
-                  color: theme.colorScheme.primary,
-                  fallback: Icon(cardIcon(card.icon)),
-                ),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Row(
+                children: [
+                  PictureBadge(
+                    name: card.icon,
+                    size: 58,
+                    tint: categoryTint(theme, card.cat),
+                  ),
+                  const SizedBox(width: 12),
+                  CircleAvatar(
+                    radius: 16,
+                    backgroundColor: theme.colorScheme.surfaceContainerHigh,
+                    child: Text(
+                      '${i + 1}',
+                      style: theme.textTheme.labelLarge!.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      card.label(locale),
+                      style: theme.textTheme.titleMedium!.copyWith(
+                        fontSize: 21,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           const SizedBox(height: 20),
@@ -943,32 +994,39 @@ class _RoutinePlayerState extends ConsumerState<RoutinePlayer> {
               Expanded(
                 child: LayoutBuilder(
                   builder: (context, box) {
-                    // The picture fills most of the card: this screen exists to
-                    // be held up, so it has to read from a metre away.
-                    final art = (box.maxWidth < box.maxHeight * 0.62
-                            ? box.maxWidth
-                            : box.maxHeight * 0.62) *
-                        0.92;
-                    return Center(
+                    // This screen exists to be held up across a room: one
+                    // picture, as large as the panel allows, and the words a
+                    // parent says under it.
+                    final side = box.maxWidth < box.maxHeight * 0.86
+                        ? box.maxWidth
+                        : box.maxHeight * 0.86;
+                    return Container(
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                        color: categoryTint(theme, card.cat),
+                        borderRadius: BorderRadius.circular(36),
+                      ),
+                      padding: const EdgeInsets.fromLTRB(16, 16, 16, 22),
                       child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          CardArt(
-                            name: card.icon,
-                            size: art,
-                            color: theme.colorScheme.primary,
-                            fallback: Icon(
-                              cardIcon(card.icon),
-                              size: art,
-                              color: theme.colorScheme.primary,
+                          Expanded(
+                            child: Center(
+                              child: PictureBadge(
+                                name: card.icon,
+                                size: side * 0.94,
+                                emphasis: 1,
+                                tint: theme.colorScheme.surface,
+                              ),
                             ),
                           ),
-                          const SizedBox(height: 20),
+                          const SizedBox(height: 14),
                           Text(
                             card.label(locale),
                             textAlign: TextAlign.center,
                             style: theme.textTheme.displaySmall!.copyWith(
+                              fontSize: 40,
                               fontWeight: FontWeight.w800,
+                              color: theme.colorScheme.onSurface,
                             ),
                           ),
                         ],
@@ -1219,11 +1277,18 @@ class _BoardSlot extends StatelessWidget {
               const SizedBox(height: 10),
               Row(
                 children: [
-                  Icon(
-                    card == null ? Icons.add_circle_outline : cardIcon(card!.icon),
-                    size: 42,
-                    color: theme.colorScheme.onSecondaryContainer,
-                  ),
+                  if (card == null)
+                    Icon(
+                      Icons.add_circle_outline,
+                      size: 42,
+                      color: theme.colorScheme.onSecondaryContainer,
+                    )
+                  else
+                    PictureBadge(
+                      name: card!.icon,
+                      size: 84,
+                      tint: theme.colorScheme.surface,
+                    ),
                   const SizedBox(width: 14),
                   Expanded(
                     child: Text(
