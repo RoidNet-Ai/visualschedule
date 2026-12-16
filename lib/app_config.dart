@@ -7,7 +7,7 @@ abstract final class AppConfig {
   static const packageName = 'com.roidnet.visualschedule';
   static const packageSuffix = 'visualschedule';
   static const developerName = 'RoidNet';
-  static const seed = Color(0xFFB45309);
+  static const seed = Color(0xFF0E6F63);
   static const pageWidth = 590.0;
   static const pagePadding = 22.0;
   static const localeKey = 'app.locale';
@@ -17,27 +17,44 @@ abstract final class AppConfig {
   static const whatsappNumber = '+963933025098';
   static const appStoreId = '';
 
-  static const primaryLight = Color(0xFFB45309);
+  // The app's own identity: deep morning teal on a cool paper, with coral and
+  // marigold as the two drawing colours. Nothing here is shared with another
+  // RoidNet app.
+  static const primaryLight = Color(0xFF0E6F63);
   static const onPrimaryLight = Colors.white;
-  static const surfaceLight = Color(0xFFFFFBF5);
-  static const onSurfaceLight = Color(0xFF2A2118);
-  static const containerHighLight = Color(0xFFFDEBD3);
-  static const secondaryContainerLight = Color(0xFFFFE7C2);
-  static const onSecondaryContainerLight = Color(0xFF5A3410);
-  static const tertiaryContainerLight = Color(0xFFD8EFE6);
-  static const onTertiaryContainerLight = Color(0xFF10403A);
-  static const outlineVariantLight = Color(0xFFE7D3B8);
+  static const surfaceLight = Color(0xFFF3F7F4);
+  static const onSurfaceLight = Color(0xFF10201C);
+  static const containerHighLight = Color(0xFFE1EDE7);
+  static const secondaryContainerLight = Color(0xFFFFE2D6);
+  static const onSecondaryContainerLight = Color(0xFF6E2A12);
+  static const tertiaryContainerLight = Color(0xFFFFF0C8);
+  static const onTertiaryContainerLight = Color(0xFF563900);
+  static const outlineVariantLight = Color(0xFFC8DBD3);
 
-  static const primaryDark = Color(0xFFFBBF24);
-  static const onPrimaryDark = Color(0xFF3A1D00);
-  static const surfaceDark = Color(0xFF241B12);
-  static const onSurfaceDark = Color(0xFFF7EADA);
-  static const containerHighDark = Color(0xFF382A1C);
-  static const secondaryContainerDark = Color(0xFF4A3418);
-  static const onSecondaryContainerDark = Color(0xFFFFDFB0);
-  static const tertiaryContainerDark = Color(0xFF1E4038);
-  static const onTertiaryContainerDark = Color(0xFFC9F0E2);
-  static const outlineVariantDark = Color(0xFF6B5334);
+  static const primaryDark = Color(0xFF6FD3C2);
+  static const onPrimaryDark = Color(0xFF04322C);
+  static const surfaceDark = Color(0xFF0D1A17);
+  static const onSurfaceDark = Color(0xFFE4F1EC);
+  static const containerHighDark = Color(0xFF1A2B26);
+  static const secondaryContainerDark = Color(0xFF48241A);
+  static const onSecondaryContainerDark = Color(0xFFFFD8C8);
+  static const tertiaryContainerDark = Color(0xFF46380F);
+  static const onTertiaryContainerDark = Color(0xFFFFE7B4);
+  static const outlineVariantDark = Color(0xFF33504A);
+
+  // The three colours the pictures are drawn in, so every screen carries the
+  // same hand: teal for the thing, coral for the accent, marigold for warmth.
+  static const artInkLight = Color(0xFF10201C);
+  static const artCoralLight = Color(0xFFF2683C);
+  static const artMarigoldLight = Color(0xFFF5B32B);
+  static const artTealLight = Color(0xFF0E6F63);
+  static const artPaperLight = Color(0xFFFFFDF9);
+
+  static const artInkDark = Color(0xFFE4F1EC);
+  static const artCoralDark = Color(0xFFFF8E68);
+  static const artMarigoldDark = Color(0xFFFFC85C);
+  static const artTealDark = Color(0xFF6FD3C2);
+  static const artPaperDark = Color(0xFF16241F);
 
   static Uri _utm(String path) =>
       Uri.https('roidnet.com', path, {'utm_source': packageSuffix});

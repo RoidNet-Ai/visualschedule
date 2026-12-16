@@ -37,7 +37,22 @@ flutter:
     - assets/
     - assets/fonts/NOTICE.txt
     - assets/fonts/Almarai-OFL.txt
+    - assets/fonts/BalooBhaijaan2-OFL.txt
   fonts:
+    # The app's own face: rounded, warm, and one family for Arabic and Latin,
+    # so a card reads the same in both languages.
+    - family: Baloo
+      fonts:
+        - asset: assets/fonts/BalooBhaijaan2-400.ttf
+          weight: 400
+        - asset: assets/fonts/BalooBhaijaan2-500.ttf
+          weight: 500
+        - asset: assets/fonts/BalooBhaijaan2-600.ttf
+          weight: 600
+        - asset: assets/fonts/BalooBhaijaan2-700.ttf
+          weight: 700
+        - asset: assets/fonts/BalooBhaijaan2-800.ttf
+          weight: 800
     - family: Almarai
       fonts:
         - asset: assets/fonts/Almarai-Regular.ttf
