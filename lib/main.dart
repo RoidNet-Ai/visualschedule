@@ -142,7 +142,7 @@ class _AppState extends ConsumerState<ScheduleApp> {
   late final GoRouter router = GoRouter(
     routes: [
       GoRoute(path: '/', builder: (_, _) => const Shell()),
-      GoRoute(path: '/settings', builder: (_, _) => const Shell(tab: 3)),
+      GoRoute(path: '/settings', builder: (_, _) => const Shell(tab: 4)),
       GoRoute(
         path: '/privacy',
         builder: (_, _) => const PolicyPage(terms: false),
@@ -151,6 +151,10 @@ class _AppState extends ConsumerState<ScheduleApp> {
       GoRoute(
         path: '/routine/:id',
         builder: (_, state) => RoutinePage(id: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/play/:id',
+        builder: (_, state) => RoutinePlayer(id: state.pathParameters['id']!),
       ),
     ],
   );
@@ -812,7 +816,16 @@ class RoutinePage extends ConsumerWidget {
               ),
             ),
           const SizedBox(height: 20),
-          FilledButton(
+          FilledButton.icon(
+            onPressed: () {
+              ref.read(boardProvider.notifier).useRoutine(routine.id);
+              context.push('/play/${routine.id}');
+            },
+            icon: const Icon(Icons.play_arrow),
+            label: Text(l.startRoutine),
+          ),
+          const SizedBox(height: 10),
+          OutlinedButton(
             onPressed: () {
               ref.read(boardProvider.notifier).useRoutine(routine.id);
               Navigator.of(context).maybePop();
@@ -820,6 +833,112 @@ class RoutinePage extends ConsumerWidget {
             child: Text(l.useRoutine),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// One card at a time, full screen, for the child to look at while you do the
+/// step. This is the screen a parent holds up; the list page is for planning.
+class RoutinePlayer extends ConsumerStatefulWidget {
+  const RoutinePlayer({super.key, required this.id});
+  final String id;
+
+  @override
+  ConsumerState<RoutinePlayer> createState() => _RoutinePlayerState();
+}
+
+class _RoutinePlayerState extends ConsumerState<RoutinePlayer> {
+  int _step = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final theme = Theme.of(context);
+    final locale = Localizations.localeOf(context).languageCode;
+    final library = ref.watch(libraryProvider).asData?.value;
+    final routine = library?.routine(widget.id);
+    if (library == null || routine == null) {
+      return Scaffold(appBar: AppBar(), body: Center(child: Text(l.tryAgain)));
+    }
+    final steps = library.stepsOf(routine);
+    if (steps.isEmpty) {
+      return Scaffold(appBar: AppBar(), body: Center(child: Text(l.tryAgain)));
+    }
+    final card = steps[_step.clamp(0, steps.length - 1)];
+    final last = _step >= steps.length - 1;
+    return Scaffold(
+      appBar: AppBar(title: Text(routine.title(locale))),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(AppConfig.pagePadding),
+          child: Column(
+            children: [
+              LinearProgressIndicator(
+                value: (_step + 1) / steps.length,
+                minHeight: 10,
+                borderRadius: BorderRadius.circular(6),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                l.stepOf('${_step + 1}', '${steps.length}'),
+                style: theme.textTheme.labelLarge,
+              ),
+              Expanded(
+                child: Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        cardIcon(card.icon),
+                        size: 140,
+                        color: theme.colorScheme.primary,
+                      ),
+                      const SizedBox(height: 24),
+                      Text(
+                        card.label(locale),
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.displaySmall!.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: _step == 0
+                          ? null
+                          : () => setState(() => _step--),
+                      child: Text(l.back),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    flex: 2,
+                    child: FilledButton(
+                      onPressed: () {
+                        ref.read(boardProvider.notifier).toggle(
+                          card.id,
+                          DateTime.now(),
+                        );
+                        if (last) {
+                          Navigator.of(context).maybePop();
+                        } else {
+                          setState(() => _step++);
+                        }
+                      },
+                      child: Text(last ? l.done : l.nextLabel),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

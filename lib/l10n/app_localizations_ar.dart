@@ -250,6 +250,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get catSpecial => 'الزيارات وأشياء أخرى';
 
   @override
+  String get startRoutine => 'ابدأ';
+
+  @override
+  String stepOf(String n, String total) {
+    return 'الخطوة $n من $total';
+  }
+
+  @override
   String get childProfile => 'ملف الطفل';
 
   @override

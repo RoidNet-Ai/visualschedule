@@ -54,6 +54,7 @@ void main() {
         ('cards', const Shell(tab: 3)),
         ('settings', const Shell(tab: 4)),
         ('detail', RoutinePage(id: library.routines.first.id)),
+        ('play', RoutinePlayer(id: library.routines.first.id)),
       ];
 
       for (final (name, screen) in shots) {

@@ -551,6 +551,18 @@ abstract class AppLocalizations {
   /// **'Visits and extras'**
   String get catSpecial;
 
+  /// No description provided for @startRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get startRoutine;
+
+  /// No description provided for @stepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {n} of {total}'**
+  String stepOf(String n, String total);
+
   /// No description provided for @childProfile.
   ///
   /// In en, this message translates to:

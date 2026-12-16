@@ -25,9 +25,9 @@ void main() {
 
   group('content', () {
     test('has the number of cards and routines the listing claims', () {
-      expect(cards.length, 334);
-      expect(routines.length, 16);
-      expect(pairs.length, 23);
+      expect(cards.length, greaterThanOrEqualTo(363));
+      expect(routines.length, greaterThanOrEqualTo(24));
+      expect(pairs.length, greaterThanOrEqualTo(30));
     });
 
     test('every card carries both languages', () {

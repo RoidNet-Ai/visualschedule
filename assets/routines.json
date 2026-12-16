@@ -273,6 +273,134 @@
     "c169",
     "c196"
    ]
+  },
+  {
+   "id": "guests",
+   "icon": "family",
+   "en": "When guests come",
+   "ar": "عندما يأتي الضيوف",
+   "noteEn": "What happens before, during and after a visit.",
+   "noteAr": "ما يحدث قبل الزيارة وأثناءها وبعدها.",
+   "steps": [
+    "c169",
+    "c023",
+    "c027",
+    "c285",
+    "c084",
+    "c017"
+   ]
+  },
+  {
+   "id": "sickday",
+   "icon": "doctor",
+   "en": "A sick day",
+   "ar": "يوم مرض",
+   "noteEn": "A quiet day at home when your child is unwell.",
+   "noteAr": "يوم هادئ في البيت عندما يكون طفلك متعباً.",
+   "steps": [
+    "c338",
+    "c240",
+    "c005",
+    "c241",
+    "c153"
+   ]
+  },
+  {
+   "id": "toilet",
+   "icon": "toilet",
+   "en": "Toilet, step by step",
+   "ar": "الحمام خطوة بخطوة",
+   "noteEn": "The whole trip, in the order it goes.",
+   "noteAr": "الرحلة كاملة بالترتيب الذي تمشي به.",
+   "steps": [
+    "c030",
+    "c031",
+    "c032",
+    "c027",
+    "c028",
+    "c029"
+   ]
+  },
+  {
+   "id": "handwash",
+   "icon": "hands",
+   "en": "Washing hands",
+   "ar": "غسل اليدين",
+   "noteEn": "Soap, rub, rinse, dry. Twenty seconds.",
+   "noteAr": "صابون وفرك وشطف وتجفيف، عشرون ثانية.",
+   "steps": [
+    "c027",
+    "c028",
+    "c036",
+    "c029",
+    "c051"
+   ]
+  },
+  {
+   "id": "nap",
+   "icon": "bed",
+   "en": "Nap time",
+   "ar": "وقت القيلولة",
+   "noteEn": "The middle of the day, wound down slowly.",
+   "noteAr": "منتصف النهار، بهدوء وتدريج.",
+   "steps": [
+    "c030",
+    "c201",
+    "c196",
+    "c202",
+    "c197",
+    "c215"
+   ]
+  },
+  {
+   "id": "shopping",
+   "icon": "basket",
+   "en": "Shopping trip",
+   "ar": "رحلة التسوق",
+   "noteEn": "From the list at home to the bags at the door.",
+   "noteAr": "من القائمة في البيت إلى الأكياس عند الباب.",
+   "steps": [
+    "c230",
+    "c341",
+    "c342",
+    "c222",
+    "c229",
+    "c231",
+    "c232",
+    "c239"
+   ]
+  },
+  {
+   "id": "travel",
+   "icon": "bus",
+   "en": "A day of travel",
+   "ar": "يوم سفر",
+   "noteEn": "A long trip, broken into things a child can do.",
+   "noteAr": "رحلة طويلة مقسّمة إلى خطوات يستطيع الطفل فعلها.",
+   "steps": [
+    "c014",
+    "c013",
+    "c341",
+    "c342",
+    "c343",
+    "c219",
+    "c218"
+   ]
+  },
+  {
+   "id": "screentime",
+   "icon": "clock",
+   "en": "Turning the screen off",
+   "ar": "إطفاء الشاشة",
+   "noteEn": "The end of screen time, without a fight.",
+   "noteAr": "نهاية وقت الشاشة بلا معركة.",
+   "steps": [
+    "c293",
+    "c124",
+    "c307",
+    "c296",
+    "c315"
+   ]
   }
  ],
  "firstThen": [
@@ -390,6 +518,41 @@
    "id": "f23",
    "first": "c021",
    "then": "c289"
+  },
+  {
+   "id": "f24",
+   "first": "c336",
+   "then": "c015"
+  },
+  {
+   "id": "f25",
+   "first": "c311",
+   "then": "c307"
+  },
+  {
+   "id": "f26",
+   "first": "c351",
+   "then": "c293"
+  },
+  {
+   "id": "f27",
+   "first": "c240",
+   "then": "c241"
+  },
+  {
+   "id": "f28",
+   "first": "c013",
+   "then": "c303"
+  },
+  {
+   "id": "f29",
+   "first": "c030",
+   "then": "c083"
+  },
+  {
+   "id": "f30",
+   "first": "c293",
+   "then": "c307"
   }
  ]
 }

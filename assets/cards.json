@@ -2381,6 +2381,209 @@
    "icon": "bag",
    "en": "Pack for tomorrow",
    "ar": "أجهز للغد"
+  },
+  {
+   "id": "c335",
+   "cat": "health",
+   "icon": "hand",
+   "en": "Blow your nose",
+   "ar": "امخط أنفك"
+  },
+  {
+   "id": "c336",
+   "cat": "health",
+   "icon": "hands",
+   "en": "Wash hands with soap",
+   "ar": "اغسل يديك بالصابون"
+  },
+  {
+   "id": "c337",
+   "cat": "health",
+   "icon": "bandage",
+   "en": "Put on a plaster",
+   "ar": "ضع لاصقاً"
+  },
+  {
+   "id": "c338",
+   "cat": "health",
+   "icon": "doctor",
+   "en": "Take a temperature",
+   "ar": "قس الحرارة"
+  },
+  {
+   "id": "c339",
+   "cat": "family",
+   "icon": "happy",
+   "en": "Hug",
+   "ar": "عانق"
+  },
+  {
+   "id": "c340",
+   "cat": "outings",
+   "icon": "clock",
+   "en": "Wait in line",
+   "ar": "انتظر في الصف"
+  },
+  {
+   "id": "c341",
+   "cat": "outings",
+   "icon": "car",
+   "en": "Get in the car",
+   "ar": "اركب السيارة"
+  },
+  {
+   "id": "c342",
+   "cat": "outings",
+   "icon": "belt",
+   "en": "Put on a seatbelt",
+   "ar": "اربط الحزام"
+  },
+  {
+   "id": "c343",
+   "cat": "outings",
+   "icon": "calendar",
+   "en": "Look at the map",
+   "ar": "انظر الخريطة"
+  },
+  {
+   "id": "c344",
+   "cat": "feelings",
+   "icon": "bed",
+   "en": "I am tired",
+   "ar": "أنا تعبان"
+  },
+  {
+   "id": "c345",
+   "cat": "feelings",
+   "icon": "food",
+   "en": "I am hungry",
+   "ar": "أنا جائع"
+  },
+  {
+   "id": "c346",
+   "cat": "feelings",
+   "icon": "happy",
+   "en": "Calm down",
+   "ar": "اهدأ"
+  },
+  {
+   "id": "c347",
+   "cat": "meals",
+   "icon": "food",
+   "en": "Try a new food",
+   "ar": "جرّب طعاماً جديداً"
+  },
+  {
+   "id": "c348",
+   "cat": "meals",
+   "icon": "cup",
+   "en": "Drink from a cup",
+   "ar": "اشرب من الكوب"
+  },
+  {
+   "id": "c349",
+   "cat": "meals",
+   "icon": "food",
+   "en": "Clear your plate",
+   "ar": "ارفع صحنك"
+  },
+  {
+   "id": "c350",
+   "cat": "meals",
+   "icon": "towel",
+   "en": "Wipe your mouth",
+   "ar": "امسح فمك"
+  },
+  {
+   "id": "c351",
+   "cat": "tidy",
+   "icon": "blocks",
+   "en": "Put toys in the box",
+   "ar": "ضع الألعاب في الصندوق"
+  },
+  {
+   "id": "c352",
+   "cat": "tidy",
+   "icon": "book",
+   "en": "Put books on the shelf",
+   "ar": "ضع الكتب على الرف"
+  },
+  {
+   "id": "c353",
+   "cat": "tidy",
+   "icon": "bin",
+   "en": "Throw it in the bin",
+   "ar": "ارمِه في السلة"
+  },
+  {
+   "id": "c354",
+   "cat": "school",
+   "icon": "coat",
+   "en": "Hang your coat",
+   "ar": "علّق معطفك"
+  },
+  {
+   "id": "c355",
+   "cat": "school",
+   "icon": "book",
+   "en": "Give the teacher a note",
+   "ar": "أعطِ المعلمة ورقة"
+  },
+  {
+   "id": "c356",
+   "cat": "school",
+   "icon": "shoes",
+   "en": "Find your shoes",
+   "ar": "ابحث عن حذائك"
+  },
+  {
+   "id": "c357",
+   "cat": "school",
+   "icon": "happy",
+   "en": "Say hello to the teacher",
+   "ar": "سلّم على المعلمة"
+  },
+  {
+   "id": "c358",
+   "cat": "school",
+   "icon": "family",
+   "en": "Line up",
+   "ar": "اصطف"
+  },
+  {
+   "id": "c359",
+   "cat": "special",
+   "icon": "food",
+   "en": "Birthday cake",
+   "ar": "كعكة عيد الميلاد"
+  },
+  {
+   "id": "c360",
+   "cat": "special",
+   "icon": "star",
+   "en": "Open presents",
+   "ar": "افتح الهدايا"
+  },
+  {
+   "id": "c361",
+   "cat": "special",
+   "icon": "food",
+   "en": "Blow out candles",
+   "ar": "اطفئ الشموع"
+  },
+  {
+   "id": "c362",
+   "cat": "special",
+   "icon": "family",
+   "en": "Take a photo",
+   "ar": "التقط صورة"
+  },
+  {
+   "id": "c363",
+   "cat": "special",
+   "icon": "bus",
+   "en": "Go on a trip",
+   "ar": "اذهب في رحلة"
   }
  ]
 }

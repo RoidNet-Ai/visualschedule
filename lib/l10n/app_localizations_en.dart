@@ -252,6 +252,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catSpecial => 'Visits and extras';
 
   @override
+  String get startRoutine => 'Start';
+
+  @override
+  String stepOf(String n, String total) {
+    return 'Step $n of $total';
+  }
+
+  @override
   String get childProfile => 'Child profile';
 
   @override
