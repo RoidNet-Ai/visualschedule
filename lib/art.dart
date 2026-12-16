@@ -75,7 +75,7 @@ const _aliases = <String, String>{
   'tv': 'music', 'tablet': 'music', 'doctor': 'doctor', 'pill': 'doctor',
   'medicine': 'doctor', 'thermometer': 'doctor', 'plaster': 'doctor', 'bandage': 'doctor',
   'home': 'home', 'door': 'home', 'key': 'home', 'gate': 'home',
-  'corner': 'home', 'art': 'art', 'draw': 'art', 'brush': 'art',
+  'corner': 'corner', 'calm-corner': 'corner', 'art': 'art', 'draw': 'art', 'brush': 'art',
   'pencil': 'art', 'scissors': 'art', 'walk': 'walk', 'outside-walk': 'walk',
   'bus-stop': 'walk', 'happy': 'face', 'sad': 'face', 'angry': 'face',
   'scared': 'face', 'tired': 'face', 'calm': 'face', 'quiet': 'face',
@@ -587,6 +587,25 @@ class _PictogramPainter extends CustomPainter {
           3.34,
           2.6,
           false,
+          _line,
+        );
+        break;
+      case 'corner':
+        // A quiet corner: two walls meeting, a cushion on the floor.
+        canvas.drawLine(Offset(w * .22, h * .18), Offset(w * .22, h * .82), _line);
+        canvas.drawLine(Offset(w * .22, h * .82), Offset(w * .84, h * .82), _line);
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromLTWH(w * .32, h * .56, w * .34, h * .2),
+            Radius.circular(w * .08),
+          ),
+          _fill,
+        );
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromLTWH(w * .32, h * .56, w * .34, h * .2),
+            Radius.circular(w * .08),
+          ),
           _line,
         );
         break;

@@ -56,6 +56,7 @@ void main() {
         ('settings', const Shell(tab: 4)),
         ('detail', RoutinePage(id: library.routines.first.id)),
         ('play', RoutinePlayer(id: library.routines.first.id)),
+        ('play2', RoutinePlayer(id: 'r25')),
         ('welcome', const Onboarding()),
         ('terms', const PolicyPage(terms: true)),
         ('pro', const _ProShot()),

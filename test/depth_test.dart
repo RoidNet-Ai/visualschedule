@@ -28,7 +28,7 @@ void main() {
   group('content depth', () {
     test('the library is the size the listing promises', () {
       expect(library.routines.length, greaterThanOrEqualTo(42));
-      expect(library.cards.length, greaterThanOrEqualTo(460));
+      expect(library.cards.length, greaterThanOrEqualTo(420));
       expect(library.firstThen.length, greaterThanOrEqualTo(70));
     });
 
@@ -53,6 +53,14 @@ void main() {
         for (final step in r.steps) {
           expect(library.card(step), isNotNull, reason: '${r.id} -> $step');
         }
+      }
+    });
+
+    test('no two cards say the same thing in either language', () {
+      final en = <String>{}, ar = <String>{};
+      for (final c in library.cards) {
+        expect(en.add(c.en.trim().toLowerCase()), isTrue, reason: c.id);
+        expect(ar.add(c.ar.trim()), isTrue, reason: c.id);
       }
     });
 

@@ -48,8 +48,8 @@
    "id": "c001",
    "cat": "morning",
    "icon": "wake",
-   "en": "Wake up",
-   "ar": "أصحى"
+   "en": "Wake up and get up",
+   "ar": "أصحى من النوم"
   },
   {
    "id": "c002",
@@ -365,13 +365,6 @@
    "icon": "spray",
    "en": "Put on deodorant",
    "ar": "أضع المزيل"
-  },
-  {
-   "id": "c047",
-   "cat": "hygiene",
-   "icon": "water",
-   "en": "Wash the face",
-   "ar": "أغسل وجهي"
   },
   {
    "id": "c048",
@@ -1235,13 +1228,6 @@
    "ar": "أختار لعبة"
   },
   {
-   "id": "c171",
-   "cat": "tidy",
-   "icon": "tidy",
-   "en": "Put toys away",
-   "ar": "أرتب الألعاب"
-  },
-  {
    "id": "c172",
    "cat": "tidy",
    "icon": "book",
@@ -1389,25 +1375,11 @@
    "ar": "أرتب زاوية واحدة"
   },
   {
-   "id": "c193",
-   "cat": "bedtime",
-   "icon": "bath",
-   "en": "Bath or shower",
-   "ar": "أستحم"
-  },
-  {
    "id": "c194",
    "cat": "bedtime",
    "icon": "bed",
    "en": "Pyjamas on",
    "ar": "ألبس البيجاما"
-  },
-  {
-   "id": "c195",
-   "cat": "bedtime",
-   "icon": "toilet",
-   "en": "Use the toilet",
-   "ar": "أدخل الحمام"
   },
   {
    "id": "c196",
@@ -1627,13 +1599,6 @@
    "ar": "أنتظر الباص"
   },
   {
-   "id": "c227",
-   "cat": "outings",
-   "icon": "bus",
-   "en": "Get on the bus",
-   "ar": "أركب الباص"
-  },
-  {
    "id": "c228",
    "cat": "outings",
    "icon": "ticket",
@@ -1816,13 +1781,6 @@
    "ar": "أتمدد"
   },
   {
-   "id": "c254",
-   "cat": "health",
-   "icon": "sun",
-   "en": "Sunscreen",
-   "ar": "واقي الشمس"
-  },
-  {
    "id": "c255",
    "cat": "health",
    "icon": "car",
@@ -1958,7 +1916,7 @@
   {
    "id": "c274",
    "cat": "feelings",
-   "icon": "home",
+   "icon": "corner",
    "en": "Go to my calm corner",
    "ar": "أذهب إلى ركن الهدوء"
   },
@@ -2194,20 +2152,6 @@
    "ar": "ألعب"
   },
   {
-   "id": "c308",
-   "cat": "special",
-   "icon": "bed",
-   "en": "Put on pyjamas",
-   "ar": "ألبس البيجاما"
-  },
-  {
-   "id": "c309",
-   "cat": "special",
-   "icon": "coat",
-   "en": "Put the coat on",
-   "ar": "ألبس المعطف"
-  },
-  {
    "id": "c310",
    "cat": "special",
    "icon": "car",
@@ -2227,13 +2171,6 @@
    "icon": "tidy",
    "en": "Tidy one box",
    "ar": "أرتب صندوقاً"
-  },
-  {
-   "id": "c313",
-   "cat": "special",
-   "icon": "door",
-   "en": "Go out",
-   "ar": "أخرج"
   },
   {
    "id": "c314",
@@ -2362,13 +2299,6 @@
    "ar": "أنظف بالمكنسة"
   },
   {
-   "id": "c332",
-   "cat": "family",
-   "icon": "bin",
-   "en": "Take out the bin",
-   "ar": "أخرج الزبالة"
-  },
-  {
    "id": "c333",
    "cat": "family",
    "icon": "bed",
@@ -2444,20 +2374,6 @@
    "icon": "calendar",
    "en": "Look at the map",
    "ar": "انظر الخريطة"
-  },
-  {
-   "id": "c344",
-   "cat": "feelings",
-   "icon": "bed",
-   "en": "I am tired",
-   "ar": "أنا تعبان"
-  },
-  {
-   "id": "c345",
-   "cat": "feelings",
-   "icon": "food",
-   "en": "I am hungry",
-   "ar": "أنا جائع"
   },
   {
    "id": "c346",
@@ -2586,13 +2502,6 @@
    "ar": "اذهب في رحلة"
   },
   {
-   "id": "c364",
-   "cat": "morning",
-   "icon": "wake",
-   "en": "Wake up",
-   "ar": "أصحى"
-  },
-  {
    "id": "c365",
    "cat": "morning",
    "icon": "clock",
@@ -2607,32 +2516,11 @@
    "ar": "أشرب كوب ماء"
   },
   {
-   "id": "c367",
-   "cat": "morning",
-   "icon": "toilet",
-   "en": "Go to the toilet",
-   "ar": "أذهب إلى الحمام"
-  },
-  {
    "id": "c368",
    "cat": "morning",
    "icon": "prayer",
    "en": "Morning prayer",
    "ar": "صلاة الصباح"
-  },
-  {
-   "id": "c369",
-   "cat": "morning",
-   "icon": "curtains",
-   "en": "Open the curtains",
-   "ar": "أفتح الستارة"
-  },
-  {
-   "id": "c370",
-   "cat": "morning",
-   "icon": "bed",
-   "en": "Make the bed",
-   "ar": "أرتّب السرير"
   },
   {
    "id": "c371",
@@ -2656,13 +2544,6 @@
    "ar": "أستخدم خيط الأسنان"
   },
   {
-   "id": "c374",
-   "cat": "hygiene",
-   "icon": "wash",
-   "en": "Wash my face",
-   "ar": "أغسل وجهي"
-  },
-  {
    "id": "c375",
    "cat": "hygiene",
    "icon": "comb",
@@ -2670,39 +2551,11 @@
    "ar": "أمشّط شعري"
   },
   {
-   "id": "c376",
-   "cat": "hygiene",
-   "icon": "deodorant",
-   "en": "Put on deodorant",
-   "ar": "أضع مزيل العرق"
-  },
-  {
    "id": "c377",
    "cat": "hygiene",
    "icon": "nails",
    "en": "Cut my nails",
    "ar": "أقصّ أظافري"
-  },
-  {
-   "id": "c378",
-   "cat": "hygiene",
-   "icon": "shower",
-   "en": "Take a shower",
-   "ar": "أستحم"
-  },
-  {
-   "id": "c379",
-   "cat": "hygiene",
-   "icon": "towel",
-   "en": "Dry with a towel",
-   "ar": "أجفف بالمنشفة"
-  },
-  {
-   "id": "c380",
-   "cat": "hygiene",
-   "icon": "hands",
-   "en": "Wash my hands",
-   "ar": "أغسل يدي"
   },
   {
    "id": "c381",
@@ -2717,13 +2570,6 @@
    "icon": "underwear",
    "en": "Put on underwear",
    "ar": "ألبس الملابس الداخلية"
-  },
-  {
-   "id": "c383",
-   "cat": "dressing",
-   "icon": "socks",
-   "en": "Put on socks",
-   "ar": "ألبس الجوارب"
   },
   {
    "id": "c384",
@@ -2782,20 +2628,6 @@
    "ar": "أضع الملابس الوسخة في السلة"
   },
   {
-   "id": "c392",
-   "cat": "meals",
-   "icon": "table",
-   "en": "Set the table",
-   "ar": "أجهّز الطاولة"
-  },
-  {
-   "id": "c393",
-   "cat": "meals",
-   "icon": "sit",
-   "en": "Sit at the table",
-   "ar": "أجلس إلى الطاولة"
-  },
-  {
    "id": "c394",
    "cat": "meals",
    "icon": "plate",
@@ -2838,13 +2670,6 @@
    "ar": "أرفع صحني"
   },
   {
-   "id": "c400",
-   "cat": "meals",
-   "icon": "wash-up",
-   "en": "Wash the dishes",
-   "ar": "أغسل الأطباق"
-  },
-  {
    "id": "c401",
    "cat": "meals",
    "icon": "snack",
@@ -2880,13 +2705,6 @@
    "ar": "ألبس ملابس المدرسة"
   },
   {
-   "id": "c406",
-   "cat": "school",
-   "icon": "bus",
-   "en": "Wait for the bus",
-   "ar": "أنتظر الباص"
-  },
-  {
    "id": "c407",
    "cat": "school",
    "icon": "gate",
@@ -2915,25 +2733,11 @@
    "ar": "أجلس إلى مقعدي"
   },
   {
-   "id": "c411",
-   "cat": "school",
-   "icon": "listen",
-   "en": "Listen to the teacher",
-   "ar": "أستمع إلى المعلم"
-  },
-  {
    "id": "c412",
    "cat": "homework",
    "icon": "folder-open",
    "en": "Open my homework folder",
    "ar": "أفتح ملف الواجبات"
-  },
-  {
-   "id": "c413",
-   "cat": "homework",
-   "icon": "read-task",
-   "en": "Read the task",
-   "ar": "أقرأ المهمة"
   },
   {
    "id": "c414",
@@ -2950,13 +2754,6 @@
    "ar": "أبدأ بالسؤال السهل"
   },
   {
-   "id": "c416",
-   "cat": "homework",
-   "icon": "break",
-   "en": "Take a short break",
-   "ar": "أخذ استراحة قصيرة"
-  },
-  {
    "id": "c417",
    "cat": "homework",
    "icon": "check",
@@ -2971,25 +2768,11 @@
    "ar": "أعيده إلى الملف"
   },
   {
-   "id": "c419",
-   "cat": "homework",
-   "icon": "ask",
-   "en": "Ask for help",
-   "ar": "أطلب المساعدة"
-  },
-  {
    "id": "c420",
    "cat": "play",
    "icon": "blocks",
    "en": "Build with blocks",
    "ar": "أبني بالمكعبات"
-  },
-  {
-   "id": "c421",
-   "cat": "play",
-   "icon": "cars",
-   "en": "Play with cars",
-   "ar": "ألعب بالسيارات"
   },
   {
    "id": "c422",
@@ -3004,34 +2787,6 @@
    "icon": "puzzle",
    "en": "Do a puzzle",
    "ar": "أركّب بازل"
-  },
-  {
-   "id": "c424",
-   "cat": "play",
-   "icon": "ball",
-   "en": "Play with the ball",
-   "ar": "ألعب بالكرة"
-  },
-  {
-   "id": "c425",
-   "cat": "play",
-   "icon": "book",
-   "en": "Read a book",
-   "ar": "أقرأ كتاباً"
-  },
-  {
-   "id": "c426",
-   "cat": "play",
-   "icon": "dolls",
-   "en": "Play with dolls",
-   "ar": "ألعب بالدمى"
-  },
-  {
-   "id": "c427",
-   "cat": "play",
-   "icon": "outside",
-   "en": "Play outside",
-   "ar": "ألعب في الخارج"
   },
   {
    "id": "c428",
@@ -3062,20 +2817,6 @@
    "ar": "أضع الكتب في الرف"
   },
   {
-   "id": "c432",
-   "cat": "tidy",
-   "icon": "clothes",
-   "en": "Fold the clothes",
-   "ar": "أطوي الملابس"
-  },
-  {
-   "id": "c433",
-   "cat": "tidy",
-   "icon": "bin",
-   "en": "Take out the bin",
-   "ar": "أخرج سلة المهملات"
-  },
-  {
    "id": "c434",
    "cat": "tidy",
    "icon": "floor",
@@ -3104,20 +2845,6 @@
    "ar": "أضع حذائي في الرف"
   },
   {
-   "id": "c438",
-   "cat": "bedtime",
-   "icon": "pyjamas",
-   "en": "Put on pyjamas",
-   "ar": "ألبس ملابس النوم"
-  },
-  {
-   "id": "c439",
-   "cat": "bedtime",
-   "icon": "bath",
-   "en": "Take a bath",
-   "ar": "أستحم قبل النوم"
-  },
-  {
    "id": "c440",
    "cat": "bedtime",
    "icon": "story",
@@ -3139,32 +2866,11 @@
    "ar": "أقول دعاء النوم"
   },
   {
-   "id": "c443",
-   "cat": "bedtime",
-   "icon": "lights",
-   "en": "Turn off the light",
-   "ar": "أطفئ النور"
-  },
-  {
    "id": "c444",
    "cat": "bedtime",
    "icon": "cuddle",
    "en": "A cuddle",
    "ar": "عناق"
-  },
-  {
-   "id": "c445",
-   "cat": "bedtime",
-   "icon": "sleep",
-   "en": "Go to sleep",
-   "ar": "أنام"
-  },
-  {
-   "id": "c446",
-   "cat": "outings",
-   "icon": "shoes-on",
-   "en": "Put my shoes on",
-   "ar": "ألبس حذائي"
   },
   {
    "id": "c447",
@@ -3230,13 +2936,6 @@
    "ar": "أقيس حرارتي"
   },
   {
-   "id": "c456",
-   "cat": "health",
-   "icon": "water-bottle",
-   "en": "Fill my water bottle",
-   "ar": "أملأ قارورة الماء"
-  },
-  {
    "id": "c457",
    "cat": "health",
    "icon": "rest",
@@ -3249,13 +2948,6 @@
    "icon": "doctor",
    "en": "Tell a grown-up how I feel",
    "ar": "أخبر الكبير بما أشعر"
-  },
-  {
-   "id": "c459",
-   "cat": "health",
-   "icon": "plaster",
-   "en": "Put on a plaster",
-   "ar": "أضع لاصقاً"
   },
   {
    "id": "c460",
@@ -3279,32 +2971,11 @@
    "ar": "أطلب عناقاً"
   },
   {
-   "id": "c463",
-   "cat": "feelings",
-   "icon": "corner",
-   "en": "Go to my calm corner",
-   "ar": "أذهب إلى ركن الهدوء"
-  },
-  {
    "id": "c464",
    "cat": "family",
    "icon": "help",
    "en": "Help with one job",
    "ar": "أساعد في مهمة"
-  },
-  {
-   "id": "c465",
-   "cat": "family",
-   "icon": "call",
-   "en": "Call grandma",
-   "ar": "أتصل بجدتي"
-  },
-  {
-   "id": "c466",
-   "cat": "family",
-   "icon": "tidy-together",
-   "en": "Tidy together",
-   "ar": "نرتّب معاً"
   },
   {
    "id": "c467",

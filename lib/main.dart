@@ -914,30 +914,40 @@ class _RoutinePlayerState extends ConsumerState<RoutinePlayer> {
                 style: theme.textTheme.labelLarge,
               ),
               Expanded(
-                child: Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      CardArt(
-                        name: card.icon,
-                        size: 140,
-                        color: theme.colorScheme.primary,
-                        fallback: Icon(
-                          cardIcon(card.icon),
-                          size: 140,
-                          color: theme.colorScheme.primary,
-                        ),
+                child: LayoutBuilder(
+                  builder: (context, box) {
+                    // The picture fills most of the card: this screen exists to
+                    // be held up, so it has to read from a metre away.
+                    final art = (box.maxWidth < box.maxHeight * 0.62
+                            ? box.maxWidth
+                            : box.maxHeight * 0.62) *
+                        0.92;
+                    return Center(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          CardArt(
+                            name: card.icon,
+                            size: art,
+                            color: theme.colorScheme.primary,
+                            fallback: Icon(
+                              cardIcon(card.icon),
+                              size: art,
+                              color: theme.colorScheme.primary,
+                            ),
+                          ),
+                          const SizedBox(height: 20),
+                          Text(
+                            card.label(locale),
+                            textAlign: TextAlign.center,
+                            style: theme.textTheme.displaySmall!.copyWith(
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ],
                       ),
-                      const SizedBox(height: 24),
-                      Text(
-                        card.label(locale),
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.displaySmall!.copyWith(
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                    ],
-                  ),
+                    );
+                  },
                 ),
               ),
               Row(
