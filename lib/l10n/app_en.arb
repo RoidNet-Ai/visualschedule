@@ -35,7 +35,7 @@
     }
   },
   "welcomeTitle": "A day your child can see",
-  "welcomeBody": "Picture routines for mornings, bedtime, school and outings. 16 ready routines, 334 picture cards, and a first-then board for the hard moments.",
+  "welcomeBody": "Picture routines for mornings, bedtime, school and outings. 24 ready routines, 363 picture cards, and a first-then board for the hard moments.",
   "childNameLabel": "Your child's name",
   "childNameHint": "For example: Adam",
   "startButton": "Start",
@@ -96,7 +96,7 @@
   "pickThen": "Pick the then card",
   "clearBoard": "Clear",
   "cardsTitle": "Picture cards",
-  "cardsIntro": "334 cards in 13 groups. Star the ones you use and they come first.",
+  "cardsIntro": "363 cards in 14 groups. Star the ones you use and they come first.",
   "searchCards": "Search cards",
   "favourites": "Favourites",
   "allCards": "All cards",

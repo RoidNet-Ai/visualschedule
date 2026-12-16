@@ -96,7 +96,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get welcomeBody =>
-      'Picture routines for mornings, bedtime, school and outings. 16 ready routines, 334 picture cards, and a first-then board for the hard moments.';
+      'Picture routines for mornings, bedtime, school and outings. 24 ready routines, 363 picture cards, and a first-then board for the hard moments.';
 
   @override
   String get childNameLabel => 'Your child\'s name';
@@ -198,7 +198,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cardsIntro =>
-      '334 cards in 13 groups. Star the ones you use and they come first.';
+      '363 cards in 14 groups. Star the ones you use and they come first.';
 
   @override
   String get searchCards => 'Search cards';

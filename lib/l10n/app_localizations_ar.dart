@@ -96,7 +96,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get welcomeBody =>
-      'جداول مصورة للصباح والنوم والمدرسة والخروج. 16 جدولاً جاهزاً و334 بطاقة مصورة ولوحة أولاً-ثم للحظات الصعبة.';
+      'جداول مصورة للصباح والنوم والمدرسة والخروج. 24 جدولاً جاهزاً و363 بطاقة مصورة ولوحة أولاً-ثم للحظات الصعبة.';
 
   @override
   String get childNameLabel => 'اسم طفلك';
@@ -196,7 +196,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cardsIntro =>
-      '334 بطاقة في 13 مجموعة. علّم بالمفضلة ما تستخدمه ليأتي أولاً.';
+      '363 بطاقة في 14 مجموعة. علّم بالمفضلة ما تستخدمه ليأتي أولاً.';
 
   @override
   String get searchCards => 'ابحث في البطاقات';

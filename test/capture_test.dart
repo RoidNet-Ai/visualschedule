@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:visualschedule/l10n/app_localizations.dart';
 import 'package:visualschedule/main.dart';
+import 'package:visualschedule/pro.dart';
 import 'package:visualschedule/schedule.dart';
 import 'package:visualschedule/ui_shared.dart';
 
@@ -55,6 +56,9 @@ void main() {
         ('settings', const Shell(tab: 4)),
         ('detail', RoutinePage(id: library.routines.first.id)),
         ('play', RoutinePlayer(id: library.routines.first.id)),
+        ('welcome', const Onboarding()),
+        ('terms', const PolicyPage(terms: true)),
+        ('pro', const _ProShot()),
       ];
 
       for (final (name, screen) in shots) {
@@ -64,6 +68,7 @@ void main() {
               boardProvider.overrideWith(() => _Seeded(seed)),
               languageProvider.overrideWith(() => _FixedLanguage(locale)),
               libraryProvider.overrideWith((ref) async => library),
+              proOffersProvider.overrideWith((ref) async => const <StoreOffer>[]),
             ],
             // A fresh key per shot, so each screen builds its own State
             // instead of the previous shot's Shell being reused.
@@ -76,6 +81,11 @@ void main() {
         );
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 50));
+        if (name == 'pro') {
+          await tester.tap(find.text('Pro'));
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 400));
+        }
         await expectLater(
           find.byType(MaterialApp),
           matchesGoldenFile('goldens/${name}_$locale.png'),
@@ -88,6 +98,22 @@ void main() {
       await tester.pump(const Duration(seconds: 30));
     });
   }
+}
+
+class _ProShot extends ConsumerWidget {
+  const _ProShot();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => Scaffold(
+    body: Center(
+      child: Builder(
+        builder: (inner) => FilledButton(
+          onPressed: () => openProOffer(inner, ref),
+          child: const Text('Pro'),
+        ),
+      ),
+    ),
+  );
 }
 
 class _Seeded extends BoardNotifier {

@@ -30,8 +30,8 @@ class StoreOffer {
 /// assets/checklists.json, so the sheet cannot drift from the content.
 const _benefits = <StoreBenefit>[
   StoreBenefit(
-    en: 'All 16 routines and all 334 picture cards',
-    ar: 'كل الجداول الـ16 وكل البطاقات الـ334',
+    en: 'All 24 routines and all 363 picture cards',
+    ar: 'كل الجداول الـ24 وكل البطاقات الـ363',
   ),
   StoreBenefit(
     en: 'Unlimited first-then boards and the printable list',
