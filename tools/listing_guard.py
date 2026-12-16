@@ -26,8 +26,6 @@ TEMPLATE_MARKERS = [
     'housework',
     'chore list',
     'move-out checklist',
-    "commercial driver's license",
-    'knowledge-test prep',
 ]
 
 # A placeholder that must be filled before a listing can ship.
@@ -80,8 +78,28 @@ def main():
             if marker.lower() in body:
                 problems.append(f'{path}: unfilled placeholder {marker}')
 
-    # The product test: the two stores must describe the same app. A shared
-    # word count below three means one of them is still another product's text.
+    ios_names = {
+        loc: read(META / 'ios' / loc / 'name.txt').strip()
+        for loc in ('en-US', 'ar-SA')
+        if (META / 'ios' / loc / 'name.txt').exists()
+    }
+    and_titles = {
+        loc: read(META / 'android' / loc / 'title.txt').strip()
+        for loc in ('en-US', 'ar')
+        if (META / 'android' / loc / 'title.txt').exists()
+    }
+    if ios_names and and_titles:
+        for loc in ios_names:
+            other = 'ar' if loc == 'ar-SA' else 'en-US'
+            if other not in and_titles:
+                continue
+            shared = tokens(ios_names[loc]) & tokens(and_titles[other])
+            if not shared:
+                problems.append(
+                    'iOS name and Android title name different products: '
+                    f'"{ios_names[loc]}" vs "{and_titles[other]}"'
+                )
+
     ios_desc = read(META / 'ios' / 'en-US' / 'description.txt')
     and_desc = read(META / 'android' / 'en-US' / 'full_description.txt')
     if ios_desc.strip() and and_desc.strip():

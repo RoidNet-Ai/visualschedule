@@ -27,9 +27,9 @@ void main() {
 
   group('content depth', () {
     test('the library is the size the listing promises', () {
-      expect(library.routines.length, greaterThanOrEqualTo(23));
-      expect(library.cards.length, greaterThanOrEqualTo(363));
-      expect(library.firstThen.length, greaterThanOrEqualTo(30));
+      expect(library.routines.length, greaterThanOrEqualTo(42));
+      expect(library.cards.length, greaterThanOrEqualTo(460));
+      expect(library.firstThen.length, greaterThanOrEqualTo(70));
     });
 
     test('every picture card is written in both languages', () {

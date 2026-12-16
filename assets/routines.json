@@ -386,6 +386,311 @@
     "c296",
     "c315"
    ]
+  },
+  {
+   "id": "r24",
+   "icon": "sun",
+   "en": "School morning, step by step",
+   "ar": "صباح المدرسة خطوة بخطوة",
+   "noteEn": "For a school day, from the bed to the gate.",
+   "noteAr": "ليوم مدرسي، من السرير إلى البوابة.",
+   "steps": [
+    "c364",
+    "c375",
+    "c377",
+    "c379",
+    "c380",
+    "c381",
+    "c382",
+    "c403",
+    "c405",
+    "c407"
+   ]
+  },
+  {
+   "id": "r25",
+   "icon": "moon",
+   "en": "Bedtime after a long day",
+   "ar": "النوم بعد يوم طويل",
+   "noteEn": "Short, quiet, and the same every night.",
+   "noteAr": "قصير وهادئ ومتشابه كل ليلة.",
+   "steps": [
+    "c431",
+    "c432",
+    "c433",
+    "c434",
+    "c435",
+    "c436",
+    "c437",
+    "c438"
+   ]
+  },
+  {
+   "id": "r26",
+   "icon": "bag",
+   "en": "Getting out of the door",
+   "ar": "الخروج من الباب",
+   "noteEn": "The last five minutes before you leave.",
+   "noteAr": "الدقائق الخمس الأخيرة قبل الخروج.",
+   "steps": [
+    "c440",
+    "c441",
+    "c443",
+    "c444",
+    "c445",
+    "c446"
+   ]
+  },
+  {
+   "id": "r27",
+   "icon": "broom",
+   "en": "Saturday tidy-up",
+   "ar": "ترتيب يوم السبت",
+   "noteEn": "One room at a time, with a finish you can see.",
+   "noteAr": "غرفة غرفة، ونهاية تراها.",
+   "steps": [
+    "c422",
+    "c423",
+    "c425",
+    "c426",
+    "c424",
+    "c428"
+   ]
+  },
+  {
+   "id": "r28",
+   "icon": "book",
+   "en": "Homework hour",
+   "ar": "ساعة الواجب",
+   "noteEn": "The same order every afternoon.",
+   "noteAr": "الترتيب نفسه كل عصر.",
+   "steps": [
+    "c413",
+    "c414",
+    "c415",
+    "c416",
+    "c417",
+    "c418",
+    "c419"
+   ]
+  },
+  {
+   "id": "r29",
+   "icon": "tooth",
+   "en": "Teeth before bed",
+   "ar": "الأسنان قبل النوم",
+   "noteEn": "Two minutes, then straight to bed.",
+   "noteAr": "دقيقتان ثم إلى السرير.",
+   "steps": [
+    "c372",
+    "c373",
+    "c374",
+    "c431",
+    "c435"
+   ]
+  },
+  {
+   "id": "r30",
+   "icon": "water",
+   "en": "Waking up slowly",
+   "ar": "الاستيقاظ على مهل",
+   "noteEn": "For a child who needs a gentle start.",
+   "noteAr": "لطفل يحتاج بداية هادئة.",
+   "steps": [
+    "c364",
+    "c365",
+    "c366",
+    "c367",
+    "c376"
+   ]
+  },
+  {
+   "id": "r31",
+   "icon": "shirt",
+   "en": "Dressing without a fight",
+   "ar": "اللبس بلا معركة",
+   "noteEn": "Clothes laid out the night before, in order.",
+   "noteAr": "ملابس مرتّبة من الليل بالترتيب.",
+   "steps": [
+    "c378",
+    "c379",
+    "c380",
+    "c381",
+    "c382",
+    "c383",
+    "c384"
+   ]
+  },
+  {
+   "id": "r32",
+   "icon": "plate",
+   "en": "Dinner as a routine",
+   "ar": "العشاء كروتين",
+   "noteEn": "From the table to the clean plate.",
+   "noteAr": "من الطاولة إلى الصحن النظيف.",
+   "steps": [
+    "c388",
+    "c389",
+    "c390",
+    "c391",
+    "c392",
+    "c393",
+    "c394"
+   ]
+  },
+  {
+   "id": "r33",
+   "icon": "pill",
+   "en": "When someone is unwell",
+   "ar": "حين يكون أحدهم متعباً",
+   "noteEn": "A calm order for a sick day.",
+   "noteAr": "ترتيب هادئ ليوم مرض.",
+   "steps": [
+    "c452",
+    "c453",
+    "c455",
+    "c456",
+    "c390"
+   ]
+  },
+  {
+   "id": "r34",
+   "icon": "heart",
+   "en": "A big feeling, step by step",
+   "ar": "شعور كبير خطوة بخطوة",
+   "noteEn": "What to do when the feeling is too big.",
+   "noteAr": "ما نفعله حين يكبر الشعور.",
+   "steps": [
+    "c458",
+    "c459",
+    "c460",
+    "c461",
+    "c438"
+   ]
+  },
+  {
+   "id": "r35",
+   "icon": "cart",
+   "en": "Shopping with a child",
+   "ar": "التسوق مع طفل",
+   "noteEn": "Before the shop, in the shop, after the shop.",
+   "noteAr": "قبل المتجر وفي المتجر وبعده.",
+   "steps": [
+    "c442",
+    "c443",
+    "c444",
+    "c445",
+    "c446",
+    "c447"
+   ]
+  },
+  {
+   "id": "r36",
+   "icon": "bath",
+   "en": "Bath and bed",
+   "ar": "الحمام والنوم",
+   "noteEn": "The evening sequence that ends the day.",
+   "noteAr": "تسلسل المساء الذي ينهي اليوم.",
+   "steps": [
+    "c432",
+    "c431",
+    "c372",
+    "c433",
+    "c434",
+    "c436",
+    "c438"
+   ]
+  },
+  {
+   "id": "r37",
+   "icon": "pencil",
+   "en": "Homework when it feels too big",
+   "ar": "الواجب حين يبدو كبيراً",
+   "noteEn": "Split it, start small, finish.",
+   "noteAr": "قسّمه وابدأ صغيراً وأنهِ.",
+   "steps": [
+    "c413",
+    "c414",
+    "c416",
+    "c417",
+    "c418"
+   ]
+  },
+  {
+   "id": "r38",
+   "icon": "cup",
+   "en": "Breakfast in ten minutes",
+   "ar": "الفطور في عشر دقائق",
+   "noteEn": "A short morning for a rushed day.",
+   "noteAr": "صباح قصير ليوم مزدحم.",
+   "steps": [
+    "c366",
+    "c388",
+    "c389",
+    "c391",
+    "c393",
+    "c395"
+   ]
+  },
+  {
+   "id": "r39",
+   "icon": "star",
+   "en": "Prayer time",
+   "ar": "وقت الصلاة",
+   "noteEn": "Quiet steps around prayer.",
+   "noteAr": "خطوات هادئة حول الصلاة.",
+   "steps": [
+    "c368",
+    "c371",
+    "c458",
+    "c435",
+    "c438"
+   ]
+  },
+  {
+   "id": "r40",
+   "icon": "shoe",
+   "en": "Shoes, bag, out",
+   "ar": "حذاء وحقيبة وخروج",
+   "noteEn": "Three things and the door.",
+   "noteAr": "ثلاثة أشياء والباب.",
+   "steps": [
+    "c382",
+    "c383",
+    "c403",
+    "c404",
+    "c440"
+   ]
+  },
+  {
+   "id": "r41",
+   "icon": "toy",
+   "en": "Tidy before screen time",
+   "ar": "الترتيب قبل الشاشة",
+   "noteEn": "Tidy first, then the thing they want.",
+   "noteAr": "الترتيب أولاً ثم ما يريدونه.",
+   "steps": [
+    "c422",
+    "c423",
+    "c426",
+    "c427",
+    "c428"
+   ]
+  },
+  {
+   "id": "r42",
+   "icon": "phone",
+   "en": "Calling family",
+   "ar": "الاتصال بالعائلة",
+   "noteEn": "A short, predictable call.",
+   "noteAr": "مكالمة قصيرة متوقعة.",
+   "steps": [
+    "c463",
+    "c464",
+    "c438",
+    "c437",
+    "c364"
+   ]
   }
  ],
  "firstThen": [
@@ -538,6 +843,206 @@
    "id": "f30",
    "first": "c293",
    "then": "c307"
+  },
+  {
+   "id": "f31",
+   "first": "c372",
+   "then": "c431"
+  },
+  {
+   "id": "f32",
+   "first": "c375",
+   "then": "c388"
+  },
+  {
+   "id": "f33",
+   "first": "c413",
+   "then": "c422"
+  },
+  {
+   "id": "f34",
+   "first": "c422",
+   "then": "c400"
+  },
+  {
+   "id": "f35",
+   "first": "c431",
+   "then": "c434"
+  },
+  {
+   "id": "f36",
+   "first": "c458",
+   "then": "c461"
+  },
+  {
+   "id": "f37",
+   "first": "c440",
+   "then": "c443"
+  },
+  {
+   "id": "f38",
+   "first": "c382",
+   "then": "c403"
+  },
+  {
+   "id": "f39",
+   "first": "c388",
+   "then": "c390"
+  },
+  {
+   "id": "f40",
+   "first": "c394",
+   "then": "c422"
+  },
+  {
+   "id": "f41",
+   "first": "c364",
+   "then": "c388"
+  },
+  {
+   "id": "f42",
+   "first": "c403",
+   "then": "c404"
+  },
+  {
+   "id": "f43",
+   "first": "c417",
+   "then": "c418"
+  },
+  {
+   "id": "f44",
+   "first": "c435",
+   "then": "c438"
+  },
+  {
+   "id": "f45",
+   "first": "c441",
+   "then": "c445"
+  },
+  {
+   "id": "f46",
+   "first": "c391",
+   "then": "c393"
+  },
+  {
+   "id": "f47",
+   "first": "c423",
+   "then": "c424"
+  },
+  {
+   "id": "f48",
+   "first": "c425",
+   "then": "c426"
+  },
+  {
+   "id": "f49",
+   "first": "c452",
+   "then": "c455"
+  },
+  {
+   "id": "f50",
+   "first": "c459",
+   "then": "c460"
+  },
+  {
+   "id": "f51",
+   "first": "c384",
+   "then": "c440"
+  },
+  {
+   "id": "f52",
+   "first": "c414",
+   "then": "c415"
+  },
+  {
+   "id": "f53",
+   "first": "c416",
+   "then": "c417"
+  },
+  {
+   "id": "f54",
+   "first": "c419",
+   "then": "c420"
+  },
+  {
+   "id": "f55",
+   "first": "c371",
+   "then": "c388"
+  },
+  {
+   "id": "f56",
+   "first": "c366",
+   "then": "c375"
+  },
+  {
+   "id": "f57",
+   "first": "c376",
+   "then": "c377"
+  },
+  {
+   "id": "f58",
+   "first": "c393",
+   "then": "c394"
+  },
+  {
+   "id": "f59",
+   "first": "c426",
+   "then": "c427"
+  },
+  {
+   "id": "f60",
+   "first": "c445",
+   "then": "c446"
+  },
+  {
+   "id": "f61",
+   "first": "c432",
+   "then": "c431"
+  },
+  {
+   "id": "f62",
+   "first": "c433",
+   "then": "c434"
+  },
+  {
+   "id": "f63",
+   "first": "c436",
+   "then": "c437"
+  },
+  {
+   "id": "f64",
+   "first": "c419",
+   "then": "c422"
+  },
+  {
+   "id": "f65",
+   "first": "c459",
+   "then": "c461"
+  },
+  {
+   "id": "f66",
+   "first": "c380",
+   "then": "c382"
+  },
+  {
+   "id": "f67",
+   "first": "c392",
+   "then": "c394"
+  },
+  {
+   "id": "f68",
+   "first": "c396",
+   "then": "c422"
+  },
+  {
+   "id": "f69",
+   "first": "c436",
+   "then": "c438"
+  },
+  {
+   "id": "f70",
+   "first": "c444",
+   "then": "c445"
   }
  ]
 }
