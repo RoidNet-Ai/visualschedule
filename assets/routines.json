@@ -691,6 +691,664 @@
     "c437",
     "c001"
    ]
+  },
+  {
+   "id": "r43",
+   "icon": "pray",
+   "en": "Prayer before school",
+   "ar": "الصلاة قبل المدرسة",
+   "noteEn": "A short routine so prayer fits the school morning.",
+   "noteAr": "روتين قصير لتصير الصلاة ضمن صباح المدرسة.",
+   "steps": [
+    "c001",
+    "c011",
+    "c009",
+    "c368",
+    "c006",
+    "c013"
+   ]
+  },
+  {
+   "id": "r44",
+   "icon": "sun",
+   "en": "Waking up slowly",
+   "ar": "أصحى على راحتي",
+   "noteEn": "For a child who needs a slow start.",
+   "noteAr": "لطفل بدو يبدأ يومه بهدوء.",
+   "steps": [
+    "c468",
+    "c469",
+    "c470",
+    "c472",
+    "c473",
+    "c471",
+    "c366"
+   ]
+  },
+  {
+   "id": "r45",
+   "icon": "teeth",
+   "en": "Brushing teeth, all the way",
+   "ar": "تنظيف الأسنان كامل",
+   "noteEn": "Seven small steps that get every tooth.",
+   "noteAr": "سبع خطوات صغيرة توصل لكل سن.",
+   "steps": [
+    "c498",
+    "c499",
+    "c500",
+    "c501",
+    "c502",
+    "c503",
+    "c504",
+    "c505"
+   ]
+  },
+  {
+   "id": "r46",
+   "icon": "nail",
+   "en": "Nails and hands",
+   "ar": "الأظافر والإيدين",
+   "noteEn": "A calm way to cut nails without a fight.",
+   "noteAr": "طريقة هادية لتقصيص الأظافر بلا صراخ.",
+   "steps": [
+    "c027",
+    "c029",
+    "c377",
+    "c506",
+    "c510"
+   ]
+  },
+  {
+   "id": "r47",
+   "icon": "sock",
+   "en": "Dressing on my own",
+   "ar": "ألبس لحالي",
+   "noteEn": "The order that works when a child dresses alone.",
+   "noteAr": "الترتيب اللي يمشي لما الطفل يلبس لحاله.",
+   "steps": [
+    "c530",
+    "c382",
+    "c512",
+    "c513",
+    "c514",
+    "c515",
+    "c477",
+    "c386",
+    "c529"
+   ]
+  },
+  {
+   "id": "r48",
+   "icon": "shoe",
+   "en": "Shoes and laces",
+   "ar": "الحذاء والرباط",
+   "noteEn": "Left, right, velcro, laces.",
+   "noteAr": "يمين، يسار، لاصق، رباط.",
+   "steps": [
+    "c516",
+    "c477",
+    "c386",
+    "c518",
+    "c517",
+    "c389"
+   ]
+  },
+  {
+   "id": "r49",
+   "icon": "bag",
+   "en": "Packing the school bag",
+   "ar": "تجهيز الحقيبة",
+   "noteEn": "The night-before bag, so nothing is missing at the gate.",
+   "noteAr": "الحقيبة من الليل حتى ما ينقص شي عالبوابة.",
+   "steps": [
+    "c479",
+    "c402",
+    "c403",
+    "c478",
+    "c480",
+    "c143"
+   ]
+  },
+  {
+   "id": "r50",
+   "icon": "school",
+   "en": "First day at school",
+   "ar": "أول يوم بالمدرسة",
+   "noteEn": "Slow steps for a new classroom.",
+   "noteAr": "خطوات هادية لصف جديد.",
+   "steps": [
+    "c102",
+    "c405",
+    "c015",
+    "c447",
+    "c104",
+    "c407",
+    "c408",
+    "c409",
+    "c410"
+   ]
+  },
+  {
+   "id": "r51",
+   "icon": "homework",
+   "en": "Homework, ten minutes at a time",
+   "ar": "الواجب عشر دقايق",
+   "noteEn": "Short blocks with a break in the middle.",
+   "noteAr": "فترات قصيرة مع استراحة بالنص.",
+   "steps": [
+    "c571",
+    "c572",
+    "c573",
+    "c181",
+    "c577",
+    "c579",
+    "c580",
+    "c417",
+    "c581",
+    "c582"
+   ]
+  },
+  {
+   "id": "r52",
+   "icon": "desk",
+   "en": "A desk ready to work",
+   "ar": "مكتب جاهز للشغل",
+   "noteEn": "Clear the desk before the books come out.",
+   "noteAr": "نفضّي المكتب قبل ما تطلع الكتب.",
+   "steps": [
+    "c575",
+    "c576",
+    "c436",
+    "c414",
+    "c412",
+    "c126",
+    "c415"
+   ]
+  },
+  {
+   "id": "r53",
+   "icon": "blocks",
+   "en": "Play, then tidy",
+   "ar": "اللعب ثم الترتيب",
+   "noteEn": "Ten minutes of play, then the toys go home.",
+   "noteAr": "عشر دقايق لعب وبعدها الألعاب ترجع لمحلها.",
+   "steps": [
+    "c170",
+    "c420",
+    "c592",
+    "c351",
+    "c608"
+   ]
+  },
+  {
+   "id": "r54",
+   "icon": "broom",
+   "en": "Five-minute tidy",
+   "ar": "ترتيب خمس دقايق",
+   "noteEn": "One timer, one room, no arguments.",
+   "noteAr": "مؤقت واحد وغرفة وحدة بلا نقاش.",
+   "steps": [
+    "c609",
+    "c434",
+    "c598",
+    "c172",
+    "c173",
+    "c603",
+    "c608"
+   ]
+  },
+  {
+   "id": "r55",
+   "icon": "basket",
+   "en": "Laundry day",
+   "ar": "يوم الغسيل",
+   "noteEn": "From the basket to the wardrobe.",
+   "noteAr": "من السلة للخزانة.",
+   "steps": [
+    "c185",
+    "c605",
+    "c606",
+    "c328",
+    "c675",
+    "c180",
+    "c078"
+   ]
+  },
+  {
+   "id": "r56",
+   "icon": "book",
+   "en": "Story then sleep",
+   "ar": "قصة وبعدها نوم",
+   "noteEn": "One story, one song, lights out.",
+   "noteAr": "قصة وأغنية وبعدها نطفّي.",
+   "steps": [
+    "c440",
+    "c441",
+    "c616",
+    "c198",
+    "c617",
+    "c624"
+   ]
+  },
+  {
+   "id": "r57",
+   "icon": "quiet",
+   "en": "Settling for sleep",
+   "ar": "التهدئة قبل النوم",
+   "noteEn": "For a child who cannot switch off.",
+   "noteAr": "لطفل ما بيعرف يهدى.",
+   "steps": [
+    "c622",
+    "c619",
+    "c620",
+    "c618",
+    "c614",
+    "c623",
+    "c624"
+   ]
+  },
+  {
+   "id": "r58",
+   "icon": "outings",
+   "en": "Leaving the house",
+   "ar": "الخروج من البيت",
+   "noteEn": "Everything before the door closes.",
+   "noteAr": "كل شي قبل ما يسكّر الباب.",
+   "steps": [
+    "c625",
+    "c626",
+    "c098",
+    "c627",
+    "c628",
+    "c629",
+    "c386",
+    "c221"
+   ]
+  },
+  {
+   "id": "r59",
+   "icon": "shop",
+   "en": "Shopping trip",
+   "ar": "طلعة عالدكان",
+   "noteEn": "A child who knows what comes next behaves better.",
+   "noteAr": "الطفل اللي بيعرف شو الجاي بيتصرف أحسن.",
+   "steps": [
+    "c448",
+    "c341",
+    "c450",
+    "c451",
+    "c635",
+    "c634",
+    "c452",
+    "c453"
+   ]
+  },
+  {
+   "id": "r60",
+   "icon": "doctor",
+   "en": "Doctor visit",
+   "ar": "زيارة الدكتور",
+   "noteEn": "What happens in the room, in order.",
+   "noteAr": "شو بيصير بالغرفة بالترتيب.",
+   "steps": [
+    "c651",
+    "c285",
+    "c657",
+    "c641",
+    "c642",
+    "c650",
+    "c289"
+   ]
+  },
+  {
+   "id": "r61",
+   "icon": "tooth",
+   "en": "Dentist visit",
+   "ar": "زيارة طبيب الأسنان",
+   "noteEn": "A picture for every step in the chair.",
+   "noteAr": "صورة لكل خطوة عالكرسي.",
+   "steps": [
+    "c651",
+    "c685",
+    "c659",
+    "c288",
+    "c504",
+    "c289"
+   ]
+  },
+  {
+   "id": "r62",
+   "icon": "scissors",
+   "en": "Haircut without tears",
+   "ar": "قصة الشعر بلا دموع",
+   "noteEn": "Cape, still hands, then a look in the mirror.",
+   "noteAr": "الغطا وإيدين ساكنة وبعدها نظرة عالمرآة.",
+   "steps": [
+    "c683",
+    "c684",
+    "c291",
+    "c658",
+    "c278"
+   ]
+  },
+  {
+   "id": "r63",
+   "icon": "medicine",
+   "en": "Taking medicine",
+   "ar": "أخذ الدواء",
+   "noteEn": "Measure, take, rinse, done.",
+   "noteAr": "قياس وأخذ ومضمضة وخلص.",
+   "steps": [
+    "c455",
+    "c639",
+    "c640",
+    "c457",
+    "c648"
+   ]
+  },
+  {
+   "id": "r64",
+   "icon": "face-calm",
+   "en": "When I am angry",
+   "ar": "لما أكون عصبي",
+   "noteEn": "Five things to do instead of hitting.",
+   "noteAr": "خمس أشياء نعملها بدل الضرب.",
+   "steps": [
+    "c461",
+    "c460",
+    "c272",
+    "c273",
+    "c274",
+    "c462"
+   ]
+  },
+  {
+   "id": "r65",
+   "icon": "face-sad",
+   "en": "When I am sad",
+   "ar": "لما أكون زعلان",
+   "noteEn": "Naming it is the first step.",
+   "noteAr": "تسمية الشعور أول خطوة.",
+   "steps": [
+    "c461",
+    "c275",
+    "c462",
+    "c652",
+    "c682",
+    "c271"
+   ]
+  },
+  {
+   "id": "r66",
+   "icon": "talk",
+   "en": "Telling about my day",
+   "ar": "أحكي عن يومي",
+   "noteEn": "Three questions, no pressure.",
+   "noteAr": "تلات أسئلة بلا ضغط.",
+   "steps": [
+    "c467",
+    "c672",
+    "c302",
+    "c278",
+    "c676"
+   ]
+  },
+  {
+   "id": "r67",
+   "icon": "family",
+   "en": "Family jobs",
+   "ar": "شغل العيلة",
+   "noteEn": "Everyone has one job.",
+   "noteAr": "كل واحد إله شغلة.",
+   "steps": [
+    "c464",
+    "c023",
+    "c674",
+    "c675",
+    "c324",
+    "c680"
+   ]
+  },
+  {
+   "id": "r68",
+   "icon": "pray",
+   "en": "Praying together",
+   "ar": "نصلي سوا",
+   "noteEn": "A calm five minutes for the family.",
+   "noteAr": "خمس دقايق هادية للعيلة.",
+   "steps": [
+    "c575",
+    "c027",
+    "c678",
+    "c679",
+    "c278"
+   ]
+  },
+  {
+   "id": "r69",
+   "icon": "quran",
+   "en": "One page together",
+   "ar": "صفحة سوا",
+   "noteEn": "A short daily reading.",
+   "noteAr": "قراءة يومية قصيرة.",
+   "steps": [
+    "c575",
+    "c559",
+    "c679",
+    "c278",
+    "c617"
+   ]
+  },
+  {
+   "id": "r70",
+   "icon": "gift",
+   "en": "Birthday party",
+   "ar": "عيد ميلاد",
+   "noteEn": "From the cake to the presents.",
+   "noteAr": "من الكيك للهدايا.",
+   "steps": [
+    "c686",
+    "c663",
+    "c359",
+    "c360",
+    "c362",
+    "c278"
+   ]
+  },
+  {
+   "id": "r71",
+   "icon": "camera",
+   "en": "Photos with family",
+   "ar": "صور مع العيلة",
+   "noteEn": "Everyone looking the same way.",
+   "noteAr": "الكل يطالع بنفس الاتجاه.",
+   "steps": [
+    "c483",
+    "c665",
+    "c669",
+    "c278",
+    "c617"
+   ]
+  },
+  {
+   "id": "r72",
+   "icon": "tv",
+   "en": "Screen time, then off",
+   "ar": "وقت الشاشة وبعده إطفاء",
+   "noteEn": "A clear start and a clear end.",
+   "noteAr": "بداية واضحة ونهاية واضحة.",
+   "steps": [
+    "c293",
+    "c295",
+    "c575",
+    "c576",
+    "c303"
+   ]
+  },
+  {
+   "id": "r73",
+   "icon": "bed",
+   "en": "Sick day",
+   "ar": "يوم مرض",
+   "noteEn": "Rest, water, medicine, quiet.",
+   "noteAr": "راحة ومي ودوا وهدوء.",
+   "steps": [
+    "c455",
+    "c454",
+    "c640",
+    "c241",
+    "c245",
+    "c648"
+   ]
+  },
+  {
+   "id": "r74",
+   "icon": "home",
+   "en": "Coming home",
+   "ar": "الرجوع عالبيت",
+   "noteEn": "Bag down, hands washed, then rest.",
+   "noteAr": "الحقيبة تنزل والإيدين تنغسل وبعدها راحة.",
+   "steps": [
+    "c118",
+    "c556",
+    "c555",
+    "c570",
+    "c571",
+    "c573",
+    "c241"
+   ]
+  },
+  {
+   "id": "r75",
+   "icon": "star",
+   "en": "Reward time",
+   "ar": "وقت المكافأة",
+   "noteEn": "The end of a good day.",
+   "noteAr": "آخر يوم حلو.",
+   "steps": [
+    "c656",
+    "c655",
+    "c289",
+    "c362",
+    "c278"
+   ]
+  },
+  {
+   "id": "r76",
+   "icon": "umbrella",
+   "en": "Rainy day",
+   "ar": "يوم مطرة",
+   "noteEn": "Boots, coat, umbrella.",
+   "noteAr": "بُط وبالطو وشمسية.",
+   "steps": [
+    "c019",
+    "c018",
+    "c637",
+    "c386",
+    "c221"
+   ]
+  },
+  {
+   "id": "r77",
+   "icon": "shower",
+   "en": "Shower on my own",
+   "ar": "الاستحمام لحالي",
+   "noteEn": "From undressing to a dry towel.",
+   "noteAr": "من خلع الثياب لحد المنشفة الناشفة.",
+   "steps": [
+    "c007",
+    "c486",
+    "c508",
+    "c034",
+    "c036",
+    "c487",
+    "c037",
+    "c038"
+   ]
+  },
+  {
+   "id": "r78",
+   "icon": "paint",
+   "en": "Drawing time",
+   "ar": "وقت الرسم",
+   "noteEn": "Paper, colours, then hands washed.",
+   "noteAr": "ورقة وألوان وبعدها غسيل إيدين.",
+   "steps": [
+    "c181",
+    "c560",
+    "c422",
+    "c588",
+    "c139",
+    "c027"
+   ]
+  },
+  {
+   "id": "r79",
+   "icon": "moon",
+   "en": "Bedtime, no battles",
+   "ar": "وقت النوم بلا معركة",
+   "noteEn": "Calm, dim and short.",
+   "noteAr": "هادية وعتمة وقصيرة.",
+   "steps": [
+    "c611",
+    "c194",
+    "c613",
+    "c204",
+    "c612",
+    "c615",
+    "c441",
+    "c620",
+    "c621",
+    "c623"
+   ]
+  },
+  {
+   "id": "r80",
+   "icon": "cart",
+   "en": "Paying at the till",
+   "ar": "الدفع عند الكاشير",
+   "noteEn": "The waiting part, step by step.",
+   "noteAr": "مرحلة الانتظار خطوة خطوة.",
+   "steps": [
+    "c340",
+    "c231",
+    "c232",
+    "c452",
+    "c278",
+    "c453"
+   ]
+  },
+  {
+   "id": "r81",
+   "icon": "car",
+   "en": "Car ride",
+   "ar": "الركوب بالسيارة",
+   "noteEn": "Seat, belt, calm hands.",
+   "noteAr": "المقعد والحزام والإيدين هادية.",
+   "steps": [
+    "c386",
+    "c341",
+    "c449",
+    "c342",
+    "c343",
+    "c450"
+   ]
+  },
+  {
+   "id": "r82",
+   "icon": "plane",
+   "en": "Airport day",
+   "ar": "يوم المطار",
+   "noteEn": "Long waits made predictable.",
+   "noteAr": "انتظار طويل بس واضح.",
+   "steps": [
+    "c625",
+    "c668",
+    "c340",
+    "c666",
+    "c667",
+    "c342"
+   ]
   }
  ],
  "firstThen": [
@@ -1043,6 +1701,306 @@
    "id": "f70",
    "first": "c444",
    "then": "c214"
+  },
+  {
+   "id": "f71",
+   "first": "c009",
+   "then": "c196"
+  },
+  {
+   "id": "f72",
+   "first": "c009",
+   "then": "c197"
+  },
+  {
+   "id": "f73",
+   "first": "c169",
+   "then": "c293"
+  },
+  {
+   "id": "f74",
+   "first": "c015",
+   "then": "c157"
+  },
+  {
+   "id": "f75",
+   "first": "c121",
+   "then": "c157"
+  },
+  {
+   "id": "f76",
+   "first": "c013",
+   "then": "c233"
+  },
+  {
+   "id": "f77",
+   "first": "c027",
+   "then": "c015"
+  },
+  {
+   "id": "f78",
+   "first": "c006",
+   "then": "c015"
+  },
+  {
+   "id": "f79",
+   "first": "c004",
+   "then": "c015"
+  },
+  {
+   "id": "f80",
+   "first": "c311",
+   "then": "c158"
+  },
+  {
+   "id": "f81",
+   "first": "c084",
+   "then": "c284"
+  },
+  {
+   "id": "f82",
+   "first": "c181",
+   "then": "c412"
+  },
+  {
+   "id": "f83",
+   "first": "c577",
+   "then": "c579"
+  },
+  {
+   "id": "f84",
+   "first": "c579",
+   "then": "c580"
+  },
+  {
+   "id": "f85",
+   "first": "c417",
+   "then": "c582"
+  },
+  {
+   "id": "f86",
+   "first": "c675",
+   "then": "c293"
+  },
+  {
+   "id": "f87",
+   "first": "c324",
+   "then": "c157"
+  },
+  {
+   "id": "f88",
+   "first": "c602",
+   "then": "c015"
+  },
+  {
+   "id": "f89",
+   "first": "c613",
+   "then": "c615"
+  },
+  {
+   "id": "f90",
+   "first": "c204",
+   "then": "c621"
+  },
+  {
+   "id": "f91",
+   "first": "c620",
+   "then": "c623"
+  },
+  {
+   "id": "f92",
+   "first": "c639",
+   "then": "c241"
+  },
+  {
+   "id": "f93",
+   "first": "c455",
+   "then": "c454"
+  },
+  {
+   "id": "f94",
+   "first": "c461",
+   "then": "c460"
+  },
+  {
+   "id": "f95",
+   "first": "c272",
+   "then": "c462"
+  },
+  {
+   "id": "f96",
+   "first": "c275",
+   "then": "c462"
+  },
+  {
+   "id": "f97",
+   "first": "c027",
+   "then": "c084"
+  },
+  {
+   "id": "f98",
+   "first": "c386",
+   "then": "c221"
+  },
+  {
+   "id": "f99",
+   "first": "c098",
+   "then": "c341"
+  },
+  {
+   "id": "f100",
+   "first": "c627",
+   "then": "c341"
+  },
+  {
+   "id": "f101",
+   "first": "c448",
+   "then": "c341"
+  },
+  {
+   "id": "f102",
+   "first": "c451",
+   "then": "c452"
+  },
+  {
+   "id": "f103",
+   "first": "c452",
+   "then": "c453"
+  },
+  {
+   "id": "f104",
+   "first": "c668",
+   "then": "c666"
+  },
+  {
+   "id": "f105",
+   "first": "c641",
+   "then": "c289"
+  },
+  {
+   "id": "f106",
+   "first": "c659",
+   "then": "c289"
+  },
+  {
+   "id": "f107",
+   "first": "c683",
+   "then": "c658"
+  },
+  {
+   "id": "f108",
+   "first": "c561",
+   "then": "c558"
+  },
+  {
+   "id": "f109",
+   "first": "c564",
+   "then": "c565"
+  },
+  {
+   "id": "f110",
+   "first": "c562",
+   "then": "c564"
+  },
+  {
+   "id": "f111",
+   "first": "c566",
+   "then": "c567"
+  },
+  {
+   "id": "f112",
+   "first": "c409",
+   "then": "c410"
+  },
+  {
+   "id": "f113",
+   "first": "c570",
+   "then": "c573"
+  },
+  {
+   "id": "f114",
+   "first": "c572",
+   "then": "c573"
+  },
+  {
+   "id": "f115",
+   "first": "c575",
+   "then": "c412"
+  },
+  {
+   "id": "f116",
+   "first": "c414",
+   "then": "c412"
+  },
+  {
+   "id": "f117",
+   "first": "c434",
+   "then": "c603"
+  },
+  {
+   "id": "f118",
+   "first": "c598",
+   "then": "c608"
+  },
+  {
+   "id": "f119",
+   "first": "c605",
+   "then": "c328"
+  },
+  {
+   "id": "f120",
+   "first": "c185",
+   "then": "c605"
+  },
+  {
+   "id": "f121",
+   "first": "c279",
+   "then": "c111"
+  },
+  {
+   "id": "f122",
+   "first": "c277",
+   "then": "c462"
+  },
+  {
+   "id": "f123",
+   "first": "c655",
+   "then": "c289"
+  },
+  {
+   "id": "f124",
+   "first": "c289",
+   "then": "c362"
+  },
+  {
+   "id": "f125",
+   "first": "c611",
+   "then": "c612"
+  },
+  {
+   "id": "f126",
+   "first": "c441",
+   "then": "c616"
+  },
+  {
+   "id": "f127",
+   "first": "c194",
+   "then": "c196"
+  },
+  {
+   "id": "f128",
+   "first": "c240",
+   "then": "c295"
+  },
+  {
+   "id": "f129",
+   "first": "c571",
+   "then": "c573"
+  },
+  {
+   "id": "f130",
+   "first": "c667",
+   "then": "c342"
   }
  ]
 }

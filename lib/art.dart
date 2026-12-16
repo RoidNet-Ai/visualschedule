@@ -1241,6 +1241,10 @@ const Map<String, String> _aliases = {
   'map': 'map', 'umbrella': 'umbrella', 'cloud': 'cloud', 'rain': 'rain',
   'plane': 'plane', 'gift': 'gift', 'balloon': 'balloon', 'cake': 'cake',
   'camera': 'camera', 'wind': 'wind', 'breath': 'wind',
+  'face-sad': 'face-sad', 'face-angry': 'face-angry',
+  'face-scared': 'face-scared', 'face-tired': 'face-tired',
+  'face-calm': 'face-calm', 'count': 'list', 'haircut': 'scissors',
+  'dentist': 'tooth', 'guest': 'door', 'call': 'phone',
 };
 
 /// Every picture the app can draw, in order. The contact sheet and the tests

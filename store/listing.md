@@ -7,5 +7,5 @@ Copy lives in `fastlane/metadata/`.
 - Apple name en-US: `Visual Schedule for Kids`; subtitle: `Picture routines for the day` (28)
 - Category Education; copyright `2026 RoidNet`; contact info@roidnet.com
 - Contains ads: yes (banner, interstitial, app-open, rewarded). IAP: yes, six Pro products.
-- Claims checked against the bundle: 23 ready routines, 363 picture cards in 14 groups, 30 first-then pairs.
+- Claims checked against the bundle: 82 ready routines, 639 picture cards in 14 groups, 130 first-then pairs.
 - Free tier: 4 routines, 60 cards, today's board, one saved first-then board.

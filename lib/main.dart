@@ -314,6 +314,17 @@ String categoryLabel(BuildContext c, String cat) => switch (cat) {
   _ => c.l.catSpecial,
 };
 
+/// Each group of cards has its own tint, so a screen of pictures still has
+/// order to it. Four tints, used in rotation, keep the hand consistent.
+Color categoryTint(ThemeData theme, String cat) => switch (cat) {
+  'morning' || 'school' || 'homework' => AppConfig.artMarigoldLight,
+  'hygiene' || 'dressing' || 'health' => AppConfig.artTealLight,
+  'meals' || 'play' || 'family' => AppConfig.artCoralLight,
+  'tidy' || 'outings' => AppConfig.artTealLight,
+  'bedtime' || 'feelings' => AppConfig.artCoralLight,
+  _ => AppConfig.artMarigoldLight,
+}.withValues(alpha: 0.22);
+
 class Shell extends ConsumerStatefulWidget {
   const Shell({super.key, this.tab = 0});
   final int tab;
@@ -572,7 +583,12 @@ class TodayTab extends ConsumerWidget {
               padding: const EdgeInsets.all(18),
               child: Row(
                 children: [
-                  IconBadge(cardIcon(current.icon)),
+                  PictureBadge(
+                    name: current.icon,
+                    size: 96,
+                    emphasis: 1,
+                    tint: categoryTint(theme, current.cat),
+                  ),
                   const SizedBox(width: 14),
                   Expanded(
                     child: Column(
@@ -612,42 +628,53 @@ class TodayTab extends ConsumerWidget {
           ),
         const SizedBox(height: 12),
         for (final card in steps)
-          Card(
-            color: board.isDone(card.id, now)
-                ? theme.colorScheme.surfaceContainerHigh
-                : null,
-            child: ListTile(
-              leading: CardArt(
-                name: card.icon,
-                size: 30,
-                color: board.isDone(card.id, now)
-                    ? theme.colorScheme.primary
-                    : theme.colorScheme.onSurfaceVariant,
-                fallback: Icon(
-                  cardIcon(card.icon),
-                  size: 30,
-                  color: board.isDone(card.id, now)
-                      ? theme.colorScheme.primary
-                      : theme.colorScheme.onSurfaceVariant,
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Material(
+              color: board.isDone(card.id, now)
+                  ? theme.colorScheme.surfaceContainerHigh
+                  : theme.colorScheme.surfaceContainerHigh.withValues(
+                      alpha: 0.45,
+                    ),
+              borderRadius: BorderRadius.circular(24),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(24),
+                onTap: () =>
+                    ref.read(boardProvider.notifier).toggle(card.id, now),
+                child: Padding(
+                  padding: const EdgeInsets.all(10),
+                  child: Row(
+                    children: [
+                      PictureBadge(
+                        name: card.icon,
+                        size: 62,
+                        tint: categoryTint(theme, card.cat),
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Text(
+                          card.label(locale),
+                          style: theme.textTheme.titleMedium!.copyWith(
+                            fontSize: 22,
+                            decoration: board.isDone(card.id, now)
+                                ? TextDecoration.lineThrough
+                                : null,
+                          ),
+                        ),
+                      ),
+                      Icon(
+                        board.isDone(card.id, now)
+                            ? Icons.check_circle
+                            : Icons.radio_button_unchecked,
+                        size: 28,
+                        color: board.isDone(card.id, now)
+                            ? theme.colorScheme.primary
+                            : theme.colorScheme.outlineVariant,
+                      ),
+                    ],
+                  ),
                 ),
               ),
-              title: Text(
-                card.label(locale),
-                style: theme.textTheme.titleMedium!.copyWith(
-                  decoration: board.isDone(card.id, now)
-                      ? TextDecoration.lineThrough
-                      : null,
-                ),
-              ),
-              trailing: Icon(
-                board.isDone(card.id, now)
-                    ? Icons.check_circle
-                    : Icons.radio_button_unchecked,
-                color: board.isDone(card.id, now)
-                    ? theme.colorScheme.primary
-                    : theme.colorScheme.outlineVariant,
-              ),
-              onTap: () => ref.read(boardProvider.notifier).toggle(card.id, now),
             ),
           ),
         if (steps.isNotEmpty && done == steps.length)
@@ -1372,20 +1399,54 @@ class _CardChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return ActionChip(
-      // Small chips keep the icon font: at this size the drawn pictures read
-      // worse than a crisp glyph. The drawn pictures are used where the card
-      // is the whole screen or a full row.
-      avatar: Icon(
-        locked ? Icons.lock_outline : cardIcon(card.icon),
-        size: 20,
-        color: theme.colorScheme.primary,
+    return SizedBox(
+      width: 104,
+      child: Material(
+        color: favourite
+            ? theme.colorScheme.secondaryContainer
+            : theme.colorScheme.surfaceContainerHigh,
+        borderRadius: BorderRadius.circular(20),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(20),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    PictureBadge(
+                      name: card.icon,
+                      size: 62,
+                      tint: categoryTint(theme, card.cat),
+                    ),
+                    if (locked)
+                      Icon(
+                        Icons.lock_outline,
+                        size: 24,
+                        color: theme.colorScheme.onSurface,
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  card.label(locale),
+                  textAlign: TextAlign.center,
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodySmall!.copyWith(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: theme.colorScheme.onSurface,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
-      label: Text(card.label(locale)),
-      backgroundColor: favourite
-          ? theme.colorScheme.secondaryContainer
-          : theme.colorScheme.surfaceContainerHigh,
-      onPressed: onTap,
     );
   }
 }
