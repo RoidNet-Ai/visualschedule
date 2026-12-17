@@ -70,7 +70,7 @@ FRAMES = {
          'No account, no cloud, terms in plain words.'),
         ('pro_en', 'PRO',
          [[('Unlock the whole', False)], [('library', True)]],
-         'Every routine, every card, no ads, one purchase.'),
+         'Every routine, every card, no ads. Lifetime is one payment.'),
     ],
     'ar': [
         ('today_ar', 'جدول اليوم',
@@ -102,7 +102,7 @@ FRAMES = {
          'بلا حساب وبلا سحابة، وشروط بكلمات واضحة.'),
         ('pro_ar', 'برو',
          [[('افتح المكتبة', False), (' كلها', True)]],
-         'كل الجداول وكل البطاقات بلا إعلانات، بشراء واحد.'),
+         'كل الجداول والبطاقات بلا إعلانات. والشراء الدائم دفعة واحدة.'),
     ],
 }
 
