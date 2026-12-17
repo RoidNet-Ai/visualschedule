@@ -47,21 +47,21 @@
   {
    "id": "c001",
    "cat": "morning",
-   "icon": "wake",
+   "icon": "get-up",
    "en": "Wake up and get up",
    "ar": "أصحو من النوم"
   },
   {
    "id": "c002",
    "cat": "morning",
-   "icon": "wake",
+   "icon": "alarm",
    "en": "Turn off the alarm",
    "ar": "أطفئ المنبه"
   },
   {
    "id": "c003",
    "cat": "morning",
-   "icon": "sun",
+   "icon": "curtains",
    "en": "Open the curtains",
    "ar": "أفتح الستارة"
   },
@@ -4516,6 +4516,97 @@
    "icon": "guest",
    "en": "Say welcome",
    "ar": "أقول أهلا وسهلا"
+  },
+  {
+   "id": "c687",
+   "cat": "outings",
+   "icon": "library-return",
+   "en": "Put library books in the bag",
+   "ar": "أضع كتب المكتبة في الحقيبة"
+  },
+  {
+   "id": "c688",
+   "cat": "outings",
+   "icon": "library-return",
+   "en": "Return the borrowed books",
+   "ar": "أعيد الكتب المستعارة"
+  },
+  {
+   "id": "c689",
+   "cat": "outings",
+   "icon": "book",
+   "en": "Choose one book to borrow",
+   "ar": "أختار كتابًا واحدًا لأستعيره"
+  },
+  {
+   "id": "c690",
+   "cat": "outings",
+   "icon": "ticket",
+   "en": "Keep the library receipt with the book",
+   "ar": "أضع إيصال المكتبة مع الكتاب"
+  },
+  {
+   "id": "c691",
+   "cat": "outings",
+   "icon": "pool",
+   "en": "Wait with an adult at the pool edge",
+   "ar": "أنتظر بجانب شخص بالغ عند حافة المسبح"
+  },
+  {
+   "id": "c692",
+   "cat": "dressing",
+   "icon": "water",
+   "en": "Put on my swimsuit",
+   "ar": "ألبس لباس السباحة"
+  },
+  {
+   "id": "c693",
+   "cat": "outings",
+   "icon": "towel",
+   "en": "Wrap up in my pool towel",
+   "ar": "ألتف بمنشفة السباحة"
+  },
+  {
+   "id": "c694",
+   "cat": "outings",
+   "icon": "bag",
+   "en": "Put wet clothes in a separate bag",
+   "ar": "أضع الملابس المبتلّة في حقيبة منفصلة"
+  },
+  {
+   "id": "c695",
+   "cat": "special",
+   "icon": "change-plan",
+   "en": "Look at what changed today",
+   "ar": "أنظر إلى ما تغيّر اليوم"
+  },
+  {
+   "id": "c696",
+   "cat": "special",
+   "icon": "list",
+   "en": "Move the old plan off the board",
+   "ar": "أزيل الخطة القديمة من اللوحة"
+  },
+  {
+   "id": "c697",
+   "cat": "special",
+   "icon": "change-plan",
+   "en": "Put the new plan on the board",
+   "ar": "أضع الخطة الجديدة على اللوحة"
+  },
+  {
+   "id": "c698",
+   "cat": "feelings",
+   "icon": "talk",
+   "en": "Ask who will help me with the change",
+   "ar": "أسأل من سيساعدني عند تغيّر الخطة"
+  },
+  {
+   "id": "c699",
+   "cat": "special",
+   "icon": "play",
+   "en": "Try the first card on the new plan",
+   "ar": "أجرّب أول بطاقة في الخطة الجديدة"
   }
  ]
 }

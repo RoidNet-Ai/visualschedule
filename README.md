@@ -3,9 +3,9 @@
 Picture routines for children: mornings, bedtime, school, outings and visits.
 Flutter, offline, English and Arabic, no account.
 
-- 334 picture cards in 14 groups (`assets/cards.json`)
-- 16 ready routines with ordered steps (`assets/routines.json`)
-- 23 first-then pairs, plus saved boards
+- 652 picture cards in 14 groups (`assets/cards.json`)
+- 85 ready routines with ordered steps (`assets/routines.json`)
+- 133 first-then pairs, plus saved boards
 - Today board with now/next, ticking, streak and reset
 - Free tier: 4 routines, 60 cards, today's board, 1 saved board.
   Pro: everything. Rewarded ad opens everything for 24 hours.

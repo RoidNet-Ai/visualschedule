@@ -530,6 +530,8 @@ class TodayTab extends ConsumerWidget {
           24,
         ),
         children: [
+          const PictureBadge(name: 'change-plan', size: 112),
+          const SizedBox(height: 12),
           Text(
             l.noRoutineTitle,
             style: theme.textTheme.headlineMedium!.copyWith(
@@ -583,55 +585,12 @@ class TodayTab extends ConsumerWidget {
           minHeight: 8,
         ),
         const SizedBox(height: 16),
-        if (steps.isNotEmpty && current != null)
-          Card(
-            color: theme.colorScheme.secondaryContainer,
-            child: Padding(
-              padding: const EdgeInsets.all(18),
-              child: Row(
-                children: [
-                  PictureBadge(
-                    name: current.icon,
-                    size: 96,
-                    emphasis: 1,
-                    tint: categoryTint(theme, current.cat),
-                  ),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          l.nowLabel,
-                          style: theme.textTheme.labelLarge!.copyWith(
-                            color: theme.colorScheme.onSecondaryContainer,
-                          ),
-                        ),
-                        Text(
-                          current.label(locale),
-                          style: theme.textTheme.titleLarge!.copyWith(
-                            color: theme.colorScheme.onSecondaryContainer,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        if (next != null)
-                          Text(
-                            '${l.nextLabel}: ${next.label(locale)}',
-                            style: theme.textTheme.bodySmall!.copyWith(
-                              color: theme.colorScheme.onSecondaryContainer,
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                  FilledButton(
-                    onPressed: () =>
-                        ref.read(boardProvider.notifier).toggle(current.id, now),
-                    child: Text(l.doneLabel),
-                  ),
-                ],
-              ),
-            ),
+        if (current != null)
+          _NowNextBoard(
+            current: current,
+            next: next,
+            locale: locale,
+            onDone: () => ref.read(boardProvider.notifier).toggle(current.id, now),
           ),
         const SizedBox(height: 12),
         for (final card in steps)
@@ -702,26 +661,46 @@ class TodayTab extends ConsumerWidget {
             ),
           ),
         const SizedBox(height: 12),
-        Row(
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
           children: [
-            Expanded(
-              child: OutlinedButton.icon(
-                onPressed: () => ref.read(boardProvider.notifier).resetDay(),
-                icon: const Icon(Icons.restart_alt),
-                label: Text(l.resetDay),
-              ),
+            OutlinedButton(
+              onPressed: done == 0 ? null : () async {
+                final reset = await showDialog<bool>(
+                  context: context,
+                  builder: (dialogContext) => AlertDialog(
+                    title: Text(l.resetDay),
+                    content: Text(l.resetDayConfirm),
+                    actions: [
+                      TextButton(onPressed: () => Navigator.pop(dialogContext, false),
+                          child: Text(MaterialLocalizations.of(dialogContext).cancelButtonLabel)),
+                      FilledButton(onPressed: () => Navigator.pop(dialogContext, true),
+                          child: Text(l.resetDay)),
+                    ],
+                  ),
+                );
+                if (context.mounted && reset == true) {
+                  ref.read(boardProvider.notifier).resetDay();
+                }
+              },
+              child: Text(l.resetDay),
             ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: OutlinedButton.icon(
-                onPressed: () => ref.read(boardProvider.notifier).toggle(
-                  steps.isEmpty ? '' : steps.first.id,
-                  now,
-                ),
-                icon: const Icon(Icons.share_outlined),
-                label: Text(l.shareList),
-              ),
-            ),
+            Builder(builder: (buttonContext) => OutlinedButton.icon(
+              onPressed: steps.isEmpty ? null : () async {
+                final box = buttonContext.findRenderObject();
+                if (box is! RenderBox || !box.hasSize) return;
+                final text = [routine.title(locale),
+                  for (final (i, card) in steps.indexed) '${i + 1}. ${card.label(locale)}',
+                ].join('\n');
+                await SharePlus.instance.share(ShareParams(
+                  text: text,
+                  sharePositionOrigin: box.localToGlobal(Offset.zero) & box.size,
+                ));
+              },
+              icon: const Icon(Icons.share_outlined),
+              label: Text(l.shareList),
+            )),
           ],
         ),
         const SizedBox(height: 16),
@@ -734,6 +713,79 @@ class TodayTab extends ConsumerWidget {
         const SizedBox(height: 24),
         const NativeAdCard(),
       ],
+    );
+  }
+}
+
+/// The two pictures are the board; the text confirms what each picture means.
+/// Directional reading order puts Now on the right in Arabic.
+class _NowNextBoard extends StatelessWidget {
+  const _NowNextBoard({required this.current, required this.next,
+    required this.locale, required this.onDone});
+  final PictureCard current;
+  final PictureCard? next;
+  final String locale;
+  final VoidCallback onDone;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final l = context.l;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(child: _BoardPicture(
+              label: l.nowLabel, card: current, locale: locale,
+              fill: colors.secondaryContainer, ink: colors.onSecondaryContainer,
+            )),
+            if (next != null) ...[
+              const SizedBox(width: 8),
+              Expanded(child: _BoardPicture(
+                label: l.nextLabel, card: next!, locale: locale,
+                fill: colors.surfaceContainerHigh, ink: colors.onSurface,
+              )),
+            ],
+          ],
+        ),
+        const SizedBox(height: 8),
+        FilledButton.icon(onPressed: onDone, icon: const Icon(Icons.check),
+            label: Text(l.doneLabel)),
+      ],
+    );
+  }
+}
+
+class _BoardPicture extends StatelessWidget {
+  const _BoardPicture({required this.label, required this.card,
+    required this.locale, required this.fill, required this.ink});
+  final String label, locale;
+  final PictureCard card;
+  final Color fill, ink;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return DecoratedBox(
+      decoration: BoxDecoration(color: fill, borderRadius: BorderRadius.circular(16)),
+      child: Padding(
+        padding: const EdgeInsets.all(10),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(label, style: theme.textTheme.labelLarge?.copyWith(color: ink)),
+            const SizedBox(height: 8),
+            Center(child: LayoutBuilder(builder: (context, limits) => PictureBadge(
+              name: card.icon, size: limits.maxWidth.clamp(0.0, 112.0),
+              emphasis: 1, tint: categoryTint(theme, card.cat),
+            ))),
+            const SizedBox(height: 8),
+            Text(card.label(locale), style: theme.textTheme.titleMedium?.copyWith(color: ink)),
+          ],
+        ),
+      ),
     );
   }
 }

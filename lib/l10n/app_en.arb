@@ -205,6 +205,7 @@
   "noResults": "Nothing matches this search.",
   "openRoutine": "Open",
   "doneToday": "Done today",
+  "resetDayConfirm": "This clears the checkmarks for today. Your routine and earlier days stay as they are.",
   "resetDay": "Start the day again",
   "resetBody": "Clear today's ticks? The streak stays.",
   "privacyBody": "This app keeps everything on your phone. The child's name, the routine you chose, the ticks of the day and your saved boards stay in the app's own storage on this device. There is no account and we never receive that data.\n\nThe app shows ads through Google AdMob. AdMob may use a device identifier to choose and measure ads, under Google's own privacy policy. Purchasing Pro removes every ad. The app does not ask for your location, your contacts, your camera or your microphone.\n\nIf you write to us, we see the message you send and nothing else. Deleting the app deletes everything it stored.",

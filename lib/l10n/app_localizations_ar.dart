@@ -9,7 +9,7 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get brand => 'ROIDNET';
+  String get brand => 'جدول طفلي المصور';
 
   @override
   String get settings => 'الإعدادات';
@@ -466,6 +466,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get doneToday => 'أُنجز اليوم';
+
+  @override
+  String get resetDayConfirm =>
+      'يُمسح التأشير لليوم فقط. يبقى روتينك وسجل الأيام الماضية كما هما.';
 
   @override
   String get resetDay => 'ابدأ اليوم من جديد';

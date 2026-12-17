@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get brand => 'ROIDNET';
+  String get brand => 'Visual Schedule for Kids';
 
   @override
   String get settings => 'Settings';
@@ -470,6 +470,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get doneToday => 'Done today';
+
+  @override
+  String get resetDayConfirm =>
+      'This clears the checkmarks for today. Your routine and earlier days stay as they are.';
 
   @override
   String get resetDay => 'Start the day again';

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:visualschedule/schedule.dart';
+import 'package:visualschedule/art.dart';
 
 /// Reads the app's own asset JSON from the package directory; `rootBundle`
 /// does not answer inside a widget test.
@@ -30,6 +31,15 @@ void main() {
       expect(library.routines.length, greaterThanOrEqualTo(42));
       expect(library.cards.length, greaterThanOrEqualTo(420));
       expect(library.firstThen.length, greaterThanOrEqualTo(70));
+    });
+
+    test('every card and routine points to a drawing, not a font icon', () {
+      for (final card in library.cards) {
+        expect(artKinds, contains(artKind(card.icon)), reason: card.id);
+      }
+      for (final routine in library.routines) {
+        expect(artKinds, contains(artKind(routine.icon)), reason: routine.id);
+      }
     });
 
     test('every picture card is written in both languages', () {

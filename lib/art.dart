@@ -1153,6 +1153,40 @@ final Map<String, List<ArtOp>> _artOut = {
   ],
 };
 
+final Map<String, List<ArtOp>> _artTransitions = {
+  'get-up': [
+    box(9, 50, 82, 26, 7, fill: ArtPaint.teal),
+    line([12, 36, 12, 86], width: 6),
+    line([85, 74, 85, 86], width: 6),
+    circle(43, 25, 12, fill: ArtPaint.marigold),
+    line([43, 39, 43, 54, 62, 59, 63, 71], width: 8),
+    line([43, 41, 58, 46, 66, 40], width: 5),
+    line([66, 13, 73, 9], width: 4),
+    line([73, 25, 83, 25], width: 4),
+  ],
+  'library-return': [
+    box(15, 34, 70, 52, 10, fill: ArtPaint.teal),
+    box(36, 12, 28, 47, 5, fill: ArtPaint.marigold),
+    line([49, 17, 49, 46], width: 4),
+    box(23, 59, 54, 15, 4, fill: ArtPaint.paper),
+  ],
+  'pool': [
+    box(10, 35, 80, 51, 12, fill: ArtPaint.teal),
+    arc(30, 40, 13, 180, 180),
+    line([17, 38, 17, 58, 43, 58, 43, 39], width: 5),
+    line([18, 68, 28, 63, 39, 68, 50, 63, 61, 68, 72, 63, 83, 68],
+        width: 5, color: ArtPaint.paper),
+  ],
+  'change-plan': [
+    box(10, 22, 32, 49, 7, fill: ArtPaint.paper),
+    box(59, 30, 31, 50, 7, fill: ArtPaint.marigold),
+    line([18, 54, 31, 54], width: 5),
+    line([30, 37, 71, 37, 61, 27], width: 5),
+    line([71, 37, 61, 47], width: 5),
+    line([68, 61, 74, 67, 84, 55], width: 4),
+  ],
+};
+
 final Map<String, List<ArtOp>> _artShapes = {
   ..._artDay,
   ..._artBody,
@@ -1160,6 +1194,7 @@ final Map<String, List<ArtOp>> _artShapes = {
   ..._artSchool,
   ..._artCare,
   ..._artOut,
+  ..._artTransitions,
 };
 
 /// Card icon names, and the picture each one shows. Several names mean the
@@ -1238,7 +1273,7 @@ const Map<String, String> _aliases = {
   'bus': 'bus', 'bike': 'bike', 'walk': 'walk', 'stroller': 'stroller',
   'traffic': 'traffic', 'park': 'tree', 'tree': 'tree', 'shop': 'shop',
   'cart': 'cart', 'money': 'money', 'pay': 'money', 'ticket': 'ticket',
-  'map': 'map', 'umbrella': 'umbrella', 'cloud': 'cloud', 'rain': 'rain',
+  'map': 'map', 'outings': 'door', 'umbrella': 'umbrella', 'cloud': 'cloud', 'rain': 'rain',
   'plane': 'plane', 'gift': 'gift', 'balloon': 'balloon', 'cake': 'cake',
   'camera': 'camera', 'wind': 'wind', 'breath': 'wind',
   'face-sad': 'face-sad', 'face-angry': 'face-angry',
@@ -1252,7 +1287,8 @@ const Map<String, String> _aliases = {
 List<String> get artKinds => _artShapes.keys.toList()..sort();
 
 /// The picture a card icon shows, or null when no picture is drawn for it.
-String? artKind(String icon) => _aliases[icon];
+String? artKind(String icon) =>
+    _aliases[icon] ?? (_artShapes.containsKey(icon) ? icon : null);
 
 /// Draws one card picture on its own, with nothing behind it.
 class CardArt extends StatelessWidget {

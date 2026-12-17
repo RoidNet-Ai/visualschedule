@@ -98,7 +98,7 @@ abstract class AppLocalizations {
   /// No description provided for @brand.
   ///
   /// In en, this message translates to:
-  /// **'ROIDNET'**
+  /// **'Visual Schedule for Kids'**
   String get brand;
 
   /// No description provided for @settings.
@@ -952,6 +952,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done today'**
   String get doneToday;
+
+  /// No description provided for @resetDayConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'This clears the checkmarks for today. Your routine and earlier days stay as they are.'**
+  String get resetDayConfirm;
 
   /// No description provided for @resetDay.
   ///

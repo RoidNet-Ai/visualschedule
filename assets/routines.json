@@ -1349,6 +1349,51 @@
     "c667",
     "c342"
    ]
+  },
+  {
+   "id": "r83",
+   "icon": "library-return",
+   "en": "Library return day",
+   "ar": "يوم إعادة كتب المكتبة",
+   "noteEn": "Return old books and choose one for next time.",
+   "noteAr": "نعيد الكتب المستعارة ونختار كتابًا للمرة المقبلة.",
+   "steps": [
+    "c687",
+    "c017",
+    "c688",
+    "c689",
+    "c690"
+   ]
+  },
+  {
+   "id": "r84",
+   "icon": "pool",
+   "en": "Going to the pool with an adult",
+   "ar": "الذهاب إلى المسبح مع شخص بالغ",
+   "noteEn": "Pack, wait with your adult and put wet clothes away after swimming.",
+   "noteAr": "نجهّز الحقيبة وننتظر مع شخص بالغ، ثم نضع الملابس المبتلّة جانبًا بعد السباحة.",
+   "steps": [
+    "c692",
+    "c691",
+    "c693",
+    "c694",
+    "c239"
+   ]
+  },
+  {
+   "id": "r85",
+   "icon": "change-plan",
+   "en": "When the plan changes",
+   "ar": "عندما تتغيّر الخطة",
+   "noteEn": "Put the new plan where you can see it, one card at a time.",
+   "noteAr": "نضع الخطة الجديدة أمامنا، بطاقة بعد أخرى.",
+   "steps": [
+    "c695",
+    "c696",
+    "c697",
+    "c698",
+    "c699"
+   ]
   }
  ],
  "firstThen": [
@@ -2001,6 +2046,21 @@
    "id": "f130",
    "first": "c667",
    "then": "c342"
+  },
+  {
+   "id": "f131",
+   "first": "c688",
+   "then": "c689"
+  },
+  {
+   "id": "f132",
+   "first": "c693",
+   "then": "c694"
+  },
+  {
+   "id": "f133",
+   "first": "c695",
+   "then": "c697"
   }
  ]
 }
