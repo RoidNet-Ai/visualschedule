@@ -1,3 +1,5 @@
-// The AdMob application id for this app, from its own record on account
-// pub-1953373847953177. Committed, so every configuration builds the same id.
-ADMOB_APP_ID = ca-app-pub-1953373847953177~3941009655
+// Empty until this app has its own AdMob record. With no id the SDK is never
+// initialised (AdConfig.isConfigured is false) and the app runs with ads off.
+// The id that used to sit here belonged to another app and was removed on
+// 2026-12-17 so this app cannot serve into that app's AdMob account.
+ADMOB_APP_ID = 
