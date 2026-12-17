@@ -78,9 +78,17 @@ class AdConfig {
   static String get nativeUnitId =>
       isIos ? iosNativeUnitId : androidNativeUnitId;
 
+  /// Capture-harness override: the golden run pins ads off so the frames are
+  /// deterministic and do not depend on whether an AdMob record exists. Only
+  /// test/capture_test.dart sets this; the app never does, so runtime behaviour
+  /// is unchanged.
+  @visibleForTesting
+  static bool forceAdsOff = false;
+
   /// True only when every identifier this app uses is a real one.
   static bool get isConfigured =>
       !captureMode &&
+      !forceAdsOff &&
       isReal(androidAppId) &&
       isReal(iosAppId) &&
       isReal(androidBannerUnitId) &&
