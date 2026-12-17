@@ -1,0 +1,30 @@
+name: Goldens (capture frames)
+
+# Re-records the capture goldens from the app's own widget tree with ads pinned
+# off by the harness, and uploads them. Committing the PNGs is a separate,
+# reviewed step: this workflow never pushes.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  frames:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Re-record the capture goldens
+        run: flutter test --update-goldens test/capture_test.dart
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capture-goldens
+          path: test/goldens/
+          if-no-files-found: error

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:visualschedule/l10n/app_localizations.dart';
+import 'package:visualschedule/ads/ad_config.dart';
 import 'package:visualschedule/main.dart';
 import 'package:visualschedule/pro.dart';
 import 'package:visualschedule/schedule.dart';
@@ -19,6 +20,10 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUpAll(() async {
+    // Ads off for the golden run, pinned here rather than inherited from
+    // whether an AdMob id happens to exist: the store frames must be the same
+    // picture whether or not the app has a record.
+    AdConfig.forceAdsOff = true;
     await _loadFont('NotoLatin', ['NotoSans-Regular.ttf', 'NotoSans-Bold.ttf']);
     await _loadFont('Almarai', [
       'Almarai-Regular.ttf',
