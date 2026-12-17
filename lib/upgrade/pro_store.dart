@@ -2,15 +2,29 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 
-/// The RevenueCat public SDK key is a build input, never source:
-///   --dart-define=RC_ANDROID_KEY=goog_xxx --dart-define=RC_IOS_KEY=appl_xxx
+/// The RevenueCat public SDK key. A public key is made to ship inside the
+/// app: it can only read this project's offerings, never the account, so the
+/// app's own key is built in and `--dart-define` overrides it for a
+/// test-store build.
 ///
 /// A build with no key for its own platform keeps billing off. Nothing is
 /// locked and no paywall opens in that build, so a key that was never set
 /// cannot leave a buyer looking at a price the app cannot charge.
 abstract final class BillingConfig {
-  static const String androidKey = String.fromEnvironment('RC_ANDROID_KEY');
-  static const String iosKey = String.fromEnvironment('RC_IOS_KEY');
+  /// This app's own RevenueCat project (RoidNet, read 2026-12-17). A public
+  /// SDK key is made to ship inside the app: it can only read this project's
+  /// offerings, never the account. So a build needs no extra input and no
+  /// secret, and `--dart-define` still overrides it for a test-store build.
+  static const String _androidDefine = String.fromEnvironment('RC_ANDROID_KEY');
+  static const String _iosDefine = String.fromEnvironment('RC_IOS_KEY');
+  static const String _androidBuiltIn = 'goog_JAXBeQBVyQcSldTCtzHXfNcUmLM';
+  static const String _iosBuiltIn = 'appl_fLzZKPFhvDQBVzTRPRYcTmupbIx';
+
+  /// An empty `--dart-define` (a workflow passing an unset secret) must not
+  /// blank the key: it falls back to the built-in one.
+  static const String androidKey =
+      _androidDefine == '' ? _androidBuiltIn : _androidDefine;
+  static const String iosKey = _iosDefine == '' ? _iosBuiltIn : _iosDefine;
   static const String entitlement = 'pro';
 
   static String get apiKey {
@@ -87,7 +101,11 @@ class ProStore extends ChangeNotifier {
         final id = package.storeProduct.identifier;
         // Google appends the base plan to subscription ids, so a lifetime
         // product matches exactly while a subscription matches by prefix.
-        if (id == productId || id.startsWith('$productId:')) return package;
+        if (id == productId ||
+            id.startsWith('$productId:') ||
+            id.endsWith('.$productId')) {
+          return package;
+        }
       }
     }
     return null;
