@@ -1,0 +1,79 @@
+name: QA ads boot probe (diagnostic)
+
+# Boots the child-directed ads wiring on a device and prints what actually
+# happened: does the app reach a Flutter frame, does AdsInit reach ready, does a
+# banner request go out, and which identifiers appear in logcat. Diagnostic
+# only: it asserts nothing and changes no app code.
+on:
+  push:
+    paths:
+      - '.github/workflows/qa_ads_probe.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+          cache: true
+      - run: flutter pub get
+      - name: Build with the app id this app is wired to
+        run: flutter build apk --debug -PADMOB_ca-app-pub-1953373847953177~5500501315_ANDROID=APP_ID
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Probe the launch and the ad request
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
+          script: |
+            set +e
+            mkdir -p build/ads-probe
+            adb shell settings put global hide_error_dialogs 1
+            adb install -r build/app/outputs/flutter-apk/app-debug.apk
+            adb logcat -c
+            adb shell am start -n com.roidnet.visualschedule/com.roidnet.visualschedule.MainActivity || true
+            sleep 25
+            adb shell dumpsys window | grep -m1 mCurrentFocus | tr -d '\r'
+            adb exec-out screencap -p > build/ads-probe/01_app.png || true
+            for i in $(seq 1 40); do adb logcat -d | grep -q "AdsInit: ready" && break; sleep 3; done
+            for i in $(seq 1 40); do adb logcat -d | grep -qE "AdsInit: banner loaded|AdsInit: banner failed" && break; sleep 3; done
+            adb exec-out screencap -p > build/ads-probe/02_after_ads.png || true
+            adb logcat -d > build/ads-probe/logcat.txt || true
+            echo "--- verdict ---"
+            if adb logcat -d | grep -q "Invalid application ID"; then echo "FAIL: Invalid application ID in logcat"; else echo "PASS: no Invalid application ID"; fi
+            if adb logcat -d | grep -q "FATAL EXCEPTION"; then echo "FAIL: fatal exception"; adb logcat -d | grep -A10 "FATAL EXCEPTION" | head -30; else echo "PASS: no fatal exception"; fi
+            if adb logcat -d | grep -q "FlutterJNI"; then echo "PASS: the process reached Flutter"; else echo "FAIL: no Flutter engine lines"; fi
+            if adb logcat -d | grep -q "AdsInit: ready"; then echo "PASS: AdsInit reported ready"; else echo "FAIL: AdsInit never reported ready"; fi
+            if adb logcat -d | grep -q "AdsInit: banner loaded"; then echo "PASS: a banner was drawn"; else echo "NOTE: no banner drawn yet"; fi
+            echo "--- AdsInit lines ---"
+            adb logcat -d | grep -i "AdsInit" | tail -20
+            echo "--- identifier lines ---"
+            adb logcat -d | grep -E "ca-app-pub-" | tail -10
+            echo "--- ads sdk lines ---"
+            adb logcat -d | grep -E " I Ads| E Ads|AdRequest|RequestConfiguration" | tail -20
+            echo "--- done ---"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ads-probe
+          path: build/ads-probe/
+          if-no-files-found: warn
