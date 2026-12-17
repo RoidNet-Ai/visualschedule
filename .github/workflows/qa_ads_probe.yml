@@ -66,6 +66,11 @@ jobs:
             sleep 25
             adb shell dumpsys window | grep -m1 mCurrentFocus | tr -d '\r'
             adb exec-out screencap -p > build/ads-probe/01_app.png || true
+            # The banner lives in the shell, which only exists after onboarding, so
+            # the probe has to get past the first screen or it can never see one.
+            adb shell input tap 540 1851 || true
+            sleep 8
+            adb exec-out screencap -p > build/ads-probe/01b_shell.png || true
             for i in $(seq 1 40); do adb logcat -d | grep -q "AdsInit: ready" && break; sleep 3; done
             for i in $(seq 1 40); do adb logcat -d | grep -qE "AdsInit: banner loaded|AdsInit: banner failed" && break; sleep 3; done
             adb exec-out screencap -p > build/ads-probe/02_after_ads.png || true
