@@ -136,7 +136,7 @@ def compose(screen: Image.Image, W: int, H: int, palette, pill: str,
     `lines` is a list of lines, each a list of (text, is_accent) runs.
     The screen is pasted so its bottom edge runs off the canvas.
     """
-    top, bottom, accent, text_col = palette
+    top, bottom, pill_col, accent, text_col = palette
     u = W / 1320.0
     img = decorate(vertical(W, H, top, bottom), accent, hash(pill) % 7)
     d = ImageDraw.Draw(img)
@@ -150,9 +150,10 @@ def compose(screen: Image.Image, W: int, H: int, palette, pill: str,
     ph = int(88 * u)
     px, py = (W - pw) / 2, 96 * u
     d.rounded_rectangle([px, py, px + pw, py + ph], radius=ph / 2,
-                        fill=accent + (255,))
+                        fill=pill_col + (255,))
+    # the pill carries its label in the app's own surface, not a typed ink
     d.text((px + pw / 2, py + ph / 2), label, font=pf,
-           fill=(16, 18, 40, 255), anchor="mm", **_kw(lang))
+           fill=top + (255,), anchor="mm", **_kw(lang))
 
     # headline: ExtraBold, one accent word per frame
     size = int(112 * u)
@@ -216,7 +217,7 @@ def zoom_img(screen: Image.Image, W: int, H: int, palette, lang: str,
     aspect around the part's centre rather than leaving ground at the sides.
     One short line sits above the stack.
     """
-    top, bottom, accent, text_col = palette
+    top, bottom, pill_col, accent, text_col = palette
     u = W / 1320.0
     img = decorate(vertical(W, H, top, bottom), accent, 2)
     d = ImageDraw.Draw(img)
@@ -260,7 +261,7 @@ def zoom_img(screen: Image.Image, W: int, H: int, palette, lang: str,
 
 def header_img(W: int, H: int, palette, lang: str, title_lines: list[str],
                sub: str, chips: list[str], screens: list[Image.Image]) -> Image.Image:
-    top, bottom, accent, text_col = palette
+    top, bottom, pill_col, accent, text_col = palette
     img = decorate(vertical(W, H, top, bottom), accent, 0)
     d = ImageDraw.Draw(img)
     rtl = lang == "ar"
@@ -307,7 +308,7 @@ def header_img(W: int, H: int, palette, lang: str, title_lines: list[str],
 
 def search_img(W: int, H: int, palette, lang: str, title: str, sub: str,
                brand: str, screens: list[Image.Image]) -> Image.Image:
-    top, bottom, accent, text_col = palette
+    top, bottom, pill_col, accent, text_col = palette
     img = decorate(vertical(W, H, top, bottom), accent, 1)
     d = ImageDraw.Draw(img)
     bf = font(lang, 62, "black")
@@ -339,7 +340,7 @@ def search_img(W: int, H: int, palette, lang: str, title: str, sub: str,
 
 def feature_img(W: int, H: int, palette, lang: str, title_lines: list[str],
                 sub: str, screen: Image.Image) -> Image.Image:
-    top, bottom, accent, text_col = palette
+    top, bottom, pill_col, accent, text_col = palette
     img = decorate(vertical(W, H, top, bottom), accent, 2)
     d = ImageDraw.Draw(img)
     rtl = lang == "ar"
