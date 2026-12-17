@@ -73,6 +73,9 @@ jobs:
             adb exec-out screencap -p > build/ads-probe/01b_shell.png || true
             for i in $(seq 1 40); do adb logcat -d | grep -q "AdsInit: ready" && break; sleep 3; done
             for i in $(seq 1 40); do adb logcat -d | grep -qE "AdsInit: banner loaded|AdsInit: banner failed" && break; sleep 3; done
+            # The frame has to be taken after the creative paints, not the moment the
+            # load line appears: toddlerspeech's painted banner only showed 12s later.
+            sleep 12
             adb exec-out screencap -p > build/ads-probe/02_after_ads.png || true
             adb logcat -d > build/ads-probe/logcat.txt || true
             echo "--- verdict ---"
