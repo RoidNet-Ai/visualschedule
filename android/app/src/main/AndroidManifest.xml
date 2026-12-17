@@ -1,4 +1,5 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <application
@@ -34,6 +35,19 @@
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="${admobAppId}"/>
+        <!-- An app built with no AdMob id must still start. The Play Services
+             Ads init provider validates the application id while the process
+             is being bound, so an empty id took the whole app down at launch
+             with "Invalid application ID" before Flutter ran. The SDK is
+             initialised explicitly, and only when an id is configured, so this
+             provider is not needed at startup at all and is removed from the
+             merged manifest. -->
+        <provider
+            android:name="com.google.android.gms.ads.MobileAdsInitProvider"
+            android:authorities="${applicationId}.mobileadsinitprovider"
+            android:exported="false"
+            tools:node="remove" />
+
         <!-- flutter_local_notifications: scheduled reminder + boot restore -->
         <receiver android:exported="false"
             android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />
