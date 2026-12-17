@@ -22,32 +22,34 @@ class AdConfig {
   /// and the app runs with ads off. The ids that used to sit here belonged to
   /// another app (home.cleaning.rotation) and were removed on 2026-12-17 so this
   /// app cannot serve into that app's AdMob account.
-  static const String androidAppId = '';
-  static const String iosAppId = '';
+  static const String androidAppId =
+      'ca-app-pub-1953373847953177~5500501315';
+  static const String iosAppId =
+      'ca-app-pub-1953373847953177~2320959152';
 
   /// Empty until this app has its own AdMob record. All five formats are wired
   /// (banner, native, interstitial, app-open, rewarded) and stay off while the
   /// ids are empty. The ids that used to sit here were another app's.
   static const String androidBannerUnitId =
-      '';
+      'ca-app-pub-1953373847953177/3863986019';
   static const String iosBannerUnitId =
-      '';
+      'ca-app-pub-1953373847953177/2851442192';
   static const String androidInterstitialUnitId =
-      '';
+      'ca-app-pub-1953373847953177/9248174635';
   static const String iosInterstitialUnitId =
-      '';
+      'ca-app-pub-1953373847953177/3564923911';
   static const String androidRewardedUnitId =
-      '';
+      'ca-app-pub-1953373847953177/9774788248';
   static const String iosRewardedUnitId =
-      '';
+      'ca-app-pub-1953373847953177/4083477868';
   static const String androidNativeUnitId =
-      '';
+      'ca-app-pub-1953373847953177/4682243669';
   static const String iosNativeUnitId =
-      '';
+      'ca-app-pub-1953373847953177/7912197184';
   static const String androidAppOpenUnitId =
-      '';
+      'ca-app-pub-1953373847953177/5477605538';
   static const String iosAppOpenUnitId =
-      '';
+      'ca-app-pub-1953373847953177/9056602947';
 
   /// Ads are non-personalised on iOS, always: no tracking permission is asked
   /// for and no advertising identifier is used, so the app needs no prompt and

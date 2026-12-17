@@ -21,8 +21,15 @@ Updated 2026-12-15. Copy-ready answers for every store field; API-fillable field
 
 ## Google Play declarations
 - Content rating (IARC): all content questions No; digital purchases Yes; contains ads Yes. Expected Everyone.
-- Target audience: 18+ / general adult household audience; not directed at children; no Families program.
-- Data safety: Advertising ID collected+shared with Google (AdMob) for advertising/marketing, optional where consent applies; approximate location collected+shared with Google for advertising (AdMob); purchase history collected+shared with RevenueCat/Google for app functionality (entitlement). No personal info, messages, photos, files, contacts, health, browsing or precise location. Encrypted in transit: yes. Deletion request: info@roidnet.com; on-device schedule can be cleared in app settings/device storage.
+- Target audience: child-directed. The child is the user even though the copy addresses the
+  parent, so Play's target audience includes under-13 and Apple's rating stays 4+.
+- Ads: child age treatment (TFAT child) on every ad request, G content ceiling, no
+  personalised ads, no advertising ID used for targeting.
+- Data safety: no advertising ID collected or shared. Ads are served contextually by Google
+  (AdMob) under child age treatment; approximate location is not collected for advertising.
+  Purchase history collected+shared with RevenueCat/Google for app functionality (entitlement).
+  No personal info, messages, photos, files, contacts, health, browsing or precise location.
+  Encrypted in transit: yes. Deletion request: info@roidnet.com.
 - Ads declaration: contains ads yes. App access: all functionality available without account/login (free tier + rewarded unlock; Pro via store purchase).
 - Government/financial/health declarations: none apply.
 

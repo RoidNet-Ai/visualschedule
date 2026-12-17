@@ -55,7 +55,9 @@ class AdsInit {
       _finish(AdsState.unconfigured);
       return state;
     }
-    AdConfig.nonPersonalized = defaultTargetPlatform == TargetPlatform.iOS;
+    // Child-directed app: every request is non-personalised on both
+    // platforms, and the SDK is told so in the request configuration below.
+    AdConfig.nonPersonalized = true;
     final check =
         canRequestAds ?? () => ConsentInformation.instance.canRequestAds();
     var allowed = false;
@@ -81,11 +83,16 @@ class AdsInit {
     }
     debugPrint('$logTag: canRequestAds=$allowed');
     try {
-      // Age/content targeting before initialize (ads.md section 6): general
-      // adult household audience, not child-directed, PG ceiling.
+      // Child-directed app: tag every ad request for child age treatment
+      // before the SDK initialises, with a G content ceiling. That turns off
+      // personalised ads and remarketing and stops the advertising ID being
+      // transmitted, on every format this app uses.
       if (initialize == null) {
         await MobileAds.instance.updateRequestConfiguration(
-        RequestConfiguration(maxAdContentRating: MaxAdContentRating.pg),
+          RequestConfiguration(
+            ageRestrictedTreatment: AgeRestrictedTreatment.child,
+            maxAdContentRating: MaxAdContentRating.g,
+          ),
         );
       }
       await (initialize ?? MobileAds.instance.initialize)()
