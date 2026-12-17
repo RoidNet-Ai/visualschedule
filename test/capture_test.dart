@@ -74,7 +74,24 @@ void main() {
               boardProvider.overrideWith(() => _Seeded(seed)),
               languageProvider.overrideWith(() => _FixedLanguage(locale)),
               libraryProvider.overrideWith((ref) async => library),
-              proOffersProvider.overrideWith((ref) async => const <StoreOffer>[]),
+              // The pro frame is the one that sells the app, so it must show the
+              // plans and prices a buyer sees. With no offers the paywall renders
+              // its unavailable branch, which reads as an app that cannot take
+              // money. Seeded with the identifiers and prices the store serves.
+              proOffersProvider.overrideWith((ref) async => <StoreOffer>[
+                StoreOffer(
+                  id: 'pro_yearly',
+                  price: r'$19.99',
+                  benefits: const [],
+                  openPurchase: () async {},
+                ),
+                StoreOffer(
+                  id: 'pro_lifetime',
+                  price: r'$49.99',
+                  benefits: const [],
+                  openPurchase: () async {},
+                ),
+              ]),
               // The app overrides this with the real library, so the capture
               // must too or the paywall shows its no-count fallback.
               proLibraryCountsProvider.overrideWith(
