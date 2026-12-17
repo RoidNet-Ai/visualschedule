@@ -2,8 +2,11 @@ name: QA ads boot probe (diagnostic)
 
 # Boots the child-directed ads wiring on a device and prints what actually
 # happened: does the app reach a Flutter frame, does AdsInit reach ready, does a
-# banner request go out, and which identifiers appear in logcat. Diagnostic
-# only: it asserts nothing and changes no app code.
+# banner request go out, and which identifiers appear in logcat.
+#
+# The app id reaches the manifest through android/gradle.properties, which is
+# what build.gradle.kts reads for the admobAppId placeholder. This workflow
+# writes it on the runner only; the app repo is not changed. Diagnostic only.
 on:
   push:
     paths:
@@ -28,8 +31,17 @@ jobs:
           flutter-version: 3.50.3
           cache: true
       - run: flutter pub get
-      - name: Build with the app id this app is wired to
-        run: flutter build apk --debug -PADMOB_ca-app-pub-1953373847953177~5500501315_ANDROID=APP_ID
+      - name: Put the app id where the manifest placeholder reads it
+        run: |
+          sed -i '/^ADMOB_APP_ID_ANDROID=/d' android/gradle.properties
+          echo "ADMOB_APP_ID_ANDROID=ca-app-pub-1953373847953177~5500501315" >> android/gradle.properties
+          grep ADMOB_APP_ID_ANDROID android/gradle.properties
+      - run: flutter build apk --debug
+      - name: Prove the id reached the built manifest
+        run: |
+          AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | tail -1)
+          "$AAPT" dump xmltree --file AndroidManifest.xml build/app/outputs/flutter-apk/app-debug.apk > /tmp/manifest.txt || true
+          grep -A2 'ads.APPLICATION_ID' /tmp/manifest.txt || echo "meta-data not found in the built manifest"
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -59,17 +71,17 @@ jobs:
             adb exec-out screencap -p > build/ads-probe/02_after_ads.png || true
             adb logcat -d > build/ads-probe/logcat.txt || true
             echo "--- verdict ---"
-            if adb logcat -d | grep -q "Invalid application ID"; then echo "FAIL: Invalid application ID in logcat"; else echo "PASS: no Invalid application ID"; fi
-            if adb logcat -d | grep -q "FATAL EXCEPTION"; then echo "FAIL: fatal exception"; adb logcat -d | grep -A10 "FATAL EXCEPTION" | head -30; else echo "PASS: no fatal exception"; fi
-            if adb logcat -d | grep -q "FlutterJNI"; then echo "PASS: the process reached Flutter"; else echo "FAIL: no Flutter engine lines"; fi
-            if adb logcat -d | grep -q "AdsInit: ready"; then echo "PASS: AdsInit reported ready"; else echo "FAIL: AdsInit never reported ready"; fi
-            if adb logcat -d | grep -q "AdsInit: banner loaded"; then echo "PASS: a banner was drawn"; else echo "NOTE: no banner drawn yet"; fi
+            adb logcat -d | grep -q "Invalid application ID" && echo "FAIL: Invalid application ID in logcat" || echo "PASS: no Invalid application ID"
+            adb logcat -d | grep -q "FATAL EXCEPTION" && echo "FAIL: fatal exception" || echo "PASS: no fatal exception"
+            adb logcat -d | grep -q "FlutterJNI" && echo "PASS: the process reached Flutter" || echo "FAIL: no Flutter engine lines"
+            adb logcat -d | grep -q "AdsInit: ready" && echo "PASS: AdsInit reported ready" || echo "FAIL: AdsInit never reported ready"
+            adb logcat -d | grep -q "AdsInit: banner loaded" && echo "PASS: a banner was drawn" || echo "NOTE: no banner drawn"
             echo "--- AdsInit lines ---"
             adb logcat -d | grep -i "AdsInit" | tail -20
             echo "--- identifier lines ---"
             adb logcat -d | grep -E "ca-app-pub-" | tail -10
             echo "--- ads sdk lines ---"
-            adb logcat -d | grep -E " I Ads| E Ads|AdRequest|RequestConfiguration" | tail -20
+            adb logcat -d | grep -E " I Ads| E Ads|AdRequest|RequestConfiguration|child" | tail -25
             echo "--- done ---"
       - uses: actions/upload-artifact@v4
         if: always()
