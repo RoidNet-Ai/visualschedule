@@ -98,7 +98,7 @@ abstract class AppLocalizations {
   /// No description provided for @brand.
   ///
   /// In en, this message translates to:
-  /// **'ROIDNET'**
+  /// **'Visual Schedule for Kids'**
   String get brand;
 
   /// No description provided for @settings.

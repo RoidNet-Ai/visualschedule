@@ -9,7 +9,7 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get brand => 'ROIDNET';
+  String get brand => 'جدول طفلي المصور';
 
   @override
   String get settings => 'الإعدادات';

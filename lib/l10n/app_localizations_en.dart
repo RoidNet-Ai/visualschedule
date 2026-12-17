@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get brand => 'ROIDNET';
+  String get brand => 'Visual Schedule for Kids';
 
   @override
   String get settings => 'Settings';
