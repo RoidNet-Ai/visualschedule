@@ -1,0 +1,12 @@
+{
+  "frames": {
+    "10": {
+      "reason": "the paywall prices in this frame are seeded from the paywall render test, not read from the store",
+      "values": [
+        "$19.99 yearly",
+        "$49.99 lifetime"
+      ],
+      "must_reverify": "re-capture this frame against the live store before submission"
+    }
+  }
+}

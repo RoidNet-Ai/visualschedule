@@ -163,5 +163,16 @@ def main():
              f'{ROOT}/fastlane/metadata/android/{play}/images/featureGraphic.png')
 
 
+def seeded_notice():
+    """Say out loud which frames carry values that are not the app's own."""
+    path = os.path.join(ROOT, 'store', 'seeded.json')
+    if not os.path.exists(path):
+        return
+    for index, why in sorted(json.load(open(path))['frames'].items()):
+        print(f'SEEDED frame {index}: {why["reason"]}')
+        print(f'  {why["must_reverify"]}')
+
+
 if __name__ == '__main__':
     main()
+    seeded_notice()
