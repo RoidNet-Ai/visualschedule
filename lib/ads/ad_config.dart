@@ -1,11 +1,14 @@
 import 'package:flutter/foundation.dart';
 
-/// The AdMob identifiers this app is wired to, read from its own record on
-/// account pub-1953373847953177.
+/// The AdMob identifiers this app is wired to. Both app ids and every unit id
+/// are empty: this app has no AdMob record yet, so nothing here points at any
+/// record and the SDK is never initialised.
 ///
 /// They are committed here rather than passed in at build time. The fleet's
 /// silent failure was a build that fell back to Google's test publisher: it
-/// looked wired, served nothing and earned nothing. There is no fallback here.
+/// looked wired, served nothing and earned nothing. There is no fallback here,
+/// and no borrowing another app's record either: on 2026-12-17 the ids that sat
+/// here were found to be home.cleaning.rotation's and were removed.
 /// [isConfigured] is the one thing the rest of the app reads, and an id that is
 /// missing, malformed or Google's test publisher turns ads off.
 class AdConfig {
@@ -14,36 +17,37 @@ class AdConfig {
   /// Google's test publisher. Nothing in this app may point at it.
   static const String testPublisher = 'ca-app-pub-3940256099942544';
 
-  /// The app records: visualschedule, Android ca-app-pub-1953373847953177~4763136739
-  /// and iOS ca-app-pub-1953373847953177~3941009655.
-  static const String androidAppId = 'ca-app-pub-1953373847953177~4763136739';
-  static const String iosAppId = 'ca-app-pub-1953373847953177~3941009655';
+  /// No AdMob record exists for this app yet, so both ids are empty and
+  /// [isConfigured] is false: the SDK is never initialised, no ad is requested
+  /// and the app runs with ads off. The ids that used to sit here belonged to
+  /// another app (home.cleaning.rotation) and were removed on 2026-12-17 so this
+  /// app cannot serve into that app's AdMob account.
+  static const String androidAppId = '';
+  static const String iosAppId = '';
 
-  /// The five usual units of each record, live-verified in AdMob
-  /// 2026-12-15 (run 49543406652). All five formats are wired and shown:
-  /// banner above the bottom bar, native labelled in the rooms list,
-  /// interstitial after a finished session, app-open on warm resume and
-  /// rewarded as the visible unlock entry. Pro removes all of them.
+  /// Empty until this app has its own AdMob record. All five formats are wired
+  /// (banner, native, interstitial, app-open, rewarded) and stay off while the
+  /// ids are empty. The ids that used to sit here were another app's.
   static const String androidBannerUnitId =
-      'ca-app-pub-1953373847953177/2442601864';
+      '';
   static const String iosBannerUnitId =
-      'ca-app-pub-1953373847953177/2627927986';
+      '';
   static const String androidInterstitialUnitId =
-      'ca-app-pub-1953373847953177/3011071366';
+      '';
   static const String iosInterstitialUnitId =
-      'ca-app-pub-1953373847953177/8319238367';
+      '';
   static const String androidRewardedUnitId =
-      'ca-app-pub-1953373847953177/9576479715';
+      '';
   static const String iosRewardedUnitId =
-      'ca-app-pub-1953373847953177/6379470734';
+      '';
   static const String androidNativeUnitId =
-      'ca-app-pub-1953373847953177/9770427547';
+      '';
   static const String iosNativeUnitId =
-      'ca-app-pub-1953373847953177/5693075026';
+      '';
   static const String androidAppOpenUnitId =
-      'ca-app-pub-1953373847953177/7611168064';
+      '';
   static const String iosAppOpenUnitId =
-      'ca-app-pub-1953373847953177/7688682970';
+      '';
 
   /// Ads are non-personalised on iOS, always: no tracking permission is asked
   /// for and no advertising identifier is used, so the app needs no prompt and
