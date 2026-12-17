@@ -67,6 +67,17 @@ void main() {
     );
   });
 
+  testWidgets('a long price in a wide currency still fits the plan row', (
+    tester,
+  ) async {
+    await _pump(tester, [_offer(IAPConfig.productId, 'SAR 1,234.00')]);
+    expect(find.textContaining('1,234.00'), findsOneWidget);
+    expect(
+      find.textContaining('The purchase did not go through'),
+      findsNothing,
+    );
+  });
+
   testWidgets('with no price from the store the offer page says so', (
     tester,
   ) async {
