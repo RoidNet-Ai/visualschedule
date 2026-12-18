@@ -73,12 +73,21 @@ void main() {
         // Frame 5 sells bedtime, so the player it shows is a bedtime routine
         // that opens on a bedtime step (turning the light off), not whatever
         // routine happens to come first in the library.
-        ('play', RoutinePlayer(id: 'r79')),
+        // Frame 5 sells bedtime, so the player it shows is the bedtime routine,
+        // and it must be a free one: a locked routine renders the unlock
+        // screen, and a frame may not show a paywall it is not selling. The
+        // bedtime routine is second in the library, inside the free 30.
+        ('play', RoutinePlayer(id: 'bedtime')),
         ('play2', RoutinePlayer(id: 'r25')),
         // A third player screen: the frames may not show Settings or the terms
         // page (the developer name lives there), so the privacy frame shows a
         // real routine instead.
         ('play3', RoutinePlayer(id: 'r29')),
+        // A card search with results: a real screen state that carries no
+        // price, so a frame can show the library without baking in a number
+        // that is only right in one store and stale the next time a plan
+        // changes.
+        ('search', const Shell(tab: 3)),
         ('welcome', const Onboarding()),
         ('terms', const PolicyPage(terms: true)),
         ('pro', const _ProShot()),
@@ -130,6 +139,12 @@ void main() {
         );
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 50));
+        if (name == 'search') {
+          await tester.enterText(
+              find.byType(TextField).first, locale == 'en' ? 'teeth' : 'أسنان');
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 300));
+        }
         if (name == 'pro') {
           await tester.tap(find.text('Pro'));
           await tester.pump();
