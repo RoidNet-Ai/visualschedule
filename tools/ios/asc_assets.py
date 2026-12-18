@@ -100,9 +100,8 @@ def apply_iphone(app,ver):
 
 def apply_ipad(app,ver):
     from PIL import Image
-    src={'en-US':sorted(glob.glob('fastlane/screenshots/en-US/designed/*.png')),
-         'ar-SA':sorted(glob.glob('fastlane/screenshots/ar-SA/designed/*.png'))}
-    # designed dirs also contain header/search; keep numbered only
+    src={'en-US':sorted(glob.glob('fastlane/screenshots/en-US/ipad13/*.png')),
+         'ar-SA':sorted(glob.glob('fastlane/screenshots/ar-SA/ipad13/*.png'))}
     for k in src: src[k]=[f for f in src[k] if os.path.basename(f)[0].isdigit()][:10]
     ok=True
     for locale,loc in sorted(locs(ver).items()):
