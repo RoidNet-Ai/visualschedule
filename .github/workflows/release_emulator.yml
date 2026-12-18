@@ -63,7 +63,14 @@ jobs:
           assert icon in z.namelist(), f'icon {icon} missing from APK'
           data = z.read(icon)
           print(icon, len(data), hashlib.sha256(data).hexdigest()[:16])
-          assert len(data) > 500, 'launcher icon suspiciously small'
+          if icon.endswith('.xml'):
+              # Adaptive icon: the entry is a small XML pointing at the
+              # foreground PNGs; prove those real images are in the APK.
+              fg = [n for n in z.namelist() if n.endswith('.png') and len(z.read(n)) > 1500]
+              print('adaptive icon, png entries >1500B:', [(n, len(z.read(n))) for n in fg[:8]])
+              assert fg, 'adaptive icon foreground PNG missing from APK'
+          else:
+              assert len(data) > 500, 'launcher icon suspiciously small'
           PYEOF
       - name: Enable KVM
         run: |
