@@ -51,9 +51,12 @@ jobs:
           RC_IOS_KEY: ${{ secrets.RC_IOS_KEY }}
         run: |
           test -n "$ASC_KEY_P8" || { echo "::error::ASC_KEY_P8 secret is empty for this repo"; exit 1; }
-          test -n "$RC_IOS_KEY" || { echo "::error::RC_IOS_KEY secret is empty for this repo"; exit 1; }
-          case "$RC_IOS_KEY" in appl_*) ;; *) echo "::error::RC_IOS_KEY does not look like an Apple RevenueCat key"; exit 1;; esac
-          echo "ASC_KEY_P8 present (len ${#ASC_KEY_P8}), RC_IOS_KEY present (appl_*)"
+          # The public SDK key is built into BillingConfig; the secret only
+          # overrides it. An empty secret must not fail the build.
+          if [ -n "$RC_IOS_KEY" ]; then
+            case "$RC_IOS_KEY" in appl_*) ;; *) echo "::error::RC_IOS_KEY does not look like an Apple RevenueCat key"; exit 1;; esac
+          fi
+          echo "ASC_KEY_P8 present (len ${#ASC_KEY_P8}); RC_IOS_KEY override present: $([ -n "$RC_IOS_KEY" ] && echo yes || echo no-built-in-key)"
           # The API key file lives only in RUNNER_TEMP, never in the workspace.
           umask 077
           python3 - <<'PY'
