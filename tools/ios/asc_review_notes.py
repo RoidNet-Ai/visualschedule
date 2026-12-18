@@ -19,6 +19,7 @@ BUNDLE = os.environ['BUNDLE_ID']
 CONTACT_EMAIL = 'info@roidnet.com'
 CONTACT_PHONE = '+905510185488'
 CONTACT_FIRST = 'Muhammad'
+CONTACT_LAST = 'RoidNet'
 
 
 def token():
@@ -86,8 +87,7 @@ if MODE == 'apply':
             'contactEmail': CONTACT_EMAIL,
             'contactPhone': CONTACT_PHONE,
             'demoAccountRequired': False}
-    if attrs.get('contactLastName'):
-        want['contactLastName'] = attrs['contactLastName']
+    want['contactLastName'] = attrs.get('contactLastName') or CONTACT_LAST
     if detail.get('id'):
         body = {'data': {'type': 'appStoreReviewDetails',
                          'id': detail['id'], 'attributes': want}}
