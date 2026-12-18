@@ -109,8 +109,9 @@ class AdsInit {
         await MobileAds.instance.updateRequestConfiguration(
           RequestConfiguration(
             maxAdContentRating: MaxAdContentRating.g,
-            tagForChildDirectedTreatment: TagForChildDirectedTreatment.yes,
-            tagForUnderAgeOfConsent: TagForUnderAgeOfConsent.yes,
+            // AgeRestrictedTreatment.child is the current SDK spelling of
+            // child-directed + under-age-of-consent (the two older tags
+            // are deprecated in google_mobile_ads 9.x).
             ageRestrictedTreatment: AgeRestrictedTreatment.child,
           ),
         );

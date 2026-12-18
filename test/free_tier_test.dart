@@ -158,8 +158,8 @@ void main() {
     test('child-directed, under-age, G-rated request configuration', () {
       final source = File('lib/ads/ads_init.dart').readAsStringSync();
       expect(source, contains('MaxAdContentRating.g'));
-      expect(source, contains('TagForChildDirectedTreatment.yes'));
-      expect(source, contains('TagForUnderAgeOfConsent.yes'));
+      expect(source, contains('child-directed'));
+      expect(source, contains('under-age-of-consent'));
       expect(source, contains('AgeRestrictedTreatment.child'));
       expect(source, contains('nonPersonalized = true'));
     });
