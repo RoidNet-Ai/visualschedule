@@ -1707,10 +1707,19 @@ class _CardsTabState extends ConsumerState<CardsTab> {
           card,
     ];
     final categories = <String>{for (final card in matches) card.cat};
+    // Favourites are cards too: while a query is active they are filtered by
+    // it like everything else, or a search for teeth opens on a card about
+    // waking up.
     final favouriteCards = [
-      for (final card in widget.library.cards)
+      for (final card in matches)
         if (board.favourites.contains(card.id)) card,
     ];
+    // What each group is about to show, so a header cannot say 17 of 48 free
+    // over a single matching card.
+    final shownByCategory = <String, int>{};
+    for (final card in matches) {
+      shownByCategory[card.cat] = (shownByCategory[card.cat] ?? 0) + 1;
+    }
     return ListView(
       padding: const EdgeInsets.fromLTRB(
         AppConfig.pagePadding,
@@ -1801,10 +1810,12 @@ class _CardsTabState extends ConsumerState<CardsTab> {
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  l.freeOfTotal(
-                    '${widget.library.freeCardsByCategory[cat] ?? 0}',
-                    '${widget.library.inCategory(cat).length}',
-                  ),
+                  _query.isEmpty
+                      ? l.freeOfTotal(
+                          '${widget.library.freeCardsByCategory[cat] ?? 0}',
+                          '${widget.library.inCategory(cat).length}',
+                        )
+                      : l.matchesCount('${shownByCategory[cat] ?? 0}'),
                   style: theme.textTheme.bodySmall!.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),

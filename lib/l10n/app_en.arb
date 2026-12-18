@@ -216,5 +216,7 @@
   "termsBody": "This app is a picture routine tool for parents and carers. It is not a medical device and it does not diagnose anything. Visual schedules are a common support for children who do better when they can see what happens next; they are not a treatment, and they do not replace advice from a professional who knows your child.\n\nThe cards are suggestions. You stay responsible for supervising your child and for choosing steps that suit them.\n\nPro is sold through Google Play or the App Store. Subscriptions renew automatically until cancelled, and you can cancel in your store account. Prices are shown by the store before you pay.",
   "readyPairs": "Ready pairs",
   "freeOfTotal": "{free} of {total} free",
-  "@freeOfTotal": {"placeholders": {"free": {"type": "String"}, "total": {"type": "String"}}}
+  "@freeOfTotal": {"placeholders": {"free": {"type": "String"}, "total": {"type": "String"}}},
+  "matchesCount": "{count} matching",
+  "@matchesCount": {"placeholders": {"count": {"type": "String"}}}
 }

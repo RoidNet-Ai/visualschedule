@@ -227,13 +227,28 @@ abstract class AppLocalizations {
   /// **'Remove'**
   String get remove;
 
+  /// No description provided for @aboutApp.
+  ///
+  /// In en, this message translates to:
+  /// **'About the app'**
+  String get aboutApp;
+
+  /// No description provided for @website.
+  ///
+  /// In en, this message translates to:
+  /// **'Our website'**
+  String get website;
+
+  /// No description provided for @adPrivacyOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad privacy options'**
+  String get adPrivacyOptions;
+
   /// No description provided for @ourApps.
   ///
   /// In en, this message translates to:
   /// **'Our other apps'**
-  String get aboutApp;
-  String get website;
-  String get adPrivacyOptions;
   String get ourApps;
 
   /// No description provided for @rateApp.
@@ -255,6 +270,9 @@ abstract class AppLocalizations {
   String get whatsappCta;
 
   /// No description provided for @emailCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Email support'**
   String get emailCta;
 
   /// No description provided for @version.
@@ -1000,6 +1018,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{free} of {total} free'**
   String freeOfTotal(String free, String total);
+
+  /// No description provided for @matchesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} matching'**
+  String matchesCount(String count);
 }
 
 class _AppLocalizationsDelegate

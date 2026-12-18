@@ -216,5 +216,7 @@
   "termsBody": "هذا التطبيق أداة جداول مصورة للوالدين ومقدمي الرعاية، وليس جهازاً طبياً ولا يشخّص أي حالة. الجداول المصورة دعم شائع للأطفال الذين يفهمون أفضل عندما يرون ما سيحدث، وهي ليست علاجاً ولا بديلاً عن نصيحة مختص يعرف طفلك.\n\nالبطاقات اقتراحات، وتبقى مسؤولاً عن مراقبة طفلك واختيار ما يناسبه.\n\nيُباع برو عبر Google Play أو App Store. الاشتراكات تتجدد تلقائياً حتى الإلغاء، ويمكنك الإلغاء من حساب المتجر. الأسعار تظهر في المتجر قبل الدفع.",
   "readyPairs": "أزواج جاهزة",
   "freeOfTotal": "{free} من {total} مجانًا",
-  "@freeOfTotal": {"placeholders": {"free": {"type": "String"}, "total": {"type": "String"}}}
+  "@freeOfTotal": {"placeholders": {"free": {"type": "String"}, "total": {"type": "String"}}},
+  "matchesCount": "{count} مطابقة",
+  "@matchesCount": {"placeholders": {"count": {"type": "String"}}}
 }

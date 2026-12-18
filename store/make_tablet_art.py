@@ -67,12 +67,10 @@ def run(app_root, config, dry_run=False):
     shots = {}
     for lang, loc in SHOT.items():
         for frame in _frames_for(config, lang):
+            # A zoom frame crops boxes measured in the phone capture, so it
+            # has no tablet version; the tablet set carries the plain frames.
             if frame.get('kind') == 'zoom':
-                raise SystemExit(
-                    'frame %r is a zoom frame: its boxes are measured against '
-                    'the phone capture, so it cannot be cropped from a tablet '
-                    'render. Give it a plain capture for the tablet set.'
-                    % frame.get('capture'))
+                continue
             path = CAPTURES.format(root=app_root, capture=frame['capture'])
             if not os.path.exists(path):
                 raise SystemExit(
@@ -86,7 +84,11 @@ def run(app_root, config, dry_run=False):
         return
 
     for lang, loc in SHOT.items():
-        for i, frame in enumerate(_frames_for(config, lang), start=1):
+        i = 0
+        for frame in _frames_for(config, lang):
+            if frame.get('kind') == 'zoom':
+                continue
+            i += 1
             frame = dict(frame)
             frame['pill'] = C.fill(frame['pill'], nums)
             frame['sub'] = C.fill(frame['sub'], nums)

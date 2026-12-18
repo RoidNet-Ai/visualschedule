@@ -76,8 +76,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutApp => 'About the app';
+
+  @override
   String get website => 'Our website';
+
+  @override
   String get adPrivacyOptions => 'Ad privacy options';
+
+  @override
   String get ourApps => 'Our other apps';
 
   @override
@@ -501,5 +507,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String freeOfTotal(String free, String total) {
     return '$free of $total free';
+  }
+
+  @override
+  String matchesCount(String count) {
+    return '$count matching';
   }
 }
