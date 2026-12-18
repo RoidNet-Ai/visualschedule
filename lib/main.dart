@@ -1591,9 +1591,21 @@ class _SavedBoardLabel extends StatelessWidget {
       TextSpan(
         children: [
           TextSpan(text: first ?? ''),
-          TextSpan(text: '  ←  ', style: style.copyWith(
-            color: Theme.of(context).colorScheme.primary,
-          )),
+          // Drawn, not typed: the bundled font has no arrow glyph, so a
+          // character here reaches the screen as an empty box. The icon comes
+          // from MaterialIcons, which ships with the app, and it follows the
+          // reading direction.
+          WidgetSpan(
+            alignment: PlaceholderAlignment.middle,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 6),
+              child: Icon(
+                Icons.arrow_forward,
+                size: 18,
+                color: Theme.of(context).colorScheme.primary,
+              ),
+            ),
+          ),
           TextSpan(text: then ?? ''),
         ],
       ),

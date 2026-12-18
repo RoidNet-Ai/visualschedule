@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:visualschedule/l10n/app_localizations.dart';
 import 'package:visualschedule/ads/ad_config.dart';
@@ -24,6 +26,9 @@ void main() {
     // whether an AdMob id happens to exist: the store frames must be the same
     // picture whether or not the app has a record.
     AdConfig.forceAdsOff = true;
+    // Stepping through a routine writes today's board to preferences; in the
+    // test there is no platform behind them, so the store is in memory.
+    SharedPreferencesAsyncPlatform.instance = InMemorySharedPreferencesAsync.empty();
     await _loadFont('NotoLatin', ['NotoSans-Regular.ttf', 'NotoSans-Bold.ttf']);
     await _loadFont('Almarai', [
       'Almarai-Regular.ttf',
@@ -148,22 +153,21 @@ void main() {
         if (name == 'firstthen' || name == 'cards' || name == 'routines') {
           await _scrollPastPromo(tester);
         }
-        // The saved-pair rows draw a separator the shipped font cannot render,
-        // so this frame stops above them: the builder boxes are the picture,
-        // and a frame may not show a broken row.
-        if (name == 'firstthen') {
-          await tester.drag(find.byType(Scrollable).first, const Offset(0, -260));
-          await tester.pump();
-          await tester.pump(const Duration(milliseconds: 200));
-        }
+
         if (name == 'search') {
           await tester.enterText(
               find.byType(TextField).first, locale == 'en' ? 'teeth' : 'أسنان');
           await tester.pump();
           await tester.pump(const Duration(milliseconds: 300));
-          // Typed first: the field has to be on screen to take the text, and
-          // the card sits between it and the results.
-          await _scrollPastPromo(tester);
+        }
+        // The bedtime routine opens on tidying the toys, which does not read
+        // as bedtime in a picture; step three is pyjamas.
+        if (name == 'play') {
+          for (var i = 0; i < 2; i++) {
+            await tester.tap(find.byType(FilledButton).last);
+            await tester.pump();
+            await tester.pump(const Duration(milliseconds: 200));
+          }
         }
         if (name == 'pro') {
           await tester.tap(find.text('Pro'));
