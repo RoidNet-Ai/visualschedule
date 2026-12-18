@@ -1,7 +1,7 @@
 name: visualschedule
-description: "Picture routines for children: 82 ready routines, 639 cards, 130 first-then pairs (EN+AR)."
+description: "Picture routines for children: 85 ready routines, 652 cards, 133 first-then pairs (EN+AR)."
 publish_to: none
-version: 1.0.0+1
+version: 1.0.0+3
 environment:
   sdk: '>=3.12.0 <4.0.0'
 dependencies:

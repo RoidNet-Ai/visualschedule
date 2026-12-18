@@ -55,7 +55,7 @@ class AdsInit {
       _finish(AdsState.unconfigured);
       return state;
     }
-    AdConfig.nonPersonalized = defaultTargetPlatform == TargetPlatform.iOS;
+    AdConfig.nonPersonalized = true;
     final check =
         canRequestAds ?? () => ConsentInformation.instance.canRequestAds();
     var allowed = false;
@@ -81,11 +81,16 @@ class AdsInit {
     }
     debugPrint('$logTag: canRequestAds=$allowed');
     try {
-      // Age/content targeting before initialize (ads.md section 6): general
-      // adult household audience, not child-directed, PG ceiling.
+      // Child-directed treatment (2026-12-18): children view the boards, so
+      // ads are non-personalised, G-rated and tagged child-directed and
+      // under-age-of-consent. The app itself is parent-facing (Education,
+      // not the Apple Kids category) and purchases sit behind a parent gate.
       if (initialize == null) {
         await MobileAds.instance.updateRequestConfiguration(
-        RequestConfiguration(maxAdContentRating: MaxAdContentRating.pg),
+          RequestConfiguration(
+            maxAdContentRating: MaxAdContentRating.g,
+            ageRestrictedTreatment: AgeRestrictedTreatment.child,
+          ),
         );
       }
       await (initialize ?? MobileAds.instance.initialize)()
@@ -110,7 +115,7 @@ class AdsInit {
   static Future<void> _updateConsentInfo({required int retries}) async {
     final done = Completer<void>();
     ConsentInformation.instance.requestConsentInfoUpdate(
-      ConsentRequestParameters(),
+      ConsentRequestParameters(tagForUnderAgeOfConsent: true),
       () {
         if (!done.isCompleted) done.complete();
       },

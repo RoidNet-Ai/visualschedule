@@ -1,58 +1,56 @@
 import 'package:flutter/foundation.dart';
 
-/// The AdMob identifiers this app is wired to. Both app ids and every unit id
-/// are empty: this app has no AdMob record yet, so nothing here points at any
-/// record and the SDK is never initialised.
+/// The AdMob identifiers for this app's own AdMob records (Android + iOS),
+/// verified live against the AdMob account on 2026-12-18: both app records
+/// carry this app's package/bundle (com.roidnet.visualschedule) and the ten
+/// units below belong to those records.
 ///
 /// They are committed here rather than passed in at build time. The fleet's
 /// silent failure was a build that fell back to Google's test publisher: it
-/// looked wired, served nothing and earned nothing. There is no fallback here,
-/// and no borrowing another app's record either: on 2026-12-17 the ids that sat
-/// here were found to be home.cleaning.rotation's and were removed.
+/// looked wired, served nothing and earned nothing. There is no fallback here.
 /// [isConfigured] is the one thing the rest of the app reads, and an id that is
 /// missing, malformed or Google's test publisher turns ads off.
+///
+/// Children view the boards, so every request is child-directed,
+/// under-age-of-consent, G-rated and non-personalised (see AdsInit).
 class AdConfig {
   AdConfig._();
 
   /// Google's test publisher. Nothing in this app may point at it.
   static const String testPublisher = 'ca-app-pub-3940256099942544';
 
-  /// No AdMob record exists for this app yet, so both ids are empty and
-  /// [isConfigured] is false: the SDK is never initialised, no ad is requested
-  /// and the app runs with ads off. The ids that used to sit here belonged to
-  /// another app (home.cleaning.rotation) and were removed on 2026-12-17 so this
-  /// app cannot serve into that app's AdMob account.
-  static const String androidAppId = '';
-  static const String iosAppId = '';
+  /// This app's own AdMob app ids (Android / iOS records).
+  static const String androidAppId = 'ca-app-pub-1953373847953177~5500501315';
+  static const String iosAppId = 'ca-app-pub-1953373847953177~2320959152';
 
-  /// Empty until this app has its own AdMob record. All five formats are wired
-  /// (banner, native, interstitial, app-open, rewarded) and stay off while the
-  /// ids are empty. The ids that used to sit here were another app's.
+  /// All five formats are wired (banner, native, interstitial, app-open,
+  /// rewarded) to this app's own units on both platforms.
   static const String androidBannerUnitId =
-      '';
+      'ca-app-pub-1953373847953177/3863986019';
   static const String iosBannerUnitId =
-      '';
+      'ca-app-pub-1953373847953177/2851442192';
   static const String androidInterstitialUnitId =
-      '';
+      'ca-app-pub-1953373847953177/9248174635';
   static const String iosInterstitialUnitId =
-      '';
+      'ca-app-pub-1953373847953177/3564923911';
   static const String androidRewardedUnitId =
-      '';
+      'ca-app-pub-1953373847953177/9774788248';
   static const String iosRewardedUnitId =
-      '';
+      'ca-app-pub-1953373847953177/4083477868';
   static const String androidNativeUnitId =
-      '';
+      'ca-app-pub-1953373847953177/4682243669';
   static const String iosNativeUnitId =
-      '';
+      'ca-app-pub-1953373847953177/7912197184';
   static const String androidAppOpenUnitId =
-      '';
+      'ca-app-pub-1953373847953177/5477605538';
   static const String iosAppOpenUnitId =
-      '';
+      'ca-app-pub-1953373847953177/9056602947';
 
-  /// Ads are non-personalised on iOS, always: no tracking permission is asked
-  /// for and no advertising identifier is used, so the app needs no prompt and
-  /// no tracking declaration.
-  static bool nonPersonalized = false;
+  /// Ads are non-personalised on both platforms, always: child-directed
+  /// treatment, no tracking permission is asked for and no advertising
+  /// identifier is used for personalisation, so the app needs no ATT prompt
+  /// and no tracking declaration.
+  static bool nonPersonalized = true;
 
   /// Capture builds only: the store set is photographed on a device, and a
   /// live ad is not part of the app a buyer is looking at. The screenshot job

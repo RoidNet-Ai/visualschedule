@@ -102,10 +102,10 @@ def apply(apps,products,entitlements,offering_packages):
     play=next((a for a in apps if a.get("type")=="play_store" and (a.get("play_store") or {}).get("package_name")==PACKAGE),None)
     print("ios_app",ios and ios["id"],"play_app",play and play["id"])
     if not ios:
-        st,data=write("create iOS app","POST",f"/projects/{PROJECT}/apps",{"type":"app_store","name":"Cleaning Schedule by Room","app_store":{"bundle_id":BUNDLE}})
+        st,data=write("create iOS app","POST",f"/projects/{PROJECT}/apps",{"type":"app_store","name":"Visual Schedule for Kids","app_store":{"bundle_id":BUNDLE}})
         if st<300: ios=data
     if not play:
-        st,data=write("create Play app","POST",f"/projects/{PROJECT}/apps",{"type":"play_store","name":"Cleaning Schedule: Room Tasks","play_store":{"package_name":PACKAGE}})
+        st,data=write("create Play app","POST",f"/projects/{PROJECT}/apps",{"type":"play_store","name":"Visual Schedule for Kids","play_store":{"package_name":PACKAGE}})
         if st<300: play=data
     if not ios: FAILURES.append("ios app missing"); return
     present={k:bool(os.environ.get(k)) for k in ("ASC_KEY_P8","ASC_KEY_ID","ASC_ISSUER_ID","ASC_SUBSCRIPTION_KEY_P8","ASC_SUBSCRIPTION_KEY_ID","ASC_SUBSCRIPTION_ISSUER_ID","GOOGLE_PLAY_SERVICE_ACCOUNT_JSON","ASC_VENDOR_NUMBER","REVENUECAT_DEV_KEY")}
@@ -203,11 +203,11 @@ def main():
     global PROJECT
     st,data=call("GET","/projects?limit=100")
     projects=data.get("items",[]) if st<300 else []
-    print("KEY_PROJECTS",st,len(projects),[(p.get("id"),p.get("name")) for p in projects if any(k in (p.get("name") or "").lower() for k in ("clean","home","rotation","room"))])
+    print("KEY_PROJECTS",st,len(projects),[(p.get("id"),p.get("name")) for p in projects if "visual" in (p.get("name") or "").lower()])
     if st>=300:
         print("projects list failed",json.dumps(data)[:500]); return 1
     if not PROJECT:
-        cands=[p for p in projects if any(k in (p.get("name") or "").lower() for k in ("clean","home","rotation","room"))]
+        cands=[p for p in projects if "visual" in (p.get("name") or "").lower()]
         ordered=cands+[p for p in projects if p not in cands]
         for p in ordered:
             apps=list_all(f"/projects/{p['id']}/apps")

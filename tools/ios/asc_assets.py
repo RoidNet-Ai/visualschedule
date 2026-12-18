@@ -139,6 +139,26 @@ def apply_metadata(app,ver):
     st,d=call('PATCH',f"/v1/appStoreVersions/{ver['id']}",{'data':{'type':'appStoreVersions','id':ver['id'],'attributes':{'copyright':'2026 RoidNet','releaseType':'MANUAL'}}})
     print('VERSION_COPYRIGHT_MANUAL',st); ok=ok and st<300
     infos=getall(f"/v1/apps/{app['id']}/appInfos")
+    # Primary category Education (parent-facing tool, not Kids Category)
+    # and a clean 4+ age-rating declaration (everything None/No).
+    if infos:
+        iid=infos[0]['id']
+        st,d=call('PATCH',f"/v1/appInfos/{iid}",{'data':{'type':'appInfos','id':iid,'relationships':{'primaryCategory':{'data':{'type':'appCategories','id':'EDUCATION'}}}}})
+        print('PRIMARY_CATEGORY_EDUCATION',st); ok=ok and st<300
+        st,d=call('GET',f"/v1/appInfos/{iid}/ageRatingDeclaration")
+        decl=d.get('data') or {}
+        if decl.get('id'):
+            present=set((decl.get('attributes') or {}).keys())
+            enum_fields=['alcoholTobaccoOrDrugUseOrReferences','contests','datingAndRelationships','gamblingSimulated','gunsOrOtherWeapons','healthOrWellnessTopics','lootBox','medicalOrTreatmentInformation','messagingAndChat','parentalControls','profanityOrCrudeHumor','sexualContentGraphicAndNudity','sexualContentOrNudity','horrorOrFearThemes','matureOrSuggestiveThemes','violenceCartoonOrFantasy','violenceRealisticProlongedGraphicOrSadistic','violenceRealistic','advertising','ageAssurance','sharedLocation','socialMedia','socialMediaAgeRestricted','userGeneratedContent']
+            bool_fields=['gambling','unrestrictedWebAccess']
+            attrs={k:'NONE' for k in enum_fields if k in present}
+            attrs.update({k:False for k in bool_fields if k in present})
+            st,d=call('PATCH',f"/v1/ageRatingDeclarations/{decl['id']}",{'data':{'type':'ageRatingDeclarations','id':decl['id'],'attributes':attrs}})
+            print('AGE_RATING_CLEAN',st,attrs); ok=ok and st<300
+            st,d=call('GET',f"/v1/appInfos/{iid}/ageRatingDeclaration")
+            print('VERIFY_AGE_RATING',(d.get('data') or {}).get('attributes'))
+        st,d=call('GET',f"/v1/appInfos/{iid}",include='primaryCategory')
+        print('VERIFY_CATEGORY',st,[(i.get('id')) for i in d.get('included',[])],(d.get('data') or {}).get('attributes'))
     ilocs={}
     if infos:
         ilocs={l['attributes']['locale']:l for l in getall(f"/v1/appInfos/{infos[0]['id']}/appInfoLocalizations",**{'limit':50})}

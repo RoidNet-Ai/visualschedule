@@ -1,5 +1,3 @@
-// Empty until this app has its own AdMob record. With no id the SDK is never
-// initialised (AdConfig.isConfigured is false) and the app runs with ads off.
-// The id that used to sit here belonged to another app and was removed on
-// 2026-12-17 so this app cannot serve into that app's AdMob account.
-ADMOB_APP_ID = 
+// AdMob application id for this app's own iOS record (verified live
+// 2026-12-18). Must match AdConfig.iosAppId.
+ADMOB_APP_ID = ca-app-pub-1953373847953177~2320959152

@@ -27,7 +27,7 @@ class StoreOffer {
 }
 
 /// What the paid tier actually contains: the numbers are the ones in
-/// assets/checklists.json, so the sheet cannot drift from the content.
+/// the content assets, so the sheet cannot drift from the content.
 /// How much the library holds, so the paywall counts it instead of typing a
 /// number. main.dart overrides this with the real content.
 final proLibraryCountsProvider =
@@ -351,6 +351,8 @@ class _ProPageState extends ConsumerState<_ProPage> {
   }
 
   Future<void> _buy(StoreOffer offer) async {
+    if (!await showParentGate(context)) return;
+    if (!mounted) return;
     setState(() => opening = true);
     try {
       await offer.openPurchase();

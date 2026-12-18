@@ -29,7 +29,7 @@ def committed_ids():
 def main():
     ids = committed_ids()
     print("COMMITTED", json.dumps(ids, sort_keys=True))
-    assert len([v for k, v in ids.items() if not k.startswith("_")]) == 12, "expected 12 ids"
+    assert len([v for k, v in ids.items() if not k.startswith("_") and k != "testPublisher"]) == 12, "expected 12 ids"
     assert ids["_gradle"] == ids["androidAppId"], "gradle app id mismatch"
     assert ids["_xcconfig"] == ids["iosAppId"], "xcconfig app id mismatch"
     missing = [n for n in ("ADMOB_CLIENT_ID", "ADMOB_CLIENT_SECRET", "ADMOB_REFRESH_TOKEN") if not os.environ.get(n, "").strip()]
@@ -76,9 +76,15 @@ def main():
             if not page: break
         by_id = {u.get("adUnitId"): u for u in units}
         app_ids = {a.get("appId") for a in apps}
+        by_app = {a.get("appId"): a for a in apps}
         for key in ("androidAppId", "iosAppId"):
-            present = ids[key] in app_ids
+            rec = by_app.get(ids[key])
+            present = rec is not None
             print("VERIFY_APP", key, ids[key], "in_account=", present)
+            if rec:
+                print("APP_RECORD", key, rec.get("platform"),
+                      json.dumps(rec.get("linkedAppInfo") or rec.get("manualAppInfo") or {}),
+                      "displayName=", rec.get("displayName"))
             ok = ok and present
         for key, uid in sorted(ids.items()):
             if "UnitId" not in key: continue

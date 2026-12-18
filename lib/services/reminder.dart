@@ -82,7 +82,7 @@ abstract final class Reminder {
           android: AndroidNotificationDetails(
             'daily_reminder',
             'Daily reminder',
-            channelDescription: 'One gentle cleaning reminder a day',
+            channelDescription: 'One gentle reminder a day to open today\'s board',
             importance: Importance.defaultImportance,
             priority: Priority.defaultPriority,
           ),
