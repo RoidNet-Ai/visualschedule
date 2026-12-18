@@ -83,7 +83,7 @@ void main() {
   ) async {
     await _pump(tester, const []);
     expect(
-      find.textContaining('The purchase did not go through'),
+      find.textContaining('The store is not reachable'),
       findsOneWidget,
     );
   });
