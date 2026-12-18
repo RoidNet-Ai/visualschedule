@@ -65,10 +65,8 @@ class _NativeAdCardState extends State<NativeAdCard> {
     _loading = true;
     final ad = NativeAd(
       adUnitId: AdConfig.nativeUnitId,
+      factoryId: 'listTile',
       request: AdRequest(nonPersonalizedAds: AdConfig.nonPersonalized),
-      nativeTemplateStyle: NativeTemplateStyle(
-        templateType: TemplateType.medium,
-      ),
       listener: NativeAdListener(
         onAdLoaded: (_) {
           _loading = false;
