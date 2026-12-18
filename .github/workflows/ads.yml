@@ -81,6 +81,10 @@ jobs:
             adb exec-out screencap -p > build/ads-shots/00_before.png
             timeout 150 sh -c 'while ! adb logcat -d | grep -q "AdsInit: ready"; do sleep 3; done' || { echo "::error::the ads SDK never reached ready with the committed ids"; adb logcat -d | grep -i AdsInit | tail -20; exit 1; }
             echo "the ads SDK reported ready"
+            adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+            adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1 || true
+            python3 -c "import re,subprocess,xml.etree.ElementTree as ET; root=ET.parse('/tmp/ui.xml').getroot(); [subprocess.run(['adb','shell','input','tap',str((int(m.group(1))+int(m.group(3)))//2),str((int(m.group(2))+int(m.group(4)))//2)]) for n in root.iter('node') for m in [re.match(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]',n.get('bounds') or '')] if m and (n.get('text') or '').strip() in ('ابدأ','Start','ليس الآن','Not now')]" || true
+            sleep 5
             timeout 150 sh -c 'while ! adb logcat -d | grep -q "AdsInit: banner loaded"; do sleep 3; done' || { echo "::error::no creative was drawn: the banner never loaded"; adb logcat -d | grep -i AdsInit | tail -20; exit 1; }
             echo "a creative was drawn"
             sleep 3
