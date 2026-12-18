@@ -145,7 +145,7 @@ void main() {
         if (name == 'firstthen' || name == 'cards') {
           // Enough to clear the card completely: a sliver of it at the top edge
           // reads as a crop.
-          final by = name == 'cards' ? -560.0 : -340.0;
+          final by = name == 'cards' ? -660.0 : -430.0;
           await tester.drag(find.byType(Scrollable).first, Offset(0, by));
           await tester.pump();
           await tester.pump(const Duration(milliseconds: 300));
