@@ -7,7 +7,8 @@ not mean every branch of every guard has ever executed.
 ## Proven by a real run
 
 - The android job: `flutter analyze` clean and 84 tests
-  passing (run 49236312190).
+  passing (run 49236312190). The capture suite now renders a phone set and a
+  tablet set, so today's count is higher than that run's.
 - The emulator job: the walk ran on a booted device and passed, and the
   frames were captured from it.
 - The frame check passing on a genuine capture (run 49236312190):

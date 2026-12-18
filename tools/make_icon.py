@@ -100,7 +100,20 @@ def main() -> None:
     opaque = Image.new('RGB', (S, S), BG)
     opaque.paste(flat.convert('RGB'), (0, 0))
     opaque.save(os.path.join(icon_dir, 'icon.png'))
-    print('wrote the launcher sets: android legacy, android adaptive, iOS, assets/icon/icon.png')
+
+    # The Play listing icon, from the same drawing at the 512 Play asks for, so
+    # the store icon and the icon under the app on the phone are one design.
+    # Written for both listing folders: an icon carries no language.
+    for play in ('en-US', 'ar'):
+        play_dir = os.path.join(ROOT, 'fastlane', 'metadata', 'android', play,
+                                'images')
+        os.makedirs(play_dir, exist_ok=True)
+        opaque.resize((512, 512), Image.LANCZOS).save(
+            os.path.join(play_dir, 'icon.png'))
+
+    print('wrote the launcher sets: android legacy, android adaptive, iOS, '
+          'assets/icon/icon.png, and the 512 Play listing icon for both '
+          'languages')
 
 
 if __name__ == '__main__':

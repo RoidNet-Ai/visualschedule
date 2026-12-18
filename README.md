@@ -17,6 +17,10 @@ Flutter, offline, English and Arabic, no account.
 - `lib/pro.dart` - paywall, offers, rewarded unlocks
 - `lib/ads/` - AdMob wiring
 - `docs/`, `store/`, `fastlane/` - study, listing copy and store art
+- `store/make_art.py` draws every size through the shared store-sheet kit;
+  `store/make_tablet_art.py` then redraws the iPad set from this app's tablet
+  renders (`test/goldens-ipad`, written by `test/capture_test.dart`), because
+  a tablet shopper should see the tablet layout
 
 ## Checks
 

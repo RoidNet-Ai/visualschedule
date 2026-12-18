@@ -36,7 +36,10 @@ Future<void> main() async {
           final library = ref.watch(libraryProvider).asData?.value;
           return library == null
               ? null
-              : (routines: library.routines.length, cards: library.cards.length);
+              : (
+                  routines: library.routines.length,
+                  cards: library.cards.length,
+                );
         }),
       ],
       child: const ScheduleApp(),
@@ -71,9 +74,9 @@ class BoardNotifier extends Notifier<BoardState> {
   void _save(BoardState next) {
     state = next;
     unawaited(
-      SharedPreferencesAsync().setString(storageKey, next.encode()).catchError(
-        (_) {},
-      ),
+      SharedPreferencesAsync()
+          .setString(storageKey, next.encode())
+          .catchError((_) {}),
     );
   }
 
@@ -85,9 +88,8 @@ class BoardNotifier extends Notifier<BoardState> {
 
   void useRoutine(String id) => _save(state.withRoutine(id));
 
-  void setName(String name) => _save(
-    state.copyWith(childName: name.trim(), onboarded: true),
-  );
+  void setName(String name) =>
+      _save(state.copyWith(childName: name.trim(), onboarded: true));
 
   void skipOnboarding() => _save(state.copyWith(onboarded: true));
 
@@ -127,9 +129,7 @@ Future<bool> watchRewardedForPro(BuildContext context, WidgetRef ref) async {
   if (!context.mounted) return false;
   switch (outcome) {
     case RewardedOutcome.earned:
-      await ref.read(rewardedUnlocksProvider.notifier).unlock(
-        ProZones.library,
-      );
+      await ref.read(rewardedUnlocksProvider.notifier).unlock(ProZones.library);
       return true;
     case RewardedOutcome.dismissed:
       ScaffoldMessenger.of(
@@ -369,18 +369,25 @@ class _ShellState extends ConsumerState<Shell> {
       body: library.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, _) => Center(child: Text(l.tryAgain)),
-        data: (data) => IndexedStack(
-          index: _tab,
-          children: [
-            TodayTab(
-              library: data,
-              onChooseRoutine: () => setState(() => _tab = 1),
+        data: (data) => Center(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: AppConfig.pageWidthFor(context),
             ),
-            RoutinesTab(library: data),
-            FirstThenTab(library: data),
-            CardsTab(library: data),
-            const SettingsTab(),
-          ],
+            child: IndexedStack(
+              index: _tab,
+              children: [
+                TodayTab(
+                  library: data,
+                  onChooseRoutine: () => setState(() => _tab = 1),
+                ),
+                RoutinesTab(library: data),
+                FirstThenTab(library: data),
+                CardsTab(library: data),
+                const SettingsTab(),
+              ],
+            ),
+          ),
         ),
       ),
       bottomNavigationBar: Column(
@@ -440,7 +447,9 @@ class _OnboardingState extends ConsumerState<Onboarding> {
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: AppConfig.pageWidth),
+            constraints: BoxConstraints(
+              maxWidth: AppConfig.pageWidthFor(context),
+            ),
             child: SingleChildScrollView(
               padding: const EdgeInsets.all(AppConfig.pagePadding),
               child: Column(
@@ -461,9 +470,15 @@ class _OnboardingState extends ConsumerState<Onboarding> {
                   const SizedBox(height: 12),
                   Text(
                     l.welcomeBody(
-                      ref.watch(libraryProvider).asData?.value.routines.length ??
+                      ref
+                              .watch(libraryProvider)
+                              .asData
+                              ?.value
+                              .routines
+                              .length ??
                           0,
-                      ref.watch(libraryProvider).asData?.value.cards.length ?? 0,
+                      ref.watch(libraryProvider).asData?.value.cards.length ??
+                          0,
                     ),
                     style: theme.textTheme.bodyLarge!.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
@@ -482,9 +497,8 @@ class _OnboardingState extends ConsumerState<Onboarding> {
                   ),
                   const SizedBox(height: 24),
                   FilledButton(
-                    onPressed: () => ref
-                        .read(boardProvider.notifier)
-                        .setName(_name.text),
+                    onPressed: () =>
+                        ref.read(boardProvider.notifier).setName(_name.text),
                     child: Text(l.startButton),
                   ),
                   TextButton(
@@ -503,7 +517,11 @@ class _OnboardingState extends ConsumerState<Onboarding> {
 }
 
 class TodayTab extends ConsumerWidget {
-  const TodayTab({super.key, required this.library, required this.onChooseRoutine});
+  const TodayTab({
+    super.key,
+    required this.library,
+    required this.onChooseRoutine,
+  });
   final Library library;
   final VoidCallback onChooseRoutine;
 
@@ -590,7 +608,8 @@ class TodayTab extends ConsumerWidget {
             current: current,
             next: next,
             locale: locale,
-            onDone: () => ref.read(boardProvider.notifier).toggle(current.id, now),
+            onDone: () =>
+                ref.read(boardProvider.notifier).toggle(current.id, now),
           ),
         const SizedBox(height: 12),
         for (final card in steps)
@@ -666,41 +685,62 @@ class TodayTab extends ConsumerWidget {
           runSpacing: 8,
           children: [
             OutlinedButton(
-              onPressed: done == 0 ? null : () async {
-                final reset = await showDialog<bool>(
-                  context: context,
-                  builder: (dialogContext) => AlertDialog(
-                    title: Text(l.resetDay),
-                    content: Text(l.resetDayConfirm),
-                    actions: [
-                      TextButton(onPressed: () => Navigator.pop(dialogContext, false),
-                          child: Text(MaterialLocalizations.of(dialogContext).cancelButtonLabel)),
-                      FilledButton(onPressed: () => Navigator.pop(dialogContext, true),
-                          child: Text(l.resetDay)),
-                    ],
-                  ),
-                );
-                if (context.mounted && reset == true) {
-                  ref.read(boardProvider.notifier).resetDay();
-                }
-              },
+              onPressed: done == 0
+                  ? null
+                  : () async {
+                      final reset = await showDialog<bool>(
+                        context: context,
+                        builder: (dialogContext) => AlertDialog(
+                          title: Text(l.resetDay),
+                          content: Text(l.resetDayConfirm),
+                          actions: [
+                            TextButton(
+                              onPressed: () =>
+                                  Navigator.pop(dialogContext, false),
+                              child: Text(
+                                MaterialLocalizations.of(
+                                  dialogContext,
+                                ).cancelButtonLabel,
+                              ),
+                            ),
+                            FilledButton(
+                              onPressed: () =>
+                                  Navigator.pop(dialogContext, true),
+                              child: Text(l.resetDay),
+                            ),
+                          ],
+                        ),
+                      );
+                      if (context.mounted && reset == true) {
+                        ref.read(boardProvider.notifier).resetDay();
+                      }
+                    },
               child: Text(l.resetDay),
             ),
-            Builder(builder: (buttonContext) => OutlinedButton.icon(
-              onPressed: steps.isEmpty ? null : () async {
-                final box = buttonContext.findRenderObject();
-                if (box is! RenderBox || !box.hasSize) return;
-                final text = [routine.title(locale),
-                  for (final (i, card) in steps.indexed) '${i + 1}. ${card.label(locale)}',
-                ].join('\n');
-                await SharePlus.instance.share(ShareParams(
-                  text: text,
-                  sharePositionOrigin: box.localToGlobal(Offset.zero) & box.size,
-                ));
-              },
-              icon: const Icon(Icons.share_outlined),
-              label: Text(l.shareList),
-            )),
+            Builder(
+              builder: (buttonContext) => OutlinedButton.icon(
+                onPressed: steps.isEmpty
+                    ? null
+                    : () async {
+                        final box = buttonContext.findRenderObject();
+                        if (box is! RenderBox || !box.hasSize) return;
+                        final text = [
+                          routine.title(locale),
+                          for (final (i, card) in steps.indexed)
+                            '${i + 1}. ${card.label(locale)}',
+                        ].join('\n');
+                        await SharePlus.instance.share(
+                          ShareParams(
+                            text: text,
+                            sharePositionOrigin:
+                                box.localToGlobal(Offset.zero) & box.size,
+                          ),
+                        );
+                      },
+                icon: const Icon(Icons.share_outlined),
+                label: Text(l.shareList),
+              ),
+            ),
           ],
         ),
         const SizedBox(height: 16),
@@ -720,8 +760,12 @@ class TodayTab extends ConsumerWidget {
 /// The two pictures are the board; the text confirms what each picture means.
 /// Directional reading order puts Now on the right in Arabic.
 class _NowNextBoard extends StatelessWidget {
-  const _NowNextBoard({required this.current, required this.next,
-    required this.locale, required this.onDone});
+  const _NowNextBoard({
+    required this.current,
+    required this.next,
+    required this.locale,
+    required this.onDone,
+  });
   final PictureCard current;
   final PictureCard? next;
   final String locale;
@@ -737,30 +781,48 @@ class _NowNextBoard extends StatelessWidget {
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(child: _BoardPicture(
-              label: l.nowLabel, card: current, locale: locale,
-              fill: colors.secondaryContainer, ink: colors.onSecondaryContainer,
-            )),
+            Expanded(
+              child: _BoardPicture(
+                label: l.nowLabel,
+                card: current,
+                locale: locale,
+                fill: colors.secondaryContainer,
+                ink: colors.onSecondaryContainer,
+              ),
+            ),
             if (next != null) ...[
               const SizedBox(width: 8),
-              Expanded(child: _BoardPicture(
-                label: l.nextLabel, card: next!, locale: locale,
-                fill: colors.surfaceContainerHigh, ink: colors.onSurface,
-              )),
+              Expanded(
+                child: _BoardPicture(
+                  label: l.nextLabel,
+                  card: next!,
+                  locale: locale,
+                  fill: colors.surfaceContainerHigh,
+                  ink: colors.onSurface,
+                ),
+              ),
             ],
           ],
         ),
         const SizedBox(height: 8),
-        FilledButton.icon(onPressed: onDone, icon: const Icon(Icons.check),
-            label: Text(l.doneLabel)),
+        FilledButton.icon(
+          onPressed: onDone,
+          icon: const Icon(Icons.check),
+          label: Text(l.doneLabel),
+        ),
       ],
     );
   }
 }
 
 class _BoardPicture extends StatelessWidget {
-  const _BoardPicture({required this.label, required this.card,
-    required this.locale, required this.fill, required this.ink});
+  const _BoardPicture({
+    required this.label,
+    required this.card,
+    required this.locale,
+    required this.fill,
+    required this.ink,
+  });
   final String label, locale;
   final PictureCard card;
   final Color fill, ink;
@@ -769,20 +831,35 @@ class _BoardPicture extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return DecoratedBox(
-      decoration: BoxDecoration(color: fill, borderRadius: BorderRadius.circular(16)),
+      decoration: BoxDecoration(
+        color: fill,
+        borderRadius: BorderRadius.circular(16),
+      ),
       child: Padding(
         padding: const EdgeInsets.all(10),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(label, style: theme.textTheme.labelLarge?.copyWith(color: ink)),
+            Text(
+              label,
+              style: theme.textTheme.labelLarge?.copyWith(color: ink),
+            ),
             const SizedBox(height: 8),
-            Center(child: LayoutBuilder(builder: (context, limits) => PictureBadge(
-              name: card.icon, size: limits.maxWidth.clamp(0.0, 112.0),
-              emphasis: 1, tint: categoryTint(theme, card.cat),
-            ))),
+            Center(
+              child: LayoutBuilder(
+                builder: (context, limits) => PictureBadge(
+                  name: card.icon,
+                  size: limits.maxWidth.clamp(0.0, 112.0),
+                  emphasis: 1,
+                  tint: categoryTint(theme, card.cat),
+                ),
+              ),
+            ),
             const SizedBox(height: 8),
-            Text(card.label(locale), style: theme.textTheme.titleMedium?.copyWith(color: ink)),
+            Text(
+              card.label(locale),
+              style: theme.textTheme.titleMedium?.copyWith(color: ink),
+            ),
           ],
         ),
       ),
@@ -938,7 +1015,10 @@ class RoutinePage extends ConsumerWidget {
     final library = ref.watch(libraryProvider).asData?.value;
     final routine = library?.routine(id);
     if (library == null || routine == null) {
-      return Scaffold(appBar: AppBar(), body: Center(child: Text(l.tryAgain)));
+      return Scaffold(
+        appBar: AppBar(),
+        body: Center(child: Text(l.tryAgain)),
+      );
     }
     final steps = library.stepsOf(routine);
     return Scaffold(
@@ -1032,11 +1112,17 @@ class _RoutinePlayerState extends ConsumerState<RoutinePlayer> {
     final library = ref.watch(libraryProvider).asData?.value;
     final routine = library?.routine(widget.id);
     if (library == null || routine == null) {
-      return Scaffold(appBar: AppBar(), body: Center(child: Text(l.tryAgain)));
+      return Scaffold(
+        appBar: AppBar(),
+        body: Center(child: Text(l.tryAgain)),
+      );
     }
     final steps = library.stepsOf(routine);
     if (steps.isEmpty) {
-      return Scaffold(appBar: AppBar(), body: Center(child: Text(l.tryAgain)));
+      return Scaffold(
+        appBar: AppBar(),
+        body: Center(child: Text(l.tryAgain)),
+      );
     }
     final card = steps[_step.clamp(0, steps.length - 1)];
     final last = _step >= steps.length - 1;
@@ -1122,10 +1208,9 @@ class _RoutinePlayerState extends ConsumerState<RoutinePlayer> {
                     flex: 2,
                     child: FilledButton(
                       onPressed: () {
-                        ref.read(boardProvider.notifier).toggle(
-                          card.id,
-                          DateTime.now(),
-                        );
+                        ref
+                            .read(boardProvider.notifier)
+                            .toggle(card.id, DateTime.now());
                         if (last) {
                           Navigator.of(context).maybePop();
                         } else {
@@ -1240,16 +1325,18 @@ class _FirstThenTabState extends ConsumerState<FirstThenTab> {
                 onPressed: firstCard == null || thenCard == null
                     ? null
                     : () {
-                        ref.read(boardProvider.notifier).addBoard(
-                          FirstThen(
-                            id: 'b${DateTime.now().millisecondsSinceEpoch}',
-                            first: firstCard.id,
-                            then: thenCard.id,
-                          ),
-                        );
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text(l.boardSaved)),
-                        );
+                        ref
+                            .read(boardProvider.notifier)
+                            .addBoard(
+                              FirstThen(
+                                id: 'b${DateTime.now().millisecondsSinceEpoch}',
+                                first: firstCard.id,
+                                then: thenCard.id,
+                              ),
+                            );
+                        ScaffoldMessenger.of(
+                          context,
+                        ).showSnackBar(SnackBar(content: Text(l.boardSaved)));
                       },
                 child: Text(l.save),
               ),
@@ -1327,17 +1414,20 @@ class _SavedBoardLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = Theme.of(context).textTheme.titleSmall!.copyWith(
-      fontSize: 16,
-      fontWeight: FontWeight.w600,
-    );
+    final style = Theme.of(
+      context,
+    ).textTheme.titleSmall!.copyWith(fontSize: 16, fontWeight: FontWeight.w600);
     return Text.rich(
       TextSpan(
         children: [
           TextSpan(text: first ?? ''),
-          TextSpan(text: '  ←  ', style: style.copyWith(
-            color: Theme.of(context).colorScheme.primary,
-          )),
+          TextSpan(
+            // A middot, not an arrow: the arrow glyph (U+2190) is in neither
+            // shipped font, so it drew an empty box between the two cards, and
+            // a directionless separator is right for both languages anyway.
+            text: '  ·  ',
+            style: style.copyWith(color: Theme.of(context).colorScheme.primary),
+          ),
           TextSpan(text: then ?? ''),
         ],
       ),
@@ -1544,8 +1634,7 @@ class _CardsTabState extends ConsumerState<CardsTab> {
               onTap: () {
                 if (!open &&
                     !board.favourites.contains(card.id) &&
-                    widget.library.cards.indexOf(card) >=
-                        IAPConfig.freeCards) {
+                    widget.library.cards.indexOf(card) >= IAPConfig.freeCards) {
                   openProOffer(context, ref);
                   return;
                 }
@@ -1584,7 +1673,8 @@ class _CardGrid extends StatelessWidget {
     if (cards.isEmpty) return const SizedBox.shrink();
     return LayoutBuilder(
       builder: (context, box) {
-        final width = (box.maxWidth - _gap * 2) / 3;
+        final columns = box.maxWidth >= AppConfig.wideBreakpoint ? 5 : 3;
+        final width = (box.maxWidth - _gap * (columns - 1)) / columns;
         return Wrap(
           spacing: _gap,
           runSpacing: _gap,
@@ -1740,13 +1830,13 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
                   'dark' => l.dark,
                   _ => l.system,
                 }),
-                onTap: () => ref
-                    .read(appearanceProvider.notifier)
-                    .select(switch (appearance) {
-                      'system' => 'light',
-                      'light' => 'dark',
-                      _ => 'system',
-                    }),
+                onTap: () => ref.read(appearanceProvider.notifier).select(
+                  switch (appearance) {
+                    'system' => 'light',
+                    'light' => 'dark',
+                    _ => 'system',
+                  },
+                ),
               ),
             ],
           ),

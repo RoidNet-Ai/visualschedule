@@ -229,7 +229,9 @@ class FocusPage extends StatelessWidget {
         top: false,
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: AppConfig.pageWidth),
+            constraints: BoxConstraints(
+              maxWidth: AppConfig.pageWidthFor(context),
+            ),
             child: Column(
               children: [
                 // The content takes the height it needs and no more, so a
@@ -256,39 +258,39 @@ class FocusPage extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                      if (icon != null)
-                        Align(
-                          alignment: AlignmentDirectional.centerStart,
-                          child: IconBadge(icon!),
-                        ),
-                      if (eyebrow != null) ...[
-                        const SizedBox(height: 16),
-                        Text(
-                          eyebrow!,
-                          style: theme.textTheme.labelLarge!.copyWith(
-                            color: theme.colorScheme.primary,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ],
-                      const SizedBox(height: 8),
-                      Text(
-                        title,
-                        style: theme.textTheme.headlineMedium!.copyWith(
-                          fontWeight: FontWeight.w800,
-                          height: 1.22,
-                        ),
-                      ),
-                      if (description != null) ...[
-                        const SizedBox(height: 12),
-                        Text(
-                          description!,
-                          style: theme.textTheme.bodyLarge!.copyWith(
-                            color: theme.colorScheme.onSurfaceVariant,
-                            height: 1.48,
-                          ),
-                        ),
-                      ],
+                            if (icon != null)
+                              Align(
+                                alignment: AlignmentDirectional.centerStart,
+                                child: IconBadge(icon!),
+                              ),
+                            if (eyebrow != null) ...[
+                              const SizedBox(height: 16),
+                              Text(
+                                eyebrow!,
+                                style: theme.textTheme.labelLarge!.copyWith(
+                                  color: theme.colorScheme.primary,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ],
+                            const SizedBox(height: 8),
+                            Text(
+                              title,
+                              style: theme.textTheme.headlineMedium!.copyWith(
+                                fontWeight: FontWeight.w800,
+                                height: 1.22,
+                              ),
+                            ),
+                            if (description != null) ...[
+                              const SizedBox(height: 12),
+                              Text(
+                                description!,
+                                style: theme.textTheme.bodyLarge!.copyWith(
+                                  color: theme.colorScheme.onSurfaceVariant,
+                                  height: 1.48,
+                                ),
+                              ),
+                            ],
                             const SizedBox(height: 24),
                             ...children,
                           ],
@@ -443,8 +445,9 @@ class PolicyPage extends StatelessWidget {
               /* Leave the in-app copy available. */
             }
             if (!opened && context.mounted) {
-              ScaffoldMessenger.of(context)
-                  .showSnackBar(SnackBar(content: Text(l.cannotOpen)));
+              ScaffoldMessenger.of(
+                context,
+              ).showSnackBar(SnackBar(content: Text(l.cannotOpen)));
             }
           },
           icon: const Icon(Icons.open_in_new),
@@ -484,9 +487,7 @@ Future<bool> showParentGate(BuildContext context) async {
             controller: controller,
             keyboardType: TextInputType.number,
             autofocus: true,
-            decoration: InputDecoration(
-              labelText: ar ? 'الجواب' : 'Answer',
-            ),
+            decoration: InputDecoration(labelText: ar ? 'الجواب' : 'Answer'),
           ),
         ],
       ),
@@ -496,9 +497,9 @@ Future<bool> showParentGate(BuildContext context) async {
           child: Text(ar ? 'إلغاء' : 'Cancel'),
         ),
         FilledButton(
-          onPressed: () => Navigator.of(dialogContext).pop(
-            int.tryParse(controller.text.trim()) == a + b,
-          ),
+          onPressed: () => Navigator.of(
+            dialogContext,
+          ).pop(int.tryParse(controller.text.trim()) == a + b),
           child: Text(ar ? 'تأكيد' : 'Confirm'),
         ),
       ],
