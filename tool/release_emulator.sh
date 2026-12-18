@@ -255,6 +255,10 @@ for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
   adb shell input swipe 540 700 540 1900 300; sleep 1
 done
 tap_exact 'الصباح خطوة بخطوة|Morning, step by step' 4 || true
+for i in 1 2 3 4 5 6; do
+  if has_node '^ابدأ$|^Start$'; then break; fi
+  adb shell input swipe 540 1900 540 600 300; sleep 1
+done
 tap_exact '^ابدأ$|^Start$' 4 || true
 for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
   if has_node '^بعدها$|^Next$'; then tap_exact '^بعدها$|^Next$' 2 || true
@@ -264,6 +268,7 @@ done
 sleep 5; shot 19-interstitial-after-routine
 if adb logcat -d 2>/dev/null | grep -q 'AdsInit: interstitial shown'; then echo "interstitial shown: yes"; back 3; else echo "interstitial not shown (no-fill/cap)"; fi
 ensure_app
+back 3; ensure_app
 # Rewarded entry: parent gate sum, confirm, ad shows.
 tap_exact '^الجداول(\n|$)|^Routines(\n|$)' 4 || true
 for i in 1 2 3 4 5 6 7 8 9 10 11 12; do

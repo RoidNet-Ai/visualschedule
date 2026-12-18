@@ -224,7 +224,6 @@ abstract final class FullScreenAds {
   static bool _aoLoading = false;
   static int _aoRetry = 2;
   static DateTime? _pausedAt;
-  static bool _firstResume = true;
 
   static Future<void> preloadAppOpen() async {
     if (_blocked || _appOpen != null || _aoLoading) return;
@@ -269,12 +268,14 @@ abstract final class FullScreenAds {
   /// Warm start only: never on first launch/onboarding, never after a short
   /// background peek, never right after another full-screen ad, 4h expiry.
   static Future<void> onResumed({required bool onboardingDone}) async {
-    if (_firstResume) {
-      _firstResume = false;
+    // No first-resume skip: the lifecycle observer only fires on a real
+    // background -> foreground transition, never on cold launch, and the
+    // 30-second background floor below is the guard. The old skip ate the
+    // first warm return, so the app-open ad could load but never show.
+    if (_blocked || !onboardingDone) {
       unawaited(preloadAppOpen());
       return;
     }
-    if (_blocked || !onboardingDone) return;
     final paused = _pausedAt;
     if (paused == null ||
         DateTime.now().difference(paused).inSeconds < 30) {
