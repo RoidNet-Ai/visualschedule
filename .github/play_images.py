@@ -19,6 +19,7 @@ JOBS={
 allok=True
 for code,jobs in JOBS.items():
     for t,files in jobs:
+        if SHOTS_ONLY and t!='phoneScreenshots': continue
         files=[f for f in files if os.path.exists(f)]
         print('IMAGES_SRC',code,t,files)
         if not files: print(f'IMAGES {code} {t}: none'); allok=False; continue
