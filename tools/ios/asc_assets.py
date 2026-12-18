@@ -149,8 +149,8 @@ def apply_metadata(app,ver):
         decl=d.get('data') or {}
         if decl.get('id'):
             present=set((decl.get('attributes') or {}).keys())
-            enum_fields=['alcoholTobaccoOrDrugUseOrReferences','contests','datingAndRelationships','gamblingSimulated','gunsOrOtherWeapons','healthOrWellnessTopics','lootBox','medicalOrTreatmentInformation','messagingAndChat','parentalControls','profanityOrCrudeHumor','sexualContentGraphicAndNudity','sexualContentOrNudity','horrorOrFearThemes','matureOrSuggestiveThemes','violenceCartoonOrFantasy','violenceRealisticProlongedGraphicOrSadistic','violenceRealistic','advertising','ageAssurance','sharedLocation','socialMedia','socialMediaAgeRestricted','userGeneratedContent']
-            bool_fields=['gambling','unrestrictedWebAccess']
+            enum_fields=['alcoholTobaccoOrDrugUseOrReferences','contests','gamblingSimulated','gunsOrOtherWeapons','healthOrWellnessTopics','lootBox','medicalOrTreatmentInformation','profanityOrCrudeHumor','sexualContentGraphicAndNudity','sexualContentOrNudity','horrorOrFearThemes','matureOrSuggestiveThemes','violenceCartoonOrFantasy','violenceRealisticProlongedGraphicOrSadistic','violenceRealistic','ageAssurance','sharedLocation','socialMedia','socialMediaAgeRestricted','userGeneratedContent']
+            bool_fields=['gambling','unrestrictedWebAccess','advertising','datingAndRelationships','messagingAndChat','parentalControls']
             attrs={k:'NONE' for k in enum_fields if k in present}
             attrs.update({k:False for k in bool_fields if k in present})
             st,d=call('PATCH',f"/v1/ageRatingDeclarations/{decl['id']}",{'data':{'type':'ageRatingDeclarations','id':decl['id'],'attributes':attrs}})
