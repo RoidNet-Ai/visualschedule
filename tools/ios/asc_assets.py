@@ -113,14 +113,8 @@ def apply_ipad(app,ver):
         sset,shots=ensure_set(loc['id'],'APP_IPAD_PRO_3GEN_129')
         if sset is None: ok=False; continue
         for f in files[cur:10]:
-            im=Image.open(f).convert('RGB')
-            canvas=Image.new('RGB',(2048,2732),(13,27,42))
-            scale=min(1500/im.width,2400/im.height)
-            im2=im.resize((int(im.width*scale),int(im.height*scale)))
-            canvas.paste(im2,((2048-im2.width)//2,(2732-im2.height)//2))
-            buf=io.BytesIO(); canvas.save(buf,format='PNG')
-            print(' IPAD_UPLOAD',locale,f,buf.tell())
-            ok=upload_shot(sset['id'],'ipad-'+os.path.basename(f),buf.getvalue()) and ok
+            print(' IPAD_UPLOAD',locale,f)
+            ok=upload_shot(sset['id'],os.path.basename(f),open(f,'rb').read()) and ok
     inspect(app,ver)
     return 0 if ok else 1
 def apply_footer(app,ver):
