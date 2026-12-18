@@ -33,10 +33,20 @@ void main() {
     await _loadFont('MaterialIcons', ['MaterialIcons-Regular.otf']);
   });
 
+  // Two devices, because the two stores ask for both and a tablet is not a
+  // big phone: the same widget tree is rendered at a tablet size, where the
+  // page widens and the grids take more columns, and those renders are the
+  // tablet store set. The phone set keeps its own golden folder.
+  const devices = [
+    (label: 'phone', size: Size(1320, 3000), ratio: 3.0, dir: 'goldens'),
+    (label: 'tablet', size: Size(2064, 2752), ratio: 2.0, dir: 'goldens-ipad'),
+  ];
+  for (final device in devices) {
   for (final locale in ['en', 'ar']) {
-    testWidgets('captures the app screens in $locale', (tester) async {
-      tester.view.physicalSize = const Size(1320, 3000);
-      tester.view.devicePixelRatio = 3.0;
+    testWidgets('captures the app screens in $locale on the ${device.label}',
+        (tester) async {
+      tester.view.physicalSize = device.size;
+      tester.view.devicePixelRatio = device.ratio;
       addTearDown(tester.view.reset);
 
       final library = await Library.load(_FileBundle());
@@ -60,8 +70,24 @@ void main() {
         ('cards', const Shell(tab: 3)),
         ('settings', const Shell(tab: 4)),
         ('detail', RoutinePage(id: library.routines.first.id)),
-        ('play', RoutinePlayer(id: library.routines.first.id)),
+        // Frame 5 sells bedtime, so the player it shows is a bedtime routine
+        // that opens on a bedtime step (turning the light off), not whatever
+        // routine happens to come first in the library.
+        // Frame 5 sells bedtime, so the player it shows is the bedtime routine,
+        // and it must be a free one: a locked routine renders the unlock
+        // screen, and a frame may not show a paywall it is not selling. The
+        // bedtime routine is second in the library, inside the free 30.
+        ('play', RoutinePlayer(id: 'bedtime')),
         ('play2', RoutinePlayer(id: 'r25')),
+        // A third player screen: the frames may not show Settings or the terms
+        // page (the developer name lives there), so the privacy frame shows a
+        // real routine instead.
+        ('play3', RoutinePlayer(id: 'r29')),
+        // A card search with results: a real screen state that carries no
+        // price, so a frame can show the library without baking in a number
+        // that is only right in one store and stale the next time a plan
+        // changes.
+        ('search', const Shell(tab: 3)),
         ('welcome', const Onboarding()),
         ('terms', const PolicyPage(terms: true)),
         ('pro', const _ProShot()),
@@ -113,6 +139,28 @@ void main() {
         );
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 50));
+        // The rewarded-unlock card sits at the top of the routines, first-then
+        // and cards screens. One frame may show it; the rest scroll past it so
+        // the content leads, rather than cropping it out of the picture.
+        //
+        // The scroll is aligned to a widget, not to a pixel count: a fixed drag
+        // left half a card at the top edge in one language and a whole one in
+        // the other, because the two languages wrap differently.
+        // The First card, not the Then card: the frame's headline is two cards
+        // to point at, so both have to be in the picture. Landing on Then
+        // scrolled First out of view and the frame argued with its own copy.
+        if (name == 'firstthen') {
+          await _alignTop(tester, find.byKey(const Key('pair-first')));
+        }
+        if (name == 'cards') {
+          await _alignTop(tester, find.byKey(const Key('card-groups-start')));
+        }
+        if (name == 'search') {
+          await tester.enterText(
+              find.byType(TextField).first, locale == 'en' ? 'teeth' : 'أسنان');
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 300));
+        }
         if (name == 'pro') {
           await tester.tap(find.text('Pro'));
           await tester.pump();
@@ -120,7 +168,7 @@ void main() {
         }
         await expectLater(
           find.byType(MaterialApp),
-          matchesGoldenFile('goldens/${name}_$locale.png'),
+          matchesGoldenFile('${device.dir}/${name}_$locale.png'),
         );
       }
 
@@ -130,6 +178,15 @@ void main() {
       await tester.pump(const Duration(seconds: 30));
     });
   }
+  }
+}
+
+/// Scrolls until [target] sits at the top of the list, so the frame opens on a
+/// whole element whatever the language does to the layout.
+Future<void> _alignTop(WidgetTester tester, Finder target) async {
+  await Scrollable.ensureVisible(tester.element(target), alignment: 0);
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 300));
 }
 
 class _ProShot extends ConsumerWidget {

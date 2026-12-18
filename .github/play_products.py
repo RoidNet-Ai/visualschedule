@@ -4,6 +4,11 @@ Prices US base weekly 1.99 monthly 3.99 yearly 19.99 yearly_discount 12.99 lifet
 regional prices via pricing:convertRegionPrices. Modes: inspect|apply.
 Never submits for review (product APIs are separate from edits)."""
 import json,sys
+# The product descriptions name this app's counted content. The counts come
+# from store/counts.json, which the app's own test writes, so a listing cannot
+# keep quoting a number the library no longer has.
+_counts=json.load(open('store/counts.json'))
+R,C=_counts['r'],_counts['c']
 from google.oauth2 import service_account
 from google.auth.transport.requests import AuthorizedSession
 pkg=sys.argv[1] if len(sys.argv)>1 else 'com.roidnet.visualschedule'
@@ -13,7 +18,7 @@ s=AuthorizedSession(c)
 B=f'https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{pkg}'
 TARGETS={'pro_weekly':1.99,'pro_monthly':3.99,'pro_yearly':19.99,'pro_yearly_discount':12.99,'pro_lifetime':49.99,'pro_lifetime_discount':29.99}
 PERIODS={'pro_weekly':'P1W','pro_monthly':'P1M','pro_yearly':'P1Y','pro_yearly_discount':'P1Y'}
-TITLES={'pro_weekly':('Pro Weekly','All 85 routines and 652 cards for 1 week'),'pro_monthly':('Pro Monthly','All 85 routines and 652 cards for 1 month'),'pro_yearly':('Pro Yearly','All 85 routines and 652 cards for 1 year'),'pro_yearly_discount':('Pro Yearly Discount','All 85 routines and 652 cards, 1 year offer'),'pro_lifetime':('Pro Lifetime','All 85 routines and 652 cards, pay once'),'pro_lifetime_discount':('Pro Lifetime Discount','All 85 routines and 652 cards, offer price')}
+TITLES={'pro_weekly':('Pro Weekly',f'All {R} routines and {C} cards for 1 week'),'pro_monthly':('Pro Monthly',f'All {R} routines and {C} cards for 1 month'),'pro_yearly':('Pro Yearly',f'All {R} routines and {C} cards for 1 year'),'pro_yearly_discount':('Pro Yearly Discount',f'All {R} routines and {C} cards, 1 year offer'),'pro_lifetime':('Pro Lifetime',f'All {R} routines and {C} cards, pay once'),'pro_lifetime_discount':('Pro Lifetime Discount',f'All {R} routines and {C} cards, offer price')}
 TITLES_AR={'pro_weekly':('Pro أسبوعي','كل الروتينات والبطاقات لأسبوع'),'pro_monthly':('Pro شهري','كل الروتينات والبطاقات لشهر'),'pro_yearly':('Pro سنوي','كل الروتينات والبطاقات لسنة'),'pro_yearly_discount':('Pro سنوي مخفّض','كل الروتينات والبطاقات، عرض سنة'),'pro_lifetime':('Pro مدى الحياة','كل الروتينات والبطاقات، دفعة واحدة'),'pro_lifetime_discount':('Pro مدى الحياة مخفّض','كل الروتينات والبطاقات، سعر العرض')}
 def money(v,cur='USD'):
     u=int(v); n=int(round((v-u)*1e9)); q={'currencyCode':cur,'units':str(u)}
@@ -56,7 +61,7 @@ for suf in ('pro_weekly','pro_monthly','pro_yearly','pro_yearly_discount'):
     if not any(x['regionCode']=='US' for x in regional):
         regional.append({'regionCode':'US','newSubscriberAvailability':True,'price':money(TARGETS[suf])})
     title,desc=TITLES[suf]
-    body={'productId':pid,'listings':[{'languageCode':'en-US','title':title,'description':desc,'benefits':['All 85 routines, 652 cards, no ads']},{'languageCode':'ar','title':TITLES_AR[suf][0],'description':TITLES_AR[suf][1],'benefits':['كل الروتينات والبطاقات وبلا إعلانات']}],'basePlans':[{'basePlanId':suf.replace('pro_','').replace('_','-'),'autoRenewingBasePlanType':{'billingPeriodDuration':PERIODS[suf],'gracePeriodDuration':'P3D','resubscribeState':'RESUBSCRIBE_STATE_ACTIVE'},'regionalConfigs':regional,'otherRegionsConfig':{'usdPrice':(other or {}).get('usdPrice',money(TARGETS[suf])),'eurPrice':(other or {}).get('eurPrice',money(round(TARGETS[suf]*0.92,2),'EUR')),'newSubscriberAvailability':True}}]}
+    body={'productId':pid,'listings':[{'languageCode':'en-US','title':title,'description':desc,'benefits':[f'All {R} routines, {C} cards, no ads']},{'languageCode':'ar','title':TITLES_AR[suf][0],'description':TITLES_AR[suf][1],'benefits':['كل الروتينات والبطاقات وبلا إعلانات']}],'basePlans':[{'basePlanId':suf.replace('pro_','').replace('_','-'),'autoRenewingBasePlanType':{'billingPeriodDuration':PERIODS[suf],'gracePeriodDuration':'P3D','resubscribeState':'RESUBSCRIBE_STATE_ACTIVE'},'regionalConfigs':regional,'otherRegionsConfig':{'usdPrice':(other or {}).get('usdPrice',money(TARGETS[suf])),'eurPrice':(other or {}).get('eurPrice',money(round(TARGETS[suf]*0.92,2),'EUR')),'newSubscriberAvailability':True}}]}
     r=s.post(B+'/subscriptions',params={'productId':pid,'regionsVersion.version':'2026/01'},json=body)
     print('CREATE_SUB',pid,r.status_code,r.text[:1000]); ok=ok and r.ok
     if r.ok:

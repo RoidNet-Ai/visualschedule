@@ -31,3 +31,13 @@ python3 tools/l10n_content_gate.py
 
 Source and store metadata only. Nothing uploaded, nothing submitted, no CI run.
 AdMob ids are not created yet, so ads stay off until that record exists.
+
+`test/glyph_coverage_test.dart` is part of `flutter test`: it reads the `cmap`
+table of every font the theme draws with and fails on any character in a shipped
+string, card title, routine name, store line or code literal that no font can
+draw, so a missing glyph cannot ship as an empty box.
+
+`store/make_art.py` draws every size through the shared store-sheet kit;
+`store/make_tablet_art.py` then redraws the iPad set from this app's tablet
+renders (`test/goldens-ipad`, written by `test/capture_test.dart`), because a
+tablet shopper should see the tablet layout.

@@ -3,9 +3,11 @@
 Modes: inspect | apply-iphone | apply-ipad | apply-footer | apply-metadata | apply-all
 inspect: screenshot sets per locale (read-only).
 apply-iphone: upload 10 designed iPhone screenshots per locale (en/ar).
-apply-ipad: if APP_IPAD_PRO_3GEN_129 set missing/short per locale, generate
-  2048x2732 framed images from the locale designed iPhone set (en/ar),
-  upload 10. TARGETED_DEVICE_FAMILY is 1,2 so iPad set required.
+apply-ipad: if APP_IPAD_PRO_3GEN_129 set missing/short per locale, upload the
+  ten designed tablet images from fastlane/screenshots/<locale>/ipad13/
+  (2064x2752, drawn from the app rendered at tablet size). Nothing is generated
+  here: the art is the app's own tablet screens. TARGETED_DEVICE_FAMILY is 1,2
+  so the iPad set is required.
 apply-metadata: version/appInfo localizations, copyright, MANUAL release.
 apply-footer: append labeled Terms of Use (EULA)+Privacy footer to every
   version localization description missing it (EULA rejection lesson).

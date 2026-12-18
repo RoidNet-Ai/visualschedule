@@ -229,7 +229,7 @@ class FocusPage extends StatelessWidget {
         top: false,
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: AppConfig.pageWidth),
+            constraints: BoxConstraints(maxWidth: AppConfig.pageWidthFor(context)),
             child: Column(
               children: [
                 // The content takes the height it needs and no more, so a

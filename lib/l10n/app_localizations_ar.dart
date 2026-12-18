@@ -291,7 +291,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get proBody =>
-      'كل الجداول الـ85 وكل البطاقات الـ652 وكل أزواج أولاً-ثم الـ133 وقائمة للطباعة.';
+      'كل الجداول الـ85 وكل البطاقات الـ652 وكل أزواج أولاً-ثم الـ133 وبلا إعلانات.';
 
   @override
   String get proActive => 'برو مفعّل';
@@ -436,13 +436,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get unitRooms => 'كلمة';
-
-  @override
-  String get printable => 'قائمة للطباعة';
-
-  @override
-  String get printableBody =>
-      'قائمة بسيطة بخطوات اليوم للطباعة أو الإرسال إلى الجدة.';
 
   @override
   String get shareList => 'شارك القائمة';

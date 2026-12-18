@@ -9,6 +9,15 @@ abstract final class AppConfig {
   static const developerName = 'RoidNet';
   static const seed = Color(0xFF0E6F63);
   static const pageWidth = 590.0;
+  /// A tablet is not a big phone: past this width the page takes a wider
+  /// column and the grids take more columns, instead of one narrow phone
+  /// column floating in the middle of the screen.
+  static const wideBreakpoint = 700.0;
+  static const pageWidthWide = 1000.0;
+  static double pageWidthFor(BuildContext context) =>
+      MediaQuery.sizeOf(context).width >= wideBreakpoint
+      ? pageWidthWide
+      : pageWidth;
   static const pagePadding = 22.0;
   static const localeKey = 'app.locale';
   static const appearanceKey = 'app.appearance';
