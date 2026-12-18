@@ -14,8 +14,8 @@ WEEKLY_ID = BUNDLE + '.pro_weekly'
 MONTHLY_ID = BUNDLE + '.pro_monthly'
 YEARLY_ID = BUNDLE + '.pro_yearly'
 LIFETIME_ID = BUNDLE + '.pro_lifetime'
-YEARLY_DISCOUNT_ID = BUNDLE + '.pro_yearly_discount'
-LIFETIME_DISCOUNT_ID = BUNDLE + '.pro_lifetime_discount'
+YEARLY_DISCOUNT_ID = BUNDLE + '.offer.pro_yearly_discount'  # plain id already used (409 duplicate, deleted product); offer segment keeps .pro_yearly_discount suffix for code/RC matching
+LIFETIME_DISCOUNT_ID = BUNDLE + '.offer.pro_lifetime_discount'
 SUB_PERIODS = {WEEKLY_ID: 'ONE_WEEK', MONTHLY_ID: 'ONE_MONTH', YEARLY_ID: 'ONE_YEAR', YEARLY_DISCOUNT_ID: 'ONE_YEAR'}
 # Pricing decision 2026-12-15 (competitor study): US base, Apple equalizes.
 TARGET_USD = {WEEKLY_ID: 1.99, MONTHLY_ID: 3.99, YEARLY_ID: 19.99, YEARLY_DISCOUNT_ID: 12.99, LIFETIME_ID: 49.99, LIFETIME_DISCOUNT_ID: 29.99}
