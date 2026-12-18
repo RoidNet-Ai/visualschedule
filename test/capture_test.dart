@@ -93,6 +93,9 @@ void main() {
         // that is only right in one store and stale the next time a plan
         // changes.
         ('search', const Shell(tab: 3)),
+        // The same screen with no query, so the filtered list can be compared
+        // against the browse list instead of being taken on trust.
+        ('searchclear', const Shell(tab: 3)),
         ('welcome', const Onboarding()),
         ('terms', const PolicyPage(terms: true)),
         ('pro', const _ProShot()),

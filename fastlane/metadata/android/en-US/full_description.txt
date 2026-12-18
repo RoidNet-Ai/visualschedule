@@ -24,8 +24,8 @@ Hold the phone up and show one big card at a time, with the step count and clear
 English and Arabic, fully
 The whole app works in English and in Arabic with a full right-to-left layout. Every card is written in both languages, so the same board works for both parents, and for grandparents too.
 
-Works offline
-Routines and boards are saved on your phone. No internet is needed at home, at school or on a trip.
+Your routines work offline
+Routines and boards are saved on your phone and open with no connection, at home, at school or on a trip. Ads and purchases do need one.
 
 FREE AND PRO
 
