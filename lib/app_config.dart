@@ -13,6 +13,7 @@ abstract final class AppConfig {
   static const localeKey = 'app.locale';
   static const appearanceKey = 'app.appearance';
   static const contactEmail = 'info@roidnet.com';
+  static Uri get supportEmailUri => Uri(scheme: 'mailto', path: contactEmail);
   // The owner's Syrian WhatsApp number. Never shown as text in the app.
   static const whatsappNumber = '+963933025098';
   static const appStoreId = '6848825482';
