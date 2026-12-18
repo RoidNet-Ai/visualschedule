@@ -187,9 +187,13 @@ tap_exact '^اليوم(\n|$)|^Today(\n|$)' 4 || fail=1
 if has_node 'اختر جدولاً|Choose a routine'; then
   tap_exact '^اختر جدولاً$|^Choose a routine$' 4 || true
   sleep 2; shot 11-choose-routine
-  adb shell input tap 540 900; sleep 4
-  shot 12-routine-open
+  # Routines list may still be scrolled to the locked area; go to the top
+  # and open the first free routine by name, never a locked one.
+  for i in 1 2 3 4 5; do adb shell input swipe 540 700 540 1900 300; sleep 1; done
+  tap_exact 'الصباح خطوة بخطوة|Morning, step by step' 4 || fail=1
+  shot 12-routine-open; save_dump 12-routine
   back 3
+  tap_exact '^اليوم(\n|$)|^Today(\n|$)' 4 || fail=1
 fi
 sleep 2; shot 13-today-board; save_dump 13-today-board; assert_no_eastern today-board
 for i in 1 2 3 4; do adb shell input swipe 540 1900 540 600 300; sleep 1; done
@@ -197,7 +201,7 @@ wait_log 'AdsInit: native loaded' 90 || echo "native not loaded yet (no-fill?)"
 shot 14-today-native-ad; save_dump 14-native
 if has_node '^إعلان$|^Ad$'; then echo "native ad label visible"; else echo "native label not in dump (ad may be below fold)"; fi
 # Settings via app-bar gear (content-desc الإعدادات/Settings).
-tap_exact 'الإعدادات|Settings' 4 || fail=1
+tap_exact 'الإعدادات|Settings' 4 || { echo 'gear by coordinates'; adb shell input tap 70 200; sleep 4; }
 wait_node 'المظهر|Appearance|اللغة|Language' 30 || { echo "SETTINGS NOT REACHED"; fail=1; }
 shot 15-settings; save_dump 15-settings
 assert_no_eastern settings; assert_no_phone settings
