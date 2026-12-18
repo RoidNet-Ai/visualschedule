@@ -217,6 +217,6 @@
   "readyPairs": "أزواج جاهزة",
   "freeOfTotal": "{free} من {total} مجانًا",
   "@freeOfTotal": {"placeholders": {"free": {"type": "String"}, "total": {"type": "String"}}},
-  "matchesCount": "{count} مطابقة",
-  "@matchesCount": {"placeholders": {"count": {"type": "String"}}}
+  "matchesCount": "{count, plural, =0{لا مطابقة} =1{مطابقة واحدة} =2{مطابقتان} few{{count} مطابقات} many{{count} مطابقة} other{{count} مطابقة}}",
+  "@matchesCount": {"placeholders": {"count": {"type": "int"}}}
 }

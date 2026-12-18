@@ -1022,8 +1022,8 @@ abstract class AppLocalizations {
   /// No description provided for @matchesCount.
   ///
   /// In en, this message translates to:
-  /// **'{count} matching'**
-  String matchesCount(String count);
+  /// **'{count, plural, =0{no match} =1{1 matching} other{{count} matching}}'**
+  String matchesCount(int count);
 }
 
 class _AppLocalizationsDelegate

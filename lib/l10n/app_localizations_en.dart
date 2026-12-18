@@ -510,7 +510,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String matchesCount(String count) {
-    return '$count matching';
+  String matchesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count matching',
+      one: '1 matching',
+      zero: 'no match',
+    );
+    return '$_temp0';
   }
 }

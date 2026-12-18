@@ -1815,7 +1815,7 @@ class _CardsTabState extends ConsumerState<CardsTab> {
                           '${widget.library.freeCardsByCategory[cat] ?? 0}',
                           '${widget.library.inCategory(cat).length}',
                         )
-                      : l.matchesCount('${shownByCategory[cat] ?? 0}'),
+                      : l.matchesCount(shownByCategory[cat] ?? 0),
                   style: theme.textTheme.bodySmall!.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
