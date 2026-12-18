@@ -7,25 +7,25 @@ import 'package:flutter_test/flutter_test.dart';
 /// Every character the app can draw has to exist in one of the fonts it ships.
 ///
 /// A missing glyph is not a typo a reader can spot in review: it draws an empty
-/// box (`.notdef`) and looks, in a screenshot, like a design choice. This test
-/// found one the hard way, a U+2190 arrow used to join two cards in the saved
-/// first-then pairs, which neither shipped family carries. So the check is now
-/// mechanical: parse the `cmap` table of every font in `pubspec.yaml`, collect
-/// every string the app ships (localizations, card and routine content, store
-/// listing text, art copy) plus every non-ASCII character in the code itself,
-/// and fail on anything no font can draw.
+/// box (`.notdef`) and, in a screenshot, looks like a design choice. This guard
+/// exists because one shipped: a U+2190 arrow used to join two cards in a saved
+/// first-then pair, which neither font family carried.
 ///
-/// It reads the font files directly rather than rendering them, so it needs no
-/// engine, no golden image and no platform, and it names the file and the code
-/// point that are missing.
+/// The check is mechanical. Parse the `cmap` table of every font the theme
+/// draws with, collect every string the app ships, and fail on any character no
+/// font can draw, naming the file and the code point.
+///
+/// Copy this file into an app's `test/` directory. It has no app-specific
+/// paths: it discovers the fonts from `pubspec.yaml`, the families from the
+/// theme in `lib/`, the strings from the ARB files, the bundled JSON, the store
+/// listing text and the code itself.
 void main() {
   final fonts = _declaredFonts();
   final families = _themeFamilies(fonts);
   // A character is drawable only when one whole family carries it in every
   // weight, because that is how Flutter resolves it: it picks the weight file
   // first and only then falls back to the next family. A glyph that lives in
-  // one weight of one family the theme never names (Baloo is declared but not
-  // used) draws nothing.
+  // one weight of one declared-but-unused family draws nothing.
   final perFamily = <String, Map<String, Set<int>>>{
     for (final family in families)
       family: {
@@ -39,11 +39,12 @@ void main() {
 
   test('the cmap parser finds real glyphs', () {
     // A parser that silently returned nothing would pass every check below, so
-    // it is held to three characters the fonts certainly carry, and one no text
+    // it is held to characters the fonts certainly carry, and to one no text
     // font carries.
     expect(fonts, isNotEmpty, reason: 'no fonts declared in pubspec.yaml');
-    expect(families, containsAll(['Almarai', 'NotoLatin']),
-        reason: 'the theme names families the test does not know about');
+    expect(families, isNotEmpty,
+        reason: 'no font family found in the theme: the guard reads '
+            'fontFamily and fontFamilyFallback from lib/');
     for (final family in perFamily.keys) {
       expect(_wholeFamily(perFamily[family]!), contains(0x41),
           reason: '$family cannot draw "A" in every weight');
@@ -70,30 +71,31 @@ void main() {
       }
     }
 
-    for (final locale in ['en', 'ar']) {
-      final path = 'lib/l10n/app_$locale.arb';
-      final map = jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
-      map.forEach((key, value) {
-        if (key.startsWith('@') || value is! String) return;
-        check('$path: $key', value);
-      });
+    // Localizations: every ARB the app ships, every locale.
+    final l10n = Directory('lib/l10n');
+    if (l10n.existsSync()) {
+      for (final file in l10n
+          .listSync(recursive: true)
+          .whereType<File>()
+          .where((f) => f.path.endsWith('.arb'))) {
+        final map = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+        map.forEach((key, value) {
+          if (key.startsWith('@') || value is! String) return;
+          check('${file.path}: $key', value);
+        });
+      }
     }
 
-    final cards = jsonDecode(File('assets/cards.json').readAsStringSync())
-        as Map<String, dynamic>;
-    for (final card in (cards['cards'] as List)) {
-      final row = card as Map<String, dynamic>;
-      check('assets/cards.json ${row['id']} en', row['en'] as String);
-      check('assets/cards.json ${row['id']} ar', row['ar'] as String);
-    }
-
-    final routines = jsonDecode(File('assets/routines.json').readAsStringSync())
-        as Map<String, dynamic>;
-    for (final routine in (routines['routines'] as List)) {
-      final row = routine as Map<String, dynamic>;
-      for (final field in ['en', 'ar', 'noteEn', 'noteAr']) {
-        final value = row[field];
-        if (value is String) check('assets/routines.json ${row['id']} $field', value);
+    // Bundled content: every string value in every JSON under assets/, whatever
+    // the app calls its cards, questions, routines or lessons.
+    final assets = Directory('assets');
+    if (assets.existsSync()) {
+      for (final file in assets
+          .listSync(recursive: true)
+          .whereType<File>()
+          .where((f) => f.path.endsWith('.json'))) {
+        final data = jsonDecode(file.readAsStringSync());
+        _walkStrings(data, (path, text) => check('${file.path}$path', text));
       }
     }
 
@@ -107,7 +109,7 @@ void main() {
       }
     }
 
-    // Art copy: the strings the store sheet draws, which are the same fonts.
+    // Store art copy, where the app draws its own screenshots and banners.
     for (final path in ['store/sheet_config.py', 'store/listing.md']) {
       final file = File(path);
       if (!file.existsSync()) continue;
@@ -117,8 +119,8 @@ void main() {
       }
     }
 
-    // Code: any non-ASCII character outside a comment is drawn somewhere, and
-    // a separator chosen in code is exactly how the arrow got in.
+    // Code: any non-ASCII character outside a comment is drawn somewhere, and a
+    // separator chosen in code is exactly how the arrow got in.
     for (final file in Directory('lib')
         .listSync(recursive: true)
         .whereType<File>()
@@ -135,8 +137,6 @@ void main() {
   });
 }
 
-
-
 String _codePoints(Set<int> runes) {
   final sorted = runes.toList()..sort();
   return sorted
@@ -144,39 +144,19 @@ String _codePoints(Set<int> runes) {
       .join(' ');
 }
 
-/// The characters every weight of a family carries.
-Set<int> _wholeFamily(Map<String, Set<int>> files) {
-  Set<int>? common;
-  for (final set in files.values) {
-    common = common == null ? {...set} : common.intersection(set);
-  }
-  return common ?? <int>{};
-}
-
-/// The families the app's theme actually draws with: `fontFamily` plus
-/// `fontFamilyFallback` in lib/ui_shared.dart. Declared-but-unused families
-/// (Baloo) are not part of the fallback chain, so their glyphs do not save a
-/// character from .notdef.
-List<String> _themeFamilies(Map<String, List<String>> fonts) {
-  final source = File('lib/ui_shared.dart').readAsStringSync();
-  final names = <String>{};
-  for (final match in RegExp(r"fontFamily(?:Fallback)?:\s*[^;\n]*")
-      .allMatches(source)) {
-    for (final quoted in RegExp(r"'([A-Za-z0-9_]+)'").allMatches(match.group(0)!)) {
-      names.add(quoted.group(1)!);
+/// Every string value in a decoded JSON document, with a path for the report.
+void _walkStrings(Object? node, void Function(String path, String text) visit,
+    [String path = '']) {
+  if (node is String) {
+    visit(path, node);
+  } else if (node is List) {
+    for (var i = 0; i < node.length; i++) {
+      _walkStrings(node[i], visit, '$path[$i]');
     }
+  } else if (node is Map) {
+    node.forEach((key, value) => _walkStrings(value, visit, '$path.$key'));
   }
-  return names.where(fonts.containsKey).toList()..sort();
 }
-
-/// Emoji and pictographs: drawn by the store's UI in store text, never by the
-/// app's own fonts.
-bool _isPictograph(int rune) =>
-    (rune >= 0x1F000 && rune <= 0x1FAFF) ||
-    (rune >= 0x2600 && rune <= 0x27BF) ||
-    (rune >= 0x2B00 && rune <= 0x2BFF) ||
-    rune == 0xFE0F ||
-    rune == 0x200D;
 
 /// The text families in pubspec.yaml, with their files. Icons come from the
 /// Material font and are addressed by icon name, not by character, so they are
@@ -209,6 +189,46 @@ String _codeWithoutComments(String source) {
           : line.substring(0, line.indexOf('//')))
       .join('\n');
 }
+
+/// The families the app's theme actually draws with: `fontFamily` plus
+/// `fontFamilyFallback`, wherever they are written under lib/. Families declared
+/// in pubspec but never named by the theme are not part of the fallback chain,
+/// so their glyphs do not save a character from .notdef.
+List<String> _themeFamilies(Map<String, List<String>> fonts) {
+  final names = <String>{};
+  for (final file in Directory('lib')
+      .listSync(recursive: true)
+      .whereType<File>()
+      .where((f) => f.path.endsWith('.dart'))) {
+    final source = _codeWithoutComments(file.readAsStringSync());
+    for (final match
+        in RegExp(r"fontFamily(?:Fallback)?:\s*[^;\n]*").allMatches(source)) {
+      for (final quoted
+          in RegExp(r"'([A-Za-z0-9_]+)'").allMatches(match.group(0)!)) {
+        names.add(quoted.group(1)!);
+      }
+    }
+  }
+  return names.where(fonts.containsKey).toList()..sort();
+}
+
+/// The characters every weight of a family carries.
+Set<int> _wholeFamily(Map<String, Set<int>> files) {
+  Set<int>? common;
+  for (final set in files.values) {
+    common = common == null ? {...set} : common.intersection(set);
+  }
+  return common ?? <int>{};
+}
+
+/// Emoji and pictographs: drawn by the store's UI in store text, never by the
+/// app's own fonts.
+bool _isPictograph(int rune) =>
+    (rune >= 0x1F000 && rune <= 0x1FAFF) ||
+    (rune >= 0x2600 && rune <= 0x27BF) ||
+    (rune >= 0x2B00 && rune <= 0x2BFF) ||
+    rune == 0xFE0F ||
+    rune == 0x200D;
 
 /// The code points a font maps to a real glyph, from its `cmap` table.
 Set<int> _readCoverage(String path) {
