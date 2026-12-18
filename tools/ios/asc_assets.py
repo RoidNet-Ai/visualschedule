@@ -153,6 +153,10 @@ def apply_metadata(app,ver):
             bool_fields=['gambling','unrestrictedWebAccess','advertising','datingAndRelationships','messagingAndChat','parentalControls','healthOrWellnessTopics','lootBox','ageAssurance','sharedLocation','socialMedia','socialMediaAgeRestricted','userGeneratedContent']
             attrs={k:'NONE' for k in enum_fields if k in present}
             attrs.update({k:False for k in bool_fields if k in present})
+            # The free version shows ads and a parent gate protects
+            # purchases/external links: declare both truthfully.
+            for k in ('advertising','parentalControls'):
+                if k in present: attrs[k]=True
             st,d=call('PATCH',f"/v1/ageRatingDeclarations/{decl['id']}",{'data':{'type':'ageRatingDeclarations','id':decl['id'],'attributes':attrs}})
             print('AGE_RATING_CLEAN',st,attrs); ok=ok and st<300
             st,d=call('GET',f"/v1/appInfos/{iid}/ageRatingDeclaration")
