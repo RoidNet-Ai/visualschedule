@@ -29,10 +29,7 @@ APPROVED_AR = (
     "السلام عليكم، أنا قادم من تطبيق ($appName) "
     "وأرغب في الاستفسار عن خدمات تطوير التطبيقات مخصصة."
 )
-APPROVED_EN = (
-    "Hello, I am coming from ($appName) app and I want to inquire "
-    "about custom app development services."
-)
+APPROVED_EN = "Hello, I need help with the ($appName) app."
 
 failures = []
 
