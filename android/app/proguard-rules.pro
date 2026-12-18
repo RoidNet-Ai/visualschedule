@@ -1,6 +1,7 @@
 # Flutter embedding and plugins provide their own consumer rules.
-# Keep reflection-instantiated classes R8 must not strip (the
-# securityplusprep crash: WorkManager WorkDatabase_Impl was removed).
+# Keep reflection-instantiated classes R8 must not strip: Room's generated
+# WorkDatabase_Impl is loaded by name rather than referenced, so a release
+# build that strips it crashes the first time something touches WorkManager.
 -keep class androidx.work.** { *; }
 -keep class androidx.room.** { *; }
 -keep class * extends androidx.room.RoomDatabase { *; }
