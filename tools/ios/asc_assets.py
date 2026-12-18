@@ -100,9 +100,8 @@ def apply_iphone(app,ver):
 
 def apply_ipad(app,ver):
     from PIL import Image
-    src={'en-US':sorted(glob.glob('fastlane/screenshots/en-US/designed/*.png')),
-         'ar-SA':sorted(glob.glob('fastlane/screenshots/ar-SA/designed/*.png'))}
-    # designed dirs also contain header/search; keep numbered only
+    src={'en-US':sorted(glob.glob('fastlane/screenshots/en-US/ipad13/*.png')),
+         'ar-SA':sorted(glob.glob('fastlane/screenshots/ar-SA/ipad13/*.png'))}
     for k in src: src[k]=[f for f in src[k] if os.path.basename(f)[0].isdigit()][:10]
     ok=True
     for locale,loc in sorted(locs(ver).items()):
@@ -114,14 +113,8 @@ def apply_ipad(app,ver):
         sset,shots=ensure_set(loc['id'],'APP_IPAD_PRO_3GEN_129')
         if sset is None: ok=False; continue
         for f in files[cur:10]:
-            im=Image.open(f).convert('RGB')
-            canvas=Image.new('RGB',(2048,2732),(13,27,42))
-            scale=min(1500/im.width,2400/im.height)
-            im2=im.resize((int(im.width*scale),int(im.height*scale)))
-            canvas.paste(im2,((2048-im2.width)//2,(2732-im2.height)//2))
-            buf=io.BytesIO(); canvas.save(buf,format='PNG')
-            print(' IPAD_UPLOAD',locale,f,buf.tell())
-            ok=upload_shot(sset['id'],'ipad-'+os.path.basename(f),buf.getvalue()) and ok
+            print(' IPAD_UPLOAD',locale,f)
+            ok=upload_shot(sset['id'],os.path.basename(f),open(f,'rb').read()) and ok
     inspect(app,ver)
     return 0 if ok else 1
 def apply_footer(app,ver):
