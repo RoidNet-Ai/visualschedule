@@ -1,6 +1,10 @@
 name: Play images (per-locale)
 on:
   workflow_dispatch:
+    inputs:
+      screenshots_only:
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
