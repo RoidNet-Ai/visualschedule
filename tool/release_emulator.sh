@@ -274,7 +274,7 @@ if adb logcat -d 2>/dev/null | grep -q 'AdsInit: interstitial shown'; then
 else echo "interstitial not shown (no-fill/cap)"; fi
 ensure_app
 # Rewarded entry: parent gate sum, confirm, ad shows.
-tap_exact '^الجداول(\n|$)|^Routines(\n|$)' 4 || true
+tap_exact '^الجداول(\n|$)|^Routines(\n|$)' 4 || { adb shell input tap 675 2253; sleep 4; }
 for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
   if has_node 'شاهد إعلاناً لفتح 24 ساعة|Watch an ad to open 24 hours'; then break; fi
   adb shell input swipe 540 700 540 1900 300; sleep 1

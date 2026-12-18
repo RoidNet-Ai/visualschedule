@@ -1004,11 +1004,9 @@ class RoutinesTab extends ConsumerWidget {
           ),
           // Native ad inside the routines list, early enough to be seen
           // while scrolling the free routines: labelled, removed for Pro.
-          if (index == 2)
-            const Padding(
-              padding: EdgeInsets.only(bottom: 10),
-              child: NativeAdCard(),
-            ),
+          // No padding wrapper: a collapsed (no-fill) native must leave
+          // zero space, not a 10px gap in the list.
+          if (index == 2) const NativeAdCard(),
         ],
         if (!open)
           Card(
