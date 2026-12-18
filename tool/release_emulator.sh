@@ -200,7 +200,12 @@ if has_node 'اختر جدولاً|Choose a routine'; then
   sleep 2; shot 11-choose-routine
   # Routines list may still be scrolled to the locked area; go to the top
   # and open the first free routine by name, never a locked one.
-  for i in 1 2 3 4 5; do adb shell input swipe 540 700 540 1900 300; sleep 1; done
+  # Scroll to the very top (native card makes the list taller): keep
+  # swiping down until the first free routine title is on screen.
+  for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
+    if has_node 'الصباح خطوة بخطوة|Morning, step by step'; then break; fi
+    adb shell input swipe 540 700 540 1900 300; sleep 1
+  done
   tap_exact 'الصباح خطوة بخطوة|Morning, step by step' 4 || fail=1
   shot 12-routine-open; save_dump 12-routine
   back 3; ensure_app
