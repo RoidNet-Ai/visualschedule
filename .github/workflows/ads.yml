@@ -83,6 +83,7 @@ jobs:
             echo "the ads SDK reported ready"
             adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
             adb exec-out cat /sdcard/ui.xml > /tmp/ui.xml 2>/dev/null || true
+            python3 -c "import xml.etree.ElementTree as ET; print('UI_TEXTS', [(n.get('text'),n.get('bounds')) for n in ET.parse('/tmp/ui.xml').getroot().iter('node') if (n.get('text') or '').strip()])" || true
             python3 -c "import re,subprocess,xml.etree.ElementTree as ET; root=ET.parse('/tmp/ui.xml').getroot(); [subprocess.run(['adb','shell','input','tap',str((int(m.group(1))+int(m.group(3)))//2),str((int(m.group(2))+int(m.group(4)))//2)]) for n in root.iter('node') for m in [re.match(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]',n.get('bounds') or '')] if m and (n.get('text') or '').strip() in ('ابدأ','Start','ليس الآن','Not now')]" || true
             sleep 5
             timeout 150 sh -c 'while ! adb logcat -d | grep -q "AdsInit: banner loaded"; do sleep 3; done' || { echo "::error::no creative was drawn: the banner never loaded"; adb logcat -d | grep -i AdsInit | tail -20; exit 1; }
