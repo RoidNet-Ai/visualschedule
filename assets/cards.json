@@ -1638,7 +1638,7 @@
    "cat": "outings",
    "icon": "park",
    "en": "Go to the park",
-   "ar": "أذهب إلى احتىيقة"
+   "ar": "أذهب إلى الحديقة"
   },
   {
    "id": "c234",
@@ -3990,7 +3990,7 @@
    "cat": "bedtime",
    "icon": "sun",
    "en": "Turn the big light off",
-   "ar": "أطفئ الضو الكبير"
+   "ar": "أطفئ الضوء الكبير"
   },
   {
    "id": "c612",

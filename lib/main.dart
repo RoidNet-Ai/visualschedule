@@ -1422,7 +1422,10 @@ class _SavedBoardLabel extends StatelessWidget {
         children: [
           TextSpan(text: first ?? ''),
           TextSpan(
-            text: '  ←  ',
+            // A middot, not an arrow: the arrow glyph (U+2190) is in neither
+            // shipped font, so it drew an empty box between the two cards, and
+            // a directionless separator is right for both languages anyway.
+            text: '  ·  ',
             style: style.copyWith(color: Theme.of(context).colorScheme.primary),
           ),
           TextSpan(text: then ?? ''),
