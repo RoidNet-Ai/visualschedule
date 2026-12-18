@@ -99,7 +99,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String welcomeBody(int routines, int cards) {
-    return 'Picture routines for mornings, bedtime, school and outings. $routines ready routines, $cards picture cards, and a first-then board for the hard moments.';
+    return 'Picture routines for mornings, bedtime, school and outings. $routines ready routines, $cards picture cards, and first-then pairs for the hard moments. Free: 30 routines, 228 cards, 47 pairs and today\'s board.';
   }
 
   @override
@@ -162,7 +162,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get routinesIntro =>
-      'Ready routines you can use tonight, and the cards inside each one.';
+      'Ready routines you can use tonight. 30 of 85 are free.';
 
   @override
   String get useRoutine => 'Use this routine';
@@ -180,7 +180,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get firstThenIntro =>
-      'Two cards, big enough to point at. The hard thing first, the good thing after.';
+      'Two cards, big enough to point at. The hard thing first, the good thing after. 47 of 133 ready pairs are free.';
 
   @override
   String get firstCard => 'First';
@@ -202,7 +202,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String cardsIntro(int cards, int groups) {
-    return '$cards cards in $groups groups. Star the ones you use and they come first.';
+    return '$cards cards in $groups groups. 228 cards are free, some in every group. Star the ones you use and they come first.';
   }
 
   @override
@@ -293,7 +293,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get proBody =>
-      'All routines, all cards, unlimited first-then boards and the printable list.';
+      'All 85 routines, all 652 cards, all 133 first-then pairs and the printable list.';
 
   @override
   String get proActive => 'Pro is active';
@@ -361,7 +361,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String lockedBody(String n) {
-    return '$n more routines, all the cards and unlimited boards.';
+    return '$n more routines, all 652 cards and all 133 first-then pairs.';
   }
 
   @override
@@ -394,7 +394,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get proLockedNote =>
-      'Your plan stays free: 4 routines, 60 cards and today\'s board.';
+      'Your plan stays free: 30 routines, 228 cards, 47 first-then pairs and today\'s board.';
 
   @override
   String get adLabel => 'Ad';
@@ -491,4 +491,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get termsBody =>
       'This app is a picture routine tool for parents and carers. It is not a medical device and it does not diagnose anything. Visual schedules are a common support for children who do better when they can see what happens next; they are not a treatment, and they do not replace advice from a professional who knows your child.\n\nThe cards are suggestions. You stay responsible for supervising your child and for choosing steps that suit them.\n\nPro is sold through Google Play or the App Store. Subscriptions renew automatically until cancelled, and you can cancel in your store account. Prices are shown by the store before you pay.';
+
+  @override
+  String get readyPairs => 'Ready pairs';
+
+  @override
+  String freeOfTotal(String free, String total) {
+    return '$free of $total free';
+  }
 }

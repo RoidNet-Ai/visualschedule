@@ -14,10 +14,13 @@ abstract final class IAPConfig {
   static const productId = 'pro_yearly_discount';
   static const entitlementId = 'pro';
 
-  /// Free tier: 4 ready routines, 60 picture cards, today's board and one
-  /// first-then board. Pro opens all 85 routines, all 652 cards, unlimited
-  /// first-then boards and the printable list.
-  static const int freeRoutines = 4;
-  static const int freeCards = 60;
-  static const int freeFirstThen = 1;
+  /// Free tier (Muhammad, 2026-12-18): 35% of every section, rounded to the
+  /// nearest whole item per section - 30 of 85 routines, 228 of 652 cards
+  /// (35% inside each of the 14 card groups, see Library.freeCardsByCategory),
+  /// 47 of 133 first-then pairs, plus the today board. The other 65% stays
+  /// locked until Pro or a rewarded unlock. Library computes these from the
+  /// shipped content; test/free_tier_test.dart holds the two in step.
+  static const int freeRoutines = 30;
+  static const int freeCards = 228;
+  static const int freeFirstThen = 47;
 }

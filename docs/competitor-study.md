@@ -44,8 +44,7 @@ stale. Our counted content: 85 ready routines, 652 picture cards in 14 groups,
   Our fix: full Arabic UI with RTL layout, all 652 cards labelled in Arabic and
   English, Arabic store listing, Latin digits (0-9) in both languages.
 - Paywall before value: one-time rivals charge $14.99-$24.99 before any trial.
-  Our fix: free forever (4 routines, 60 cards, today board, 1 first-then
-  board), and one rewarded ad opens the full library for 24 hours.
+  Our fix: free forever (30 of 85 routines, 228 of 652 cards, 47 of 133 first-then pairs, today board), and one rewarded ad opens the full library for 24 hours.
 
 ## How we win, in one line each
 

@@ -36,7 +36,7 @@
     }
   },
   "welcomeTitle": "A day your child can see",
-  "welcomeBody": "Picture routines for mornings, bedtime, school and outings. {routines} ready routines, {cards} picture cards, and a first-then board for the hard moments.",
+  "welcomeBody": "Picture routines for mornings, bedtime, school and outings. {routines} ready routines, {cards} picture cards, and first-then pairs for the hard moments. Free: 30 routines, 228 cards, 47 pairs and today's board.",
   "@welcomeBody": {"placeholders": {"routines": {"type": "int"}, "cards": {"type": "int"}}},
   "childNameLabel": "Your child's name",
   "childNameHint": "For example: Adam",
@@ -79,7 +79,7 @@
     }
   },
   "routinesTitle": "Routines",
-  "routinesIntro": "Ready routines you can use tonight, and the cards inside each one.",
+  "routinesIntro": "Ready routines you can use tonight. 30 of 85 are free.",
   "useRoutine": "Use this routine",
   "routineInUse": "Today's routine",
   "stepsCount": "{n} steps",
@@ -91,14 +91,14 @@
     }
   },
   "firstThenTitle": "First, then",
-  "firstThenIntro": "Two cards, big enough to point at. The hard thing first, the good thing after.",
+  "firstThenIntro": "Two cards, big enough to point at. The hard thing first, the good thing after. 47 of 133 ready pairs are free.",
   "firstCard": "First",
   "thenCard": "Then",
   "pickFirst": "Pick the first card",
   "pickThen": "Pick the then card",
   "clearBoard": "Clear",
   "cardsTitle": "Picture cards",
-  "cardsIntro": "{cards} cards in {groups} groups. Star the ones you use and they come first.",
+  "cardsIntro": "{cards} cards in {groups} groups. 228 cards are free, some in every group. Star the ones you use and they come first.",
   "@cardsIntro": {"placeholders": {"cards": {"type": "int"}, "groups": {"type": "int"}}},
   "searchCards": "Search cards",
   "favourites": "Favourites",
@@ -135,7 +135,7 @@
   "reminderOff": "Reminder off",
   "reminderDenied": "Notifications are turned off for this app in the system settings.",
   "proTitle": "Pro",
-  "proBody": "All routines, all cards, unlimited first-then boards and the printable list.",
+  "proBody": "All 85 routines, all 652 cards, all 133 first-then pairs and the printable list.",
   "proActive": "Pro is active",
   "restore": "Restore purchases",
   "restoreDone": "Purchases restored.",
@@ -157,7 +157,7 @@
   "firstThenTab": "First, then",
   "cardsTab": "Cards",
   "lockedTitle": "This part is in Pro",
-  "lockedBody": "{n} more routines, all the cards and unlimited boards.",
+  "lockedBody": "{n} more routines, all 652 cards and all 133 first-then pairs.",
   "@lockedBody": {
     "placeholders": {
       "n": {
@@ -174,7 +174,7 @@
   "rewardedConfirmBody": "Everything opens for 24 hours on this device.",
   "watchNow": "Watch",
   "watchAdUnlock": "Unlock everything for 24 hours",
-  "proLockedNote": "Your plan stays free: 4 routines, 60 cards and today's board.",
+  "proLockedNote": "Your plan stays free: 30 routines, 228 cards, 47 first-then pairs and today's board.",
   "adLabel": "Ad",
   "continueFree": "Continue with the free plan",
   "discountTitle": "One more thing",
@@ -210,5 +210,8 @@
   "resetDay": "Start the day again",
   "resetBody": "Clear today's ticks? The streak stays.",
   "privacyBody": "This app keeps everything on your phone. The child's name, the routine you chose, the ticks of the day and your saved boards stay in the app's own storage on this device. There is no account and we never receive that data.\n\nThe app shows ads through Google AdMob. AdMob may use a device identifier to choose and measure ads, under Google's own privacy policy. Purchasing Pro removes every ad. The app does not ask for your location, your contacts, your camera or your microphone.\n\nIf you write to us, we see the message you send and nothing else. Deleting the app deletes everything it stored.",
-  "termsBody": "This app is a picture routine tool for parents and carers. It is not a medical device and it does not diagnose anything. Visual schedules are a common support for children who do better when they can see what happens next; they are not a treatment, and they do not replace advice from a professional who knows your child.\n\nThe cards are suggestions. You stay responsible for supervising your child and for choosing steps that suit them.\n\nPro is sold through Google Play or the App Store. Subscriptions renew automatically until cancelled, and you can cancel in your store account. Prices are shown by the store before you pay."
+  "termsBody": "This app is a picture routine tool for parents and carers. It is not a medical device and it does not diagnose anything. Visual schedules are a common support for children who do better when they can see what happens next; they are not a treatment, and they do not replace advice from a professional who knows your child.\n\nThe cards are suggestions. You stay responsible for supervising your child and for choosing steps that suit them.\n\nPro is sold through Google Play or the App Store. Subscriptions renew automatically until cancelled, and you can cancel in your store account. Prices are shown by the store before you pay.",
+  "readyPairs": "Ready pairs",
+  "freeOfTotal": "{free} of {total} free",
+  "@freeOfTotal": {"placeholders": {"free": {"type": "String"}, "total": {"type": "String"}}}
 }

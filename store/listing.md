@@ -8,4 +8,4 @@ Copy lives in `fastlane/metadata/`.
 - Category Education; copyright `2026 RoidNet`; contact info@roidnet.com
 - Contains ads: yes (banner, interstitial, app-open, rewarded). IAP: yes, six Pro products.
 - Claims checked against the bundle: 85 ready routines, 652 picture cards in 14 groups, 133 first-then pairs.
-- Free tier: 4 routines, 60 cards, today's board, one saved first-then board.
+- Free tier: 35% of every section - 30 of 85 routines, 228 of 652 cards (35% in each group), 47 of 133 first-then pairs, today's board.

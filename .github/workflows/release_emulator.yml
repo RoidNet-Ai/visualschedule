@@ -46,7 +46,7 @@ jobs:
           aapt2=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort | tail -1)
           "$aapt2" dump badging "$apk" | grep -E "package:|application-label:|launchable-activity:" || true
           "$aapt2" dump badging "$apk" | grep -q "versionName='1.0.0'" || { echo "::error::versionName is not 1.0.0"; exit 1; }
-          "$aapt2" dump badging "$apk" | grep -q "versionCode='3'" || { echo "::error::versionCode is not 3"; exit 1; }
+          "$aapt2" dump badging "$apk" | grep -q "versionCode='4'" || { echo "::error::versionCode is not 4"; exit 1; }
           "$aapt2" dump badging "$apk" > /tmp/badging.txt
           cat /tmp/badging.txt
           python3 - <<'PYEOF'
