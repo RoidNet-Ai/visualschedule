@@ -1413,6 +1413,7 @@ class _FirstThenTabState extends ConsumerState<FirstThenTab> {
         ),
         const SizedBox(height: 12),
         _BoardSlot(
+          key: const Key('pair-then'),
           label: l.thenCard,
           card: thenCard,
           locale: locale,
@@ -1622,6 +1623,7 @@ class _SavedBoardLabel extends StatelessWidget {
 
 class _BoardSlot extends StatelessWidget {
   const _BoardSlot({
+    super.key,
     required this.label,
     required this.card,
     required this.locale,
@@ -1789,6 +1791,9 @@ class _CardsTabState extends ConsumerState<CardsTab> {
           ),
         for (final cat in categories) ...[
           Padding(
+            key: cat == categories.first
+                ? const Key('card-groups-start')
+                : null,
             padding: const EdgeInsets.only(top: 22, bottom: 10),
             child: Row(
               children: [

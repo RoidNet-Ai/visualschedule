@@ -142,13 +142,15 @@ void main() {
         // The rewarded-unlock card sits at the top of the routines, first-then
         // and cards screens. One frame may show it; the rest scroll past it so
         // the content leads, rather than cropping it out of the picture.
-        if (name == 'firstthen' || name == 'cards') {
-          // Enough to clear the card completely: a sliver of it at the top edge
-          // reads as a crop.
-          final by = name == 'cards' ? -660.0 : -430.0;
-          await tester.drag(find.byType(Scrollable).first, Offset(0, by));
-          await tester.pump();
-          await tester.pump(const Duration(milliseconds: 300));
+        //
+        // The scroll is aligned to a widget, not to a pixel count: a fixed drag
+        // left half a card at the top edge in one language and a whole one in
+        // the other, because the two languages wrap differently.
+        if (name == 'firstthen') {
+          await _alignTop(tester, find.byKey(const Key('pair-then')));
+        }
+        if (name == 'cards') {
+          await _alignTop(tester, find.byKey(const Key('card-groups-start')));
         }
         if (name == 'search') {
           await tester.enterText(
@@ -174,6 +176,14 @@ void main() {
     });
   }
   }
+}
+
+/// Scrolls until [target] sits at the top of the list, so the frame opens on a
+/// whole element whatever the language does to the layout.
+Future<void> _alignTop(WidgetTester tester, Finder target) async {
+  await Scrollable.ensureVisible(tester.element(target), alignment: 0);
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 300));
 }
 
 class _ProShot extends ConsumerWidget {
