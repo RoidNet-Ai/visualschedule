@@ -1406,6 +1406,7 @@ class _FirstThenTabState extends ConsumerState<FirstThenTab> {
         const SizedBox(height: 16),
         const RewardedEntry(),
         _BoardSlot(
+          key: const Key('pair-first'),
           label: l.firstCard,
           card: firstCard,
           locale: locale,

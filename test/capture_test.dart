@@ -146,8 +146,11 @@ void main() {
         // The scroll is aligned to a widget, not to a pixel count: a fixed drag
         // left half a card at the top edge in one language and a whole one in
         // the other, because the two languages wrap differently.
+        // The First card, not the Then card: the frame's headline is two cards
+        // to point at, so both have to be in the picture. Landing on Then
+        // scrolled First out of view and the frame argued with its own copy.
         if (name == 'firstthen') {
-          await _alignTop(tester, find.byKey(const Key('pair-then')));
+          await _alignTop(tester, find.byKey(const Key('pair-first')));
         }
         if (name == 'cards') {
           await _alignTop(tester, find.byKey(const Key('card-groups-start')));
