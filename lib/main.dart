@@ -888,6 +888,13 @@ class RoutinesTab extends ConsumerWidget {
               ),
             ),
           ),
+          // Native ad inside the routines list, right after the free
+          // routines: visible in the list, labelled, removed for Pro.
+          if (index == IAPConfig.freeRoutines - 1)
+            const Padding(
+              padding: EdgeInsets.only(bottom: 10),
+              child: NativeAdCard(),
+            ),
         ],
         if (!open)
           Card(
