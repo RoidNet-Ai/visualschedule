@@ -99,7 +99,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String welcomeBody(int routines, int cards) {
-    return 'جداول مصورة للصباح والنوم والمدرسة والخروج. $routines جدولاً جاهزاً و$cards بطاقة مصورة ولوحة أولاً-ثم للحظات الصعبة.';
+    return 'جداول مصورة للصباح والنوم والمدرسة والخروج. $routines جدولاً جاهزاً و$cards بطاقة مصورة وأزواج أولاً-ثم للحظات الصعبة. مجانًا: 30 جدولاً و228 بطاقة و47 زوجًا ولوحة اليوم.';
   }
 
   @override
@@ -160,7 +160,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get routinesTitle => 'الجداول';
 
   @override
-  String get routinesIntro => 'جداول جاهزة تستخدمها الليلة، مع بطاقات كل جدول.';
+  String get routinesIntro => 'جداول جاهزة تستخدمها الليلة. 30 من 85 مجانًا.';
 
   @override
   String get useRoutine => 'استخدم هذا الجدول';
@@ -178,7 +178,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get firstThenIntro =>
-      'بطاقتان كبيرتان تكفيان للإشارة. الصعب أولاً والمحبب بعده.';
+      'بطاقتان كبيرتان تكفيان للإشارة. الصعب أولاً والمحبب بعده. 47 من 133 زوجًا جاهزًا مجانًا.';
 
   @override
   String get firstCard => 'أولاً';
@@ -200,7 +200,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String cardsIntro(int cards, int groups) {
-    return '$cards بطاقة في $groups مجموعة. علّم بالمفضلة ما تستخدمه ليأتي أولاً.';
+    return '$cards بطاقة في $groups مجموعة. 228 بطاقة مجانية، منها في كل مجموعة. علّم بالمفضلة ما تستخدمه ليأتي أولاً.';
   }
 
   @override
@@ -291,7 +291,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get proBody =>
-      'كل الجداول وكل البطاقات ولوحات أولاً-ثم بلا حد وقائمة للطباعة.';
+      'كل الجداول الـ85 وكل البطاقات الـ652 وكل أزواج أولاً-ثم الـ133 وقائمة للطباعة.';
 
   @override
   String get proActive => 'برو مفعّل';
@@ -359,7 +359,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String lockedBody(String n) {
-    return '$n جدولاً إضافياً وكل البطاقات ولوحات بلا حد.';
+    return '$n جدولاً إضافياً وكل البطاقات الـ652 وكل أزواج أولاً-ثم الـ133.';
   }
 
   @override
@@ -391,7 +391,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get proLockedNote =>
-      'خطتك تبقى مجانية: 4 جداول و60 بطاقة ولوحة اليوم.';
+      'خطتك تبقى مجانية: 30 جدولاً و228 بطاقة و47 زوج أولاً-ثم ولوحة اليوم.';
 
   @override
   String get adLabel => 'إعلان';
@@ -487,4 +487,12 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get termsBody =>
       'هذا التطبيق أداة جداول مصورة للوالدين ومقدمي الرعاية، وليس جهازاً طبياً ولا يشخّص أي حالة. الجداول المصورة دعم شائع للأطفال الذين يفهمون أفضل عندما يرون ما سيحدث، وهي ليست علاجاً ولا بديلاً عن نصيحة مختص يعرف طفلك.\n\nالبطاقات اقتراحات، وتبقى مسؤولاً عن مراقبة طفلك واختيار ما يناسبه.\n\nيُباع برو عبر Google Play أو App Store. الاشتراكات تتجدد تلقائياً حتى الإلغاء، ويمكنك الإلغاء من حساب المتجر. الأسعار تظهر في المتجر قبل الدفع.';
+
+  @override
+  String get readyPairs => 'أزواج جاهزة';
+
+  @override
+  String freeOfTotal(String free, String total) {
+    return '$free من $total مجانًا';
+  }
 }

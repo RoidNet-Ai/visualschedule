@@ -111,6 +111,35 @@ class Library {
       if (c.cat == cat) c,
   ];
 
+  /// Free tier rule (Muhammad, 2026-12-18): 35% of every section, rounded
+  /// to the nearest whole item inside that section. Routines are one
+  /// section (30 of 85), first-then pairs are one section (47 of 133), and
+  /// cards are 35% inside each of the 14 groups (228 of 652 in total), so
+  /// no group is all-locked. Everything past the free slice is locked
+  /// (fail-closed) until Pro or a rewarded unlock opens the library.
+  static int freeCount(int total) => (total * 35 + 50) ~/ 100;
+
+  int get freeRoutines => freeCount(routines.length);
+  int get freeFirstThen => freeCount(firstThen.length);
+
+  Map<String, int> get freeCardsByCategory => {
+    for (final cat in {for (final c in cards) c.cat})
+      cat: freeCount(inCategory(cat).length),
+  };
+
+  int get freeCards =>
+      freeCardsByCategory.values.fold(0, (sum, n) => sum + n);
+
+  bool routineIsFree(Routine routine) =>
+      routines.indexOf(routine) < freeRoutines;
+
+  bool cardIsFree(PictureCard card) =>
+      inCategory(card.cat).indexOf(card) <
+      (freeCardsByCategory[card.cat] ?? 0);
+
+  bool firstThenIsFree(FirstThen pair) =>
+      firstThen.indexOf(pair) < freeFirstThen;
+
   static Future<Library> load(AssetBundle bundle) async {
     final cards = jsonDecode(await bundle.loadString('assets/cards.json'))
         as Map<String, dynamic>;

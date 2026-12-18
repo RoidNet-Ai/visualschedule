@@ -31,9 +31,11 @@ class StoreOffer {
 /// How much the library holds, so the paywall counts it instead of typing a
 /// number. main.dart overrides this with the real content.
 final proLibraryCountsProvider =
-    Provider<({int routines, int cards})?>((ref) => null);
+    Provider<({int routines, int cards, int firstThen})?>((ref) => null);
 
-List<StoreBenefit> _benefitsFor(({int routines, int cards})? counts) =>
+List<StoreBenefit> _benefitsFor(
+  ({int routines, int cards, int firstThen})? counts,
+) =>
     <StoreBenefit>[
   StoreBenefit(
     en: counts == null
@@ -44,8 +46,12 @@ List<StoreBenefit> _benefitsFor(({int routines, int cards})? counts) =>
         : 'كل الجداول الـ${counts.routines} وكل البطاقات الـ${counts.cards}',
   ),
   StoreBenefit(
-    en: 'Unlimited first-then boards',
-    ar: 'لوحات أولاً-ثم بلا حد',
+    en: counts == null
+        ? 'Every first-then pair and unlimited saved boards'
+        : 'All ${counts.firstThen} first-then pairs and unlimited saved boards',
+    ar: counts == null
+        ? 'كل أزواج أولاً-ثم ولوحات محفوظة بلا حد'
+        : 'كل أزواج أولاً-ثم الـ${counts.firstThen} ولوحات محفوظة بلا حد',
   ),
   StoreBenefit(
     en: 'Remove all ads, and restore on your other devices.',
@@ -171,7 +177,10 @@ abstract final class ProZones {
 Future<void> openProOffer(
   BuildContext context,
   WidgetRef ref, {
-  String? zoneId,
+  // The rewarded button on the paywall only renders with a zone; defaulting
+  // it here keeps every locked tap offering the rewarded unlock too (the
+  // old calls passed nothing, so the button never appeared at all).
+  String? zoneId = ProZones.library,
 }) async {
   final List<StoreOffer> offers =
       ref.read(proOffersProvider).asData?.value ??
@@ -485,15 +494,23 @@ class _ProPageState extends ConsumerState<_ProPage> {
           spacing: 16,
           children: [
             TextButton(
-              onPressed: () =>
-                  launchUrl(AppConfig.terms, mode: LaunchMode.externalApplication),
+              onPressed: () async {
+                if (!await showParentGate(context)) return;
+                await launchUrl(
+                  AppConfig.terms,
+                  mode: LaunchMode.externalApplication,
+                );
+              },
               child: Text(l.terms),
             ),
             TextButton(
-              onPressed: () => launchUrl(
-                AppConfig.portfolioPrivacy,
-                mode: LaunchMode.externalApplication,
-              ),
+              onPressed: () async {
+                if (!await showParentGate(context)) return;
+                await launchUrl(
+                  AppConfig.portfolioPrivacy,
+                  mode: LaunchMode.externalApplication,
+                );
+              },
               child: Text(l.privacy),
             ),
           ],

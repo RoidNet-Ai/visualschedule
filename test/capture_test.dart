@@ -98,6 +98,7 @@ void main() {
                 (ref) => (
                   routines: library.routines.length,
                   cards: library.cards.length,
+                  firstThen: library.firstThen.length,
                 ),
               ),
             ],

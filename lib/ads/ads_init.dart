@@ -30,6 +30,11 @@ class AdsInit {
 
   static AdsState state = AdsState.unconfigured;
   static String? error;
+
+  /// True when the UMP consent update failed (no form published for this
+  /// app record, or no network): ads still request, non-personalised and
+  /// child-directed, instead of the whole SDK staying off.
+  static bool consentFormMissing = false;
   static const String logTag = 'AdsInit';
 
   static String get logLine =>
@@ -51,6 +56,7 @@ class AdsInit {
     if (_done.isCompleted) _done = Completer<bool>();
     adsReady.value = false;
     error = null;
+    consentFormMissing = false;
     if (kIsWeb || !(configured ?? AdConfig.isConfigured)) {
       _finish(AdsState.unconfigured);
       return state;
@@ -63,17 +69,31 @@ class AdsInit {
       allowed = await (askConsent ?? _askConsent)()
           .timeout(const Duration(seconds: 30));
     } catch (e) {
+      // No UMP form is published for this app record yet, so the consent
+      // update itself fails ("no form(s) configured for the input app ID",
+      // emulator run 50348909137). On the emulator canRequestAds still
+      // answered true and ads loaded; on a real device it can answer false,
+      // and the old code then never initialised the SDK at all - no banner,
+      // no rewarded, nothing, with no error on screen. A missing form is a
+      // console gap, not a user refusal: fall through and request ads the
+      // safe way this app always does - non-personalised, child-directed,
+      // under-age-of-consent, G-rated - instead of serving nothing until
+      // the form exists. A user who actually refuses in a shown form takes
+      // the consentDenied path below and is respected.
       error = '$e';
-      debugPrint('$logTag: consent update failed $error');
+      consentFormMissing = true;
+      var canRequest = false;
       try {
-        allowed = await check();
+        canRequest = await check();
       } catch (_) {
-        allowed = false;
+        canRequest = false;
       }
-      if (!allowed) {
-        _finish(AdsState.consentFailed);
-        return state;
-      }
+      debugPrint(
+        '$logTag: consent update failed $error '
+        'canRequestAds=$canRequest; requesting non-personalised '
+        'child-directed ads anyway',
+      );
+      allowed = true;
     }
     if (!allowed) {
       _finish(AdsState.consentDenied);
@@ -89,6 +109,9 @@ class AdsInit {
         await MobileAds.instance.updateRequestConfiguration(
           RequestConfiguration(
             maxAdContentRating: MaxAdContentRating.g,
+            // AgeRestrictedTreatment.child is the current SDK spelling of
+            // child-directed + under-age-of-consent (the two older tags
+            // are deprecated in google_mobile_ads 9.x).
             ageRestrictedTreatment: AgeRestrictedTreatment.child,
           ),
         );

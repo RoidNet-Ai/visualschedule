@@ -16,7 +16,6 @@ import 'ads/fullscreen_ads.dart';
 import 'ads/native_ad_card.dart';
 import 'app_config.dart';
 import 'art.dart';
-import 'iap_config.dart';
 import 'l10n/app_localizations.dart';
 import 'pro.dart';
 import 'schedule.dart';
@@ -36,7 +35,11 @@ Future<void> main() async {
           final library = ref.watch(libraryProvider).asData?.value;
           return library == null
               ? null
-              : (routines: library.routines.length, cards: library.cards.length);
+              : (
+                routines: library.routines.length,
+                cards: library.cards.length,
+                firstThen: library.firstThen.length,
+              );
         }),
       ],
       child: const ScheduleApp(),
@@ -101,6 +104,8 @@ class BoardNotifier extends Notifier<BoardState> {
 }
 
 Future<bool> watchRewardedForPro(BuildContext context, WidgetRef ref) async {
+  // Children view the boards: a grown-up answers the sum before an ad opens.
+  if (!await showParentGate(context) || !context.mounted) return false;
   final l = context.l;
   final ok = await showDialog<bool>(
     context: context,
@@ -145,13 +150,60 @@ Future<bool> watchRewardedForPro(BuildContext context, WidgetRef ref) async {
   }
 }
 
+/// The rewarded entry, visible on the main tabs before the free content
+/// runs out (not only on the paywall): watch one ad, everything opens for
+/// 24 hours. Hidden for Pro and while a rewarded unlock is active.
+class RewardedEntry extends ConsumerWidget {
+  const RewardedEntry({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (libraryOpen(ref)) return const SizedBox.shrink();
+    final l = context.l;
+    final theme = Theme.of(context);
+    return Card(
+      color: theme.colorScheme.tertiaryContainer,
+      margin: const EdgeInsets.only(bottom: 16),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              l.watchAdUnlock,
+              style: theme.textTheme.titleMedium!.copyWith(
+                color: theme.colorScheme.onTertiaryContainer,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              l.rewardedConfirmBody,
+              style: TextStyle(
+                color: theme.colorScheme.onTertiaryContainer,
+              ),
+            ),
+            const SizedBox(height: 10),
+            FilledButton.icon(
+              onPressed: () => watchRewardedForPro(context, ref),
+              icon: const Icon(Icons.play_circle_outline),
+              label: Text(l.watchAd),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class ScheduleApp extends ConsumerStatefulWidget {
   const ScheduleApp({super.key});
   @override
   ConsumerState<ScheduleApp> createState() => _AppState();
 }
 
-class _AppState extends ConsumerState<ScheduleApp> {
+class _AppState extends ConsumerState<ScheduleApp>
+    with WidgetsBindingObserver {
   late final GoRouter router = GoRouter(
     routes: [
       GoRoute(path: '/', builder: (_, _) => const Shell()),
@@ -175,12 +227,39 @@ class _AppState extends ConsumerState<ScheduleApp> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       ref.read(languageProvider.notifier).restore();
       ref.read(appearanceProvider.notifier).restore();
       ref.read(boardProvider.notifier).restore();
     });
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  /// App-open ad wiring: preload when the app goes to the background, show
+  /// on a warm return (never cold launch, never during onboarding, capped
+  /// inside FullScreenAds). This observer was missing, so the app-open ad
+  /// loaded but could never show.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    switch (state) {
+      case AppLifecycleState.paused:
+        FullScreenAds.onPaused();
+      case AppLifecycleState.resumed:
+        unawaited(
+          FullScreenAds.onResumed(
+            onboardingDone: ref.read(boardProvider).onboarded,
+          ),
+        );
+      default:
+        break;
+    }
   }
 
   @override
@@ -521,6 +600,38 @@ class TodayTab extends ConsumerWidget {
     final next = board.nextCard(now, steps);
     final name = board.childName.isEmpty ? l.childNameLabel : board.childName;
 
+    if (routine != null && !libraryOpen(ref) && !library.routineIsFree(routine)) {
+      // The today board is free, but a locked routine stays locked here too:
+      // choosing it during a rewarded unlock does not keep it open after.
+      return ListView(
+        padding: const EdgeInsets.fromLTRB(
+          AppConfig.pagePadding,
+          8,
+          AppConfig.pagePadding,
+          24,
+        ),
+        children: [
+          const Icon(Icons.lock_outline, size: 56),
+          const SizedBox(height: 12),
+          Text(
+            l.lockedTitle,
+            style: theme.textTheme.headlineMedium!.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(l.proLockedNote),
+          const SizedBox(height: 20),
+          FilledButton(
+            onPressed: onChooseRoutine,
+            child: Text(l.chooseRoutine),
+          ),
+          const SizedBox(height: 16),
+          const RewardedEntry(),
+        ],
+      );
+    }
+
     if (routine == null) {
       return ListView(
         padding: const EdgeInsets.fromLTRB(
@@ -545,6 +656,8 @@ class TodayTab extends ConsumerWidget {
             onPressed: onChooseRoutine,
             child: Text(l.chooseRoutine),
           ),
+          const SizedBox(height: 16),
+          const RewardedEntry(),
         ],
       );
     }
@@ -823,6 +936,7 @@ class RoutinesTab extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 16),
+        const RewardedEntry(),
         for (final (index, routine) in library.routines.indexed) ...[
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
@@ -834,7 +948,7 @@ class RoutinesTab extends ConsumerWidget {
               child: InkWell(
                 borderRadius: BorderRadius.circular(24),
                 onTap: () {
-                  if (open || index < IAPConfig.freeRoutines) {
+                  if (open || library.routineIsFree(routine)) {
                     context.push('/routine/${routine.id}');
                   } else {
                     openProOffer(context, ref);
@@ -878,7 +992,7 @@ class RoutinesTab extends ConsumerWidget {
                           Icons.check_circle,
                           color: theme.colorScheme.primary,
                         )
-                      else if (open || index < IAPConfig.freeRoutines)
+                      else if (open || library.routineIsFree(routine))
                         forwardChevron(context)
                       else
                         const Icon(Icons.lock_outline),
@@ -888,9 +1002,9 @@ class RoutinesTab extends ConsumerWidget {
               ),
             ),
           ),
-          // Native ad inside the routines list, right after the free
-          // routines: visible in the list, labelled, removed for Pro.
-          if (index == IAPConfig.freeRoutines - 1)
+          // Native ad inside the routines list, early enough to be seen
+          // while scrolling the free routines: labelled, removed for Pro.
+          if (index == 5)
             const Padding(
               padding: EdgeInsets.only(bottom: 10),
               child: NativeAdCard(),
@@ -939,6 +1053,34 @@ class RoutinePage extends ConsumerWidget {
     final routine = library?.routine(id);
     if (library == null || routine == null) {
       return Scaffold(appBar: AppBar(), body: Center(child: Text(l.tryAgain)));
+    }
+    if (!libraryOpen(ref) && !library.routineIsFree(routine)) {
+      // Deep link / restored route into a locked routine: fail closed.
+      return Scaffold(
+        appBar: AppBar(),
+        body: ListView(
+          padding: const EdgeInsets.all(AppConfig.pagePadding),
+          children: [
+            const Icon(Icons.lock_outline, size: 56),
+            const SizedBox(height: 12),
+            Text(
+              l.lockedTitle,
+              style: theme.textTheme.headlineMedium!.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(l.proLockedNote),
+            const SizedBox(height: 20),
+            FilledButton(
+              onPressed: () => openProOffer(context, ref),
+              child: Text(l.unlockPro),
+            ),
+            const SizedBox(height: 16),
+            const RewardedEntry(),
+          ],
+        ),
+      );
     }
     final steps = library.stepsOf(routine);
     return Scaffold(
@@ -1034,6 +1176,32 @@ class _RoutinePlayerState extends ConsumerState<RoutinePlayer> {
     if (library == null || routine == null) {
       return Scaffold(appBar: AppBar(), body: Center(child: Text(l.tryAgain)));
     }
+    if (!libraryOpen(ref) && !library.routineIsFree(routine)) {
+      // Deep link / restored route into the player: fail closed.
+      return Scaffold(
+        appBar: AppBar(),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(AppConfig.pagePadding),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.lock_outline, size: 56),
+                const SizedBox(height: 12),
+                Text(l.lockedTitle, style: theme.textTheme.headlineSmall),
+                const SizedBox(height: 8),
+                Text(l.proLockedNote, textAlign: TextAlign.center),
+                const SizedBox(height: 16),
+                FilledButton(
+                  onPressed: () => openProOffer(context, ref),
+                  child: Text(l.unlockPro),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
     final steps = library.stepsOf(routine);
     if (steps.isEmpty) {
       return Scaffold(appBar: AppBar(), body: Center(child: Text(l.tryAgain)));
@@ -1128,6 +1296,9 @@ class _RoutinePlayerState extends ConsumerState<RoutinePlayer> {
                         );
                         if (last) {
                           Navigator.of(context).maybePop();
+                          // Natural break: the routine is finished.
+                          // Capped inside (3 minutes / 3 a day, Pro off).
+                          unawaited(FullScreenAds.maybeShowInterstitial());
                         } else {
                           setState(() => _step++);
                         }
@@ -1158,6 +1329,7 @@ class _FirstThenTabState extends ConsumerState<FirstThenTab> {
 
   Future<void> _pick(bool first) async {
     final locale = Localizations.localeOf(context).languageCode;
+    final open = libraryOpen(ref);
     final picked = await showModalBottomSheet<String>(
       context: context,
       isScrollControlled: true,
@@ -1169,16 +1341,22 @@ class _FirstThenTabState extends ConsumerState<FirstThenTab> {
           itemCount: widget.library.cards.length,
           itemBuilder: (ctx, i) {
             final card = widget.library.cards[i];
+            final locked = !open && !widget.library.cardIsFree(card);
             return ListTile(
               leading: Icon(cardIcon(card.icon)),
               title: Text(card.label(locale)),
-              onTap: () => Navigator.pop(ctx, card.id),
+              trailing: locked ? const Icon(Icons.lock_outline) : null,
+              onTap: () => Navigator.pop(ctx, locked ? 'locked:${card.id}' : card.id),
             );
           },
         ),
       ),
     );
     if (picked == null) return;
+    if (picked.startsWith('locked:')) {
+      if (mounted) openProOffer(context, ref);
+      return;
+    }
     setState(() {
       if (first) {
         _first = picked;
@@ -1219,6 +1397,7 @@ class _FirstThenTabState extends ConsumerState<FirstThenTab> {
           ),
         ),
         const SizedBox(height: 16),
+        const RewardedEntry(),
         _BoardSlot(
           label: l.firstCard,
           card: firstCard,
@@ -1273,7 +1452,14 @@ class _FirstThenTabState extends ConsumerState<FirstThenTab> {
                 alpha: 0.5,
               ),
               borderRadius: BorderRadius.circular(24),
-              child: Padding(
+              child: InkWell(
+                borderRadius: BorderRadius.circular(24),
+                // Tap a saved board to load it back into the slots (edit).
+                onTap: () => setState(() {
+                  _first = saved.first;
+                  _then = saved.then;
+                }),
+                child: Padding(
                 padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
                 child: Row(
                   children: [
@@ -1295,18 +1481,91 @@ class _FirstThenTabState extends ConsumerState<FirstThenTab> {
                         then: widget.library.card(saved.then)?.label(locale),
                       ),
                     ),
-                    IconButton(
-                      icon: const Icon(Icons.close),
+                    TextButton(
                       onPressed: () => ref
                           .read(boardProvider.notifier)
                           .removeBoard(saved.id),
+                      child: Text(l.remove),
                     ),
                   ],
+                ),
                 ),
               ),
             ),
           ),
-        if (!open && board.boards.length >= IAPConfig.freeFirstThen) ...[
+        const SizedBox(height: 20),
+        Text(
+          l.readyPairs,
+          style: theme.textTheme.titleMedium!.copyWith(
+            fontSize: 20,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          l.freeOfTotal(
+            '${widget.library.freeFirstThen}',
+            '${widget.library.firstThen.length}',
+          ),
+          style: theme.textTheme.bodyMedium!.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
+        const SizedBox(height: 12),
+        // The 133 ready pairs: the first 47 (35%) are free, the rest stay
+        // locked until Pro or a rewarded unlock. Tapping a free pair loads
+        // it into the two slots above, ready to save.
+        for (final pair in widget.library.firstThen)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Material(
+              color: theme.colorScheme.surfaceContainerHigh.withValues(
+                alpha: 0.5,
+              ),
+              borderRadius: BorderRadius.circular(24),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(24),
+                onTap: () {
+                  if (open || widget.library.firstThenIsFree(pair)) {
+                    setState(() {
+                      _first = pair.first;
+                      _then = pair.then;
+                    });
+                  } else {
+                    openProOffer(context, ref);
+                  }
+                },
+                child: Padding(
+                  padding: const EdgeInsets.all(10),
+                  child: Row(
+                    children: [
+                      PictureBadge(
+                        name: widget.library.card(pair.first)?.icon ?? 'star',
+                        size: 54,
+                        tint: categoryTint(theme, 'outings'),
+                      ),
+                      const SizedBox(width: 8),
+                      PictureBadge(
+                        name: widget.library.card(pair.then)?.icon ?? 'star',
+                        size: 54,
+                        tint: categoryTint(theme, 'play'),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: _SavedBoardLabel(
+                          first: widget.library.card(pair.first)?.label(locale),
+                          then: widget.library.card(pair.then)?.label(locale),
+                        ),
+                      ),
+                      if (!open && !widget.library.firstThenIsFree(pair))
+                        const Icon(Icons.lock_outline),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        if (!open) ...[
           const SizedBox(height: 12),
           FilledButton(
             onPressed: () => openProOffer(context, ref),
@@ -1477,6 +1736,7 @@ class _CardsTabState extends ConsumerState<CardsTab> {
           onChanged: (v) => setState(() => _query = v.trim()),
         ),
         const SizedBox(height: 16),
+        const RewardedEntry(),
         if (favouriteCards.isNotEmpty) ...[
           Text(
             l.favourites,
@@ -1492,8 +1752,14 @@ class _CardsTabState extends ConsumerState<CardsTab> {
               locale: locale,
               favourite: true,
               width: width,
-              onTap: () =>
-                  ref.read(boardProvider.notifier).toggleFavourite(card.id),
+              locked: !open && !widget.library.cardIsFree(card),
+              onTap: () {
+                if (!open && !widget.library.cardIsFree(card)) {
+                  openProOffer(context, ref);
+                  return;
+                }
+                ref.read(boardProvider.notifier).toggleFavourite(card.id);
+              },
             ),
           ),
           const SizedBox(height: 20),
@@ -1524,6 +1790,16 @@ class _CardsTabState extends ConsumerState<CardsTab> {
                     fontWeight: FontWeight.w700,
                   ),
                 ),
+                const SizedBox(width: 8),
+                Text(
+                  l.freeOfTotal(
+                    '${widget.library.freeCardsByCategory[cat] ?? 0}',
+                    '${widget.library.inCategory(cat).length}',
+                  ),
+                  style: theme.textTheme.bodySmall!.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
               ],
             ),
           ),
@@ -1537,15 +1813,9 @@ class _CardsTabState extends ConsumerState<CardsTab> {
               locale: locale,
               favourite: board.favourites.contains(card.id),
               width: width,
-              locked:
-                  !open &&
-                  !board.favourites.contains(card.id) &&
-                  widget.library.cards.indexOf(card) >= IAPConfig.freeCards,
+              locked: !open && !widget.library.cardIsFree(card),
               onTap: () {
-                if (!open &&
-                    !board.favourites.contains(card.id) &&
-                    widget.library.cards.indexOf(card) >=
-                        IAPConfig.freeCards) {
+                if (!open && !widget.library.cardIsFree(card)) {
                   openProOffer(context, ref);
                   return;
                 }
@@ -1778,6 +2048,7 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
                 leading: const Icon(Icons.star_outline),
                 title: Text(l.rateApp),
                 onTap: () async {
+                  if (!await showParentGate(context)) return;
                   final review = InAppReview.instance;
                   if (await review.isAvailable()) {
                     await review.openStoreListing(

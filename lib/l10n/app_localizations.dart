@@ -269,7 +269,7 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeBody.
   ///
   /// In en, this message translates to:
-  /// **'Picture routines for mornings, bedtime, school and outings. {routines} ready routines, {cards} picture cards, and a first-then board for the hard moments.'**
+  /// **'Picture routines for mornings, bedtime, school and outings. {routines} ready routines, {cards} picture cards, and first-then pairs for the hard moments. Free: 30 routines, 228 cards, 47 pairs and today\'s board.'**
   String welcomeBody(int routines, int cards);
 
   /// No description provided for @childNameLabel.
@@ -377,7 +377,7 @@ abstract class AppLocalizations {
   /// No description provided for @routinesIntro.
   ///
   /// In en, this message translates to:
-  /// **'Ready routines you can use tonight, and the cards inside each one.'**
+  /// **'Ready routines you can use tonight. 30 of 85 are free.'**
   String get routinesIntro;
 
   /// No description provided for @useRoutine.
@@ -407,7 +407,7 @@ abstract class AppLocalizations {
   /// No description provided for @firstThenIntro.
   ///
   /// In en, this message translates to:
-  /// **'Two cards, big enough to point at. The hard thing first, the good thing after.'**
+  /// **'Two cards, big enough to point at. The hard thing first, the good thing after. 47 of 133 ready pairs are free.'**
   String get firstThenIntro;
 
   /// No description provided for @firstCard.
@@ -449,7 +449,7 @@ abstract class AppLocalizations {
   /// No description provided for @cardsIntro.
   ///
   /// In en, this message translates to:
-  /// **'{cards} cards in {groups} groups. Star the ones you use and they come first.'**
+  /// **'{cards} cards in {groups} groups. 228 cards are free, some in every group. Star the ones you use and they come first.'**
   String cardsIntro(int cards, int groups);
 
   /// No description provided for @searchCards.
@@ -617,7 +617,7 @@ abstract class AppLocalizations {
   /// No description provided for @proBody.
   ///
   /// In en, this message translates to:
-  /// **'All routines, all cards, unlimited first-then boards and the printable list.'**
+  /// **'All 85 routines, all 652 cards, all 133 first-then pairs and the printable list.'**
   String get proBody;
 
   /// No description provided for @proActive.
@@ -749,7 +749,7 @@ abstract class AppLocalizations {
   /// No description provided for @lockedBody.
   ///
   /// In en, this message translates to:
-  /// **'{n} more routines, all the cards and unlimited boards.'**
+  /// **'{n} more routines, all 652 cards and all 133 first-then pairs.'**
   String lockedBody(String n);
 
   /// No description provided for @unlockPro.
@@ -809,7 +809,7 @@ abstract class AppLocalizations {
   /// No description provided for @proLockedNote.
   ///
   /// In en, this message translates to:
-  /// **'Your plan stays free: 4 routines, 60 cards and today\'s board.'**
+  /// **'Your plan stays free: 30 routines, 228 cards, 47 first-then pairs and today\'s board.'**
   String get proLockedNote;
 
   /// No description provided for @adLabel.
@@ -985,6 +985,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This app is a picture routine tool for parents and carers. It is not a medical device and it does not diagnose anything. Visual schedules are a common support for children who do better when they can see what happens next; they are not a treatment, and they do not replace advice from a professional who knows your child.\n\nThe cards are suggestions. You stay responsible for supervising your child and for choosing steps that suit them.\n\nPro is sold through Google Play or the App Store. Subscriptions renew automatically until cancelled, and you can cancel in your store account. Prices are shown by the store before you pay.'**
   String get termsBody;
+
+  /// No description provided for @readyPairs.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready pairs'**
+  String get readyPairs;
+
+  /// No description provided for @freeOfTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{free} of {total} free'**
+  String freeOfTotal(String free, String total);
 }
 
 class _AppLocalizationsDelegate

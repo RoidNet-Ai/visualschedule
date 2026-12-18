@@ -19,7 +19,7 @@ Updated 2026-12-18. Copy-ready answers for every store field; API-fillable field
 - In-app purchases: yes, six products, one Pro entitlement:
   pro_weekly $1.99/week, pro_monthly $3.99/month, pro_yearly $19.99/year,
   pro_yearly_discount $12.99/year, pro_lifetime $49.99, pro_lifetime_discount $29.99 (USD base; stores localize).
-- Free tier: 4 ready routines, 60 picture cards, today board, 1 first-then board. One rewarded ad opens the full library for 24 hours. Closing the first paywall shows the real discount offer; closing that returns to the app.
+- Free tier: 35% of every section - 30 of 85 ready routines, 228 of 652 picture cards (35% in each of the 14 groups), 47 of 133 first-then pairs, today board. One rewarded ad opens the full library for 24 hours. Closing the first paywall shows the real discount offer; closing that returns to the app.
 
 ## Google Play declarations
 - Category: Education. Contains ads: yes. In-app purchases: yes.

@@ -8,7 +8,7 @@ name: iOS build
 #   * AdMob ids are committed in lib/ads/ad_config.dart and
 #     ios/Flutter/AdMob.xcconfig (this app's own record, child-directed,
 #     non-personalised); no test ids are ever substituted.
-#   * Marketing version 1.0, build 3 (pubspec 1.0.0+3). This workflow only builds and
+#   * Marketing version 1.0, build 4 (pubspec 1.0.0+4). This workflow only builds and
 #     exports an .ipa artifact; it never submits for review.
 
 on:
@@ -21,7 +21,7 @@ on:
       build_number:
         description: 'CFBundleVersion (build number)'
         required: false
-        default: '3'
+        default: '4'
 
 permissions:
   contents: read

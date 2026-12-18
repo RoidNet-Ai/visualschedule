@@ -7,7 +7,7 @@ Flutter, offline, English and Arabic, no account.
 - 85 ready routines with ordered steps (`assets/routines.json`)
 - 133 first-then pairs, plus saved boards
 - Today board with now/next, ticking, streak and reset
-- Free tier: 4 routines, 60 cards, today's board, 1 saved board.
+- Free tier: 35% of every section - 30 of 85 routines, 228 of 652 cards (35% in each of the 14 groups), 47 of 133 first-then pairs, today's board.
   Pro: everything. Rewarded ad opens everything for 24 hours.
 
 ## Layout
