@@ -75,7 +75,7 @@ abstract final class AppConfig {
     final appName = isArabic ? nameAr : nameEn;
     final message = isArabic
         ? 'السلام عليكم، أنا قادم من تطبيق ($appName) وأرغب في الاستفسار عن خدمات تطوير التطبيقات مخصصة.'
-        : 'Hello, I am coming from ($appName) app and I want to inquire about custom app development services.';
+        : 'Hello, I need help with the ($appName) app.';
     return Uri.https('wa.me', '/${whatsappNumber.replaceAll('+', '')}', {
       'text': message,
     });
