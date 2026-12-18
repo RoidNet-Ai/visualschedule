@@ -32,8 +32,8 @@ class AdsInit {
   static String? error;
 
   /// True when the UMP consent update failed (no form published for this
-  /// app record, or no network): ads still request, non-personalised and
-  /// child-directed, instead of the whole SDK staying off.
+  /// app record, or no network): ads still request like the other apps,
+  /// instead of the whole SDK staying off.
   static bool consentFormMissing = false;
   static const String logTag = 'AdsInit';
 
@@ -61,7 +61,9 @@ class AdsInit {
       _finish(AdsState.unconfigured);
       return state;
     }
-    AdConfig.nonPersonalized = true;
+    // Adult audience (18+), same as the working apps: personalised on
+    // Android, non-personalised on iOS where no tracking prompt is shown.
+    AdConfig.nonPersonalized = AdConfig.isIos;
     final check =
         canRequestAds ?? () => ConsentInformation.instance.canRequestAds();
     var allowed = false;
@@ -70,16 +72,11 @@ class AdsInit {
           .timeout(const Duration(seconds: 30));
     } catch (e) {
       // No UMP form is published for this app record yet, so the consent
-      // update itself fails ("no form(s) configured for the input app ID",
-      // emulator run 50348909137). On the emulator canRequestAds still
-      // answered true and ads loaded; on a real device it can answer false,
-      // and the old code then never initialised the SDK at all - no banner,
-      // no rewarded, nothing, with no error on screen. A missing form is a
-      // console gap, not a user refusal: fall through and request ads the
-      // safe way this app always does - non-personalised, child-directed,
-      // under-age-of-consent, G-rated - instead of serving nothing until
-      // the form exists. A user who actually refuses in a shown form takes
-      // the consentDenied path below and is respected.
+      // update itself fails. That is a console gap, not a user refusal:
+      // fall through and request ads normally, exactly like the other
+      // apps, instead of serving nothing until the form exists. A user
+      // who actually refuses in a shown form takes the consentDenied
+      // path below and is respected.
       error = '$e';
       consentFormMissing = true;
       var canRequest = false;
@@ -90,8 +87,7 @@ class AdsInit {
       }
       debugPrint(
         '$logTag: consent update failed $error '
-        'canRequestAds=$canRequest; requesting non-personalised '
-        'child-directed ads anyway',
+        'canRequestAds=$canRequest; requesting ads anyway',
       );
       allowed = true;
     }
@@ -101,19 +97,14 @@ class AdsInit {
     }
     debugPrint('$logTag: canRequestAds=$allowed');
     try {
-      // Child-directed treatment (2026-12-18): children view the boards, so
-      // ads are non-personalised, G-rated and tagged child-directed and
-      // under-age-of-consent. The app itself is parent-facing (Education,
-      // not the Apple Kids category) and purchases sit behind a parent gate.
+      // Adult audience (18+ parents and caregivers), same request
+      // configuration as the working apps: PG ceiling, no age-restricted
+      // treatment. The previous child-directed + G + non-personalised
+      // combination starved fill on a real device while emulator test
+      // ads still loaded (Muhammad, 2026-12-18).
       if (initialize == null) {
         await MobileAds.instance.updateRequestConfiguration(
-          RequestConfiguration(
-            maxAdContentRating: MaxAdContentRating.g,
-            // AgeRestrictedTreatment.child is the current SDK spelling of
-            // child-directed + under-age-of-consent (the two older tags
-            // are deprecated in google_mobile_ads 9.x).
-            ageRestrictedTreatment: AgeRestrictedTreatment.child,
-          ),
+          RequestConfiguration(maxAdContentRating: MaxAdContentRating.pg),
         );
       }
       await (initialize ?? MobileAds.instance.initialize)()
@@ -138,7 +129,7 @@ class AdsInit {
   static Future<void> _updateConsentInfo({required int retries}) async {
     final done = Completer<void>();
     ConsentInformation.instance.requestConsentInfoUpdate(
-      ConsentRequestParameters(tagForUnderAgeOfConsent: true),
+      ConsentRequestParameters(),
       () {
         if (!done.isCompleted) done.complete();
       },

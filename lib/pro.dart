@@ -360,7 +360,6 @@ class _ProPageState extends ConsumerState<_ProPage> {
   }
 
   Future<void> _buy(StoreOffer offer) async {
-    if (!await showParentGate(context)) return;
     if (!mounted) return;
     setState(() => opening = true);
     try {
@@ -495,7 +494,6 @@ class _ProPageState extends ConsumerState<_ProPage> {
           children: [
             TextButton(
               onPressed: () async {
-                if (!await showParentGate(context)) return;
                 await launchUrl(
                   AppConfig.terms,
                   mode: LaunchMode.externalApplication,
@@ -505,7 +503,6 @@ class _ProPageState extends ConsumerState<_ProPage> {
             ),
             TextButton(
               onPressed: () async {
-                if (!await showParentGate(context)) return;
                 await launchUrl(
                   AppConfig.portfolioPrivacy,
                   mode: LaunchMode.externalApplication,

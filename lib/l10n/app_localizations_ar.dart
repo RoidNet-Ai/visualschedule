@@ -75,6 +75,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get remove => 'إزالة';
 
   @override
+  String get aboutApp => 'عن التطبيق';
+  String get website => 'موقعنا';
+  String get adPrivacyOptions => 'خيارات خصوصية الإعلانات';
   String get ourApps => 'تطبيقاتنا الأخرى';
 
   @override

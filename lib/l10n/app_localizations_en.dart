@@ -75,6 +75,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get remove => 'Remove';
 
   @override
+  String get aboutApp => 'About the app';
+  String get website => 'Our website';
+  String get adPrivacyOptions => 'Ad privacy options';
   String get ourApps => 'Our other apps';
 
   @override

@@ -155,13 +155,14 @@ void main() {
       expect(initialised, isFalse);
     });
 
-    test('child-directed, under-age, G-rated request configuration', () {
+    test('adult audience request configuration, no child treatment', () {
       final source = File('lib/ads/ads_init.dart').readAsStringSync();
-      expect(source, contains('MaxAdContentRating.g'));
-      expect(source, contains('child-directed'));
-      expect(source, contains('under-age-of-consent'));
-      expect(source, contains('AgeRestrictedTreatment.child'));
-      expect(source, contains('nonPersonalized = true'));
+      expect(source, contains('MaxAdContentRating.pg'));
+      expect(source, isNot(contains('AgeRestrictedTreatment.child')));
+      expect(source, isNot(contains('tagForUnderAgeOfConsent: true')));
+      expect(source, contains('ConsentRequestParameters()'));
+      final main = File('lib/main.dart').readAsStringSync();
+      expect(main, isNot(contains('showParentGate')));
     });
 
     test('app-open and interstitial are wired, not only preloaded', () {

@@ -104,8 +104,7 @@ class BoardNotifier extends Notifier<BoardState> {
 }
 
 Future<bool> watchRewardedForPro(BuildContext context, WidgetRef ref) async {
-  // Children view the boards: a grown-up answers the sum before an ad opens.
-  if (!await showParentGate(context) || !context.mounted) return false;
+  if (!context.mounted) return false;
   final l = context.l;
   final ok = await showDialog<bool>(
     context: context,
@@ -2031,8 +2030,43 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
         ),
         const SizedBox(height: 12),
         Card(
+          child: ListTile(
+            leading: const Icon(Icons.restore_outlined),
+            title: Text(l.restorePurchases),
+            onTap: () async {
+              final messenger = ScaffoldMessenger.of(context);
+              final ok = await ProStore.instance.restore();
+              if (!context.mounted) return;
+              messenger.showSnackBar(
+                SnackBar(content: Text(ok ? l.restoreDone : l.restoreNone)),
+              );
+            },
+          ),
+        ),
+        const SizedBox(height: 12),
+        Card(
           child: Column(
             children: [
+              FutureBuilder<bool>(
+                future: AdsInit.privacyOptionsRequired(),
+                builder: (context, snapshot) => snapshot.data == true
+                    ? ListTile(
+                        leading: const Icon(Icons.ads_click_outlined),
+                        title: Text(l.adPrivacyOptions),
+                        onTap: () => AdsInit.showPrivacyOptions(),
+                      )
+                    : const SizedBox.shrink(),
+              ),
+              ListTile(
+                leading: const Icon(Icons.info_outline),
+                title: Text(l.aboutApp),
+                subtitle: Text(l.website),
+                trailing: const Icon(Icons.open_in_new),
+                onTap: () => launchUrl(
+                  AppConfig.website,
+                  mode: LaunchMode.externalApplication,
+                ),
+              ),
               ListTile(
                 leading: const Icon(Icons.share_outlined),
                 title: Text(l.ourApps),
@@ -2046,7 +2080,6 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
                 leading: const Icon(Icons.star_outline),
                 title: Text(l.rateApp),
                 onTap: () async {
-                  if (!await showParentGate(context)) return;
                   final review = InAppReview.instance;
                   if (await review.isAvailable()) {
                     await review.openStoreListing(
@@ -2071,7 +2104,6 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
                   title: Text(l.contact),
                   subtitle: Text(l.emailCta),
                   onTap: () async {
-                    if (!await showParentGate(context)) return;
                     await launchUrl(
                       AppConfig.supportEmailUri,
                       mode: LaunchMode.externalApplication,
@@ -2083,7 +2115,6 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
                 title: Text(l.contact),
                 subtitle: Text(l.whatsappCta),
                 onTap: () async {
-                  if (!await showParentGate(context)) return;
                   await launchUrl(
                     AppConfig.getWhatsappUrl(language),
                     mode: LaunchMode.externalApplication,

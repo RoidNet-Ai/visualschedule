@@ -4,8 +4,8 @@ Updated 2026-12-18. Copy-ready answers for every store field; API-fillable field
 
 ## Identity
 - Package/bundle: `com.roidnet.visualschedule` · Apple app id: 6848825482
-- Version: 1.0.0+3 (Apple version 1.0, build 3)
-- Category: Education (Play + Apple primary; no Apple secondary). Parent-facing tool; NOT the Apple Kids Category and NOT Play Designed for Families.
+- Version: 1.0.0+5 (Apple version 1.0, build 5)
+- Category: Education (Play + Apple primary; no Apple secondary). Adult tool for parents and caregivers (18+); NOT the Apple Kids Category and NOT Play Designed for Families.
 - Content: 85 ready routines, 652 picture cards in 14 groups, 133 first-then pairs, English + Arabic (RTL). Latin digits (0-9) in both languages.
 - Copyright (Apple): `2026 RoidNet`
 - Contact: info@roidnet.com · +905510185488 · https://roidnet.com/
@@ -14,8 +14,8 @@ Updated 2026-12-18. Copy-ready answers for every store field; API-fillable field
 - Apple release type: MANUAL. Availability: all territories (175/175).
 
 ## Ads and purchases
-- Contains ads: yes (Google AdMob banner, interstitial, app-open, native labelled "Ad", rewarded; UMP consent flow before SDK start). Children view the boards, so every request is child-directed + under-age-of-consent, G-rated ceiling, non-personalized on both platforms. No ATT prompt, no tracking. Pro removes all ads.
-- Parent gate (simple sum) before purchases and external links (WhatsApp button; no phone number shown as text anywhere).
+- Contains ads: yes (Google AdMob banner, interstitial, app-open, native labelled "Ad", rewarded; UMP consent flow before SDK start, non-blocking if no form is published yet). The user is an adult (18+ parent or caregiver), so requests are normal adult requests like the other apps: PG ceiling, no age-restricted treatment, personalised on Android, non-personalised on iOS. No ATT prompt, no tracking. Pro removes all ads.
+- No parent gate: the account holder and user is an adult. Contact by language (Arabic WhatsApp button, English support email first; no phone number shown as text anywhere).
 - In-app purchases: yes, six products, one Pro entitlement:
   pro_weekly $1.99/week, pro_monthly $3.99/month, pro_yearly $19.99/year,
   pro_yearly_discount $12.99/year, pro_lifetime $49.99, pro_lifetime_discount $29.99 (USD base; stores localize).
@@ -24,15 +24,15 @@ Updated 2026-12-18. Copy-ready answers for every store field; API-fillable field
 ## Google Play declarations
 - Category: Education. Contains ads: yes. In-app purchases: yes.
 - Content rating (IARC): all content questions No; digital purchases Yes; contains ads Yes. Expected Everyone.
-- Target audience: parents/caregivers (adult account holder); the app is a parent tool, not Designed for Families. Ad treatment is child-directed regardless, because children view the boards.
-- Data safety: Advertising ID / device identifiers collected+shared with Google (AdMob) for advertising, non-personalized child-directed requests; approximate location collected+shared with Google for advertising (AdMob); purchase history collected+shared with RevenueCat/Google for app functionality (entitlement). No personal info, messages, photos, files, contacts, health, browsing or precise location. Encrypted in transit: yes. Deletion request: info@roidnet.com; on-device data can be cleared in app settings/device storage.
+- Target audience: 18+ only (parents/caregivers, adult account holder); not Designed for Families, no child-directed treatment.
+- Data safety: Advertising ID / device identifiers collected+shared with Google (AdMob) for advertising, advertising (personalised on Android, non-personalised on iOS); approximate location collected+shared with Google for advertising (AdMob); purchase history collected+shared with RevenueCat/Google for app functionality (entitlement). No personal info, messages, photos, files, contacts, health, browsing or precise location. Encrypted in transit: yes. Deletion request: info@roidnet.com; on-device data can be cleared in app settings/device storage.
 - Ads declaration: contains ads yes. App access: all functionality available without account/login (free tier + rewarded unlock; Pro via store purchase).
 - Government/financial/health declarations: none apply. Not a medical device; not a treatment for autism or any condition (stated in the listing).
 
 ## Apple declarations
 - Primary category: Education. Not in the Kids Category.
-- Age rating: 4+ (all questionnaire items None/No; no unrestricted web access, no UGC).
-- App Privacy: Tracking: No. Linked to user: none. Not linked: Device ID (third-party advertising, AdMob non-personalized), Coarse Location (third-party advertising, AdMob), Purchase History (app functionality, RevenueCat entitlement). Matches PrivacyInfo.xcprivacy (NSPrivacyTracking=false, no tracking domains).
+- Age rating: 4+ content (all questionnaire items None/No; no unrestricted web access, no UGC); the app is made for adult parents/caregivers (18+), not for children, and is not in the Kids Category.
+- App Privacy: Tracking: No. Linked to user: none. Not linked: Device ID (third-party advertising, AdMob), Coarse Location (third-party advertising, AdMob), Purchase History (app functionality, RevenueCat entitlement). Matches PrivacyInfo.xcprivacy (NSPrivacyTracking=false, no tracking domains).
 - Content rights: does not use third-party content (original routine/card text).
 - Export compliance: no non-exempt encryption (standard HTTPS only).
 - Sign-in: none. Demo account: not required. App Review Notes: `docs/store/review_notes.txt`.
