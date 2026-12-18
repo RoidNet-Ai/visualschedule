@@ -76,9 +76,15 @@ def main():
             if not page: break
         by_id = {u.get("adUnitId"): u for u in units}
         app_ids = {a.get("appId") for a in apps}
+        by_app = {a.get("appId"): a for a in apps}
         for key in ("androidAppId", "iosAppId"):
-            present = ids[key] in app_ids
+            rec = by_app.get(ids[key])
+            present = rec is not None
             print("VERIFY_APP", key, ids[key], "in_account=", present)
+            if rec:
+                print("APP_RECORD", key, rec.get("platform"),
+                      json.dumps(rec.get("linkedAppInfo") or rec.get("manualAppInfo") or {}),
+                      "displayName=", rec.get("displayName"))
             ok = ok and present
         for key, uid in sorted(ids.items()):
             if "UnitId" not in key: continue
