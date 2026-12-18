@@ -150,7 +150,7 @@ def apply(apps,products,entitlements,offering_packages):
                 wanted[(app["id"],suf)]=existing["id"]
                 print("product exists",app.get("type"),existing.get("store_identifier"),existing["id"])
             else:
-                status,data=write(f"create product {app.get('type')} {store_id}","POST",f"/projects/{PROJECT}/products",{"store_identifier":store_id,"app_id":app["id"],"type":TYPES[suf],"display_name":suf})
+                status,data=write(f"create product {app.get('type')} {store_id}","POST",f"/projects/{PROJECT}/products",{"store_identifier":store_id,"app_id":app["id"],"type":TYPES[suf],"display_name":suf+"_offer" if ".offer." in store_id else suf})
                 if status<300 and data.get("id"): wanted[(app["id"],suf)]=data["id"]
     # Detach legacy sec_* Play products (wrong ids, superseded by pro_*).
     legacy=[p for p in products if suffix_of(p.get("store_identifier") or "") is None or (p.get("store_identifier") or "") in (f"{BUNDLE}.pro_yearly_discount",f"{BUNDLE}.pro_lifetime_discount")]
