@@ -160,7 +160,9 @@ def apply(apps,products,entitlements,offering_packages):
             else:
                 status,data=write(f"create product {app.get('type')} {store_id}","POST",f"/projects/{PROJECT}/products",{"store_identifier":store_id,"app_id":app["id"],"type":TYPES[suf],"display_name":suf+"_offer" if ".offer." in store_id else suf})
                 if status<300 and data.get("id"): wanted[(app["id"],suf)]=data["id"]
-    # Detach legacy sec_* Play products (wrong ids, superseded by pro_*).
+    # Detach products whose store id is not one of this app's six, plus the two
+    # plain Apple discount ids that were refused with a 409. A product left on
+    # the project by an earlier product set is not part of the pro entitlement.
     legacy=[p for p in products if suffix_of(p.get("store_identifier") or "") is None or (p.get("store_identifier") or "") in (f"{BUNDLE}.pro_yearly_discount",f"{BUNDLE}.pro_lifetime_discount")]
     pro=next((e for e in entitlements if e.get("lookup_key")=="pro"),None)
     if pro and legacy:

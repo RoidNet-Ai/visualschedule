@@ -15,7 +15,8 @@ from google.oauth2 import service_account
 
 PKG = os.environ.get("PACKAGE_NAME", "com.roidnet.visualschedule")
 BUNDLE = os.environ.get("BUNDLE_ID", "com.roidnet.visualschedule")
-PRODUCTS = ["pro_weekly", "pro_monthly", "pro_yearly", "pro_lifetime"]
+PRODUCTS = ["pro_weekly", "pro_monthly", "pro_yearly", "pro_yearly_discount",
+            "pro_lifetime", "pro_lifetime_discount"]
 
 
 def money(p):

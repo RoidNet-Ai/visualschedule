@@ -10,6 +10,12 @@ MODE = sys.argv[1] if len(sys.argv) > 1 else 'inspect'
 VERSION = sys.argv[2] if len(sys.argv) > 2 else '1.0'
 API = 'https://api.appstoreconnect.apple.com'
 BUNDLE = os.environ['BUNDLE_ID']
+# This app's own six products, the ids tools/ios/asc_iap_align.py creates. A
+# product outside this set does not belong to this app, and submitting one
+# would attach a stranger's purchase to this listing.
+APP_PRODUCTS = {f'{BUNDLE}.pro_weekly', f'{BUNDLE}.pro_monthly',
+                f'{BUNDLE}.pro_yearly', f'{BUNDLE}.offer.pro_yearly_discount',
+                f'{BUNDLE}.pro_lifetime', f'{BUNDLE}.offer.pro_lifetime_discount'}
 def token():
     now = int(time.time())
     return jwt.encode({'iss': os.environ['ASC_ISSUER_ID'], 'iat': now,
@@ -87,9 +93,10 @@ print('SCREENSHOT_PROBLEMS', shot_problems if shot_problems else 'none')
 items = [('appStoreVersion', 'appStoreVersions', ver['id'], VERSION)]
 for iap in getall(f'/v1/apps/{app}/inAppPurchasesV2'):
     pid = iap['attributes']['productId']
-    if pid == 'cleaning_plus_lifetime':
-        # Legacy detached product: never submit it with the six real ones.
-        print('SKIP legacy IAP', pid)
+    if pid not in APP_PRODUCTS:
+        # Not one of this app's products: a leftover id from another build
+        # must never ride into this app's review submission.
+        print('SKIP product outside this app set', pid)
         continue
     print('IAP', pid, iap['attributes'].get('state'))
     for iv in getall(f"/v2/inAppPurchases/{iap['id']}/versions"):
@@ -106,6 +113,9 @@ for g in getall(f'/v1/apps/{app}/subscriptionGroups'):
     for sub in getall(f"/v1/subscriptionGroups/{g['id']}/subscriptions"):
         pid = sub['attributes']['productId']
         print('SUB', pid, sub['attributes'].get('state'))
+        if pid not in APP_PRODUCTS:
+            print('SKIP subscription outside this app set', pid)
+            continue
         for sv in getall(f"/v1/subscriptions/{sub['id']}/versions"):
             print(' SUBVERSION', sv['id'], sv['attributes'])
             if sv['attributes'].get('state') in ('READY_TO_SUBMIT', 'PREPARE_FOR_SUBMISSION'):

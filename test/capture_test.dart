@@ -33,101 +33,118 @@ void main() {
     await _loadFont('MaterialIcons', ['MaterialIcons-Regular.otf']);
   });
 
-  for (final locale in ['en', 'ar']) {
-    testWidgets('captures the app screens in $locale', (tester) async {
-      tester.view.physicalSize = const Size(1320, 3000);
-      tester.view.devicePixelRatio = 3.0;
-      addTearDown(tester.view.reset);
+  // Two devices, because the two stores ask for both and a tablet is not a
+  // big phone: the same widget tree is rendered at a tablet size, where the
+  // page widens and the grids take more columns, and those renders are the
+  // tablet store set. The phone set keeps its own golden folder.
+  const devices = [
+    (label: 'phone', size: Size(1320, 3000), ratio: 3.0, dir: 'goldens'),
+    (label: 'tablet', size: Size(2064, 2752), ratio: 2.0, dir: 'goldens-ipad'),
+  ];
+  for (final device in devices) {
+    for (final locale in ['en', 'ar']) {
+      testWidgets('captures the app screens in $locale on the ${device.label}', (
+        tester,
+      ) async {
+        tester.view.physicalSize = device.size;
+        tester.view.devicePixelRatio = device.ratio;
+        addTearDown(tester.view.reset);
 
-      final library = await Library.load(_FileBundle());
-      final seed = BoardState(
-        childName: 'Adam',
-        onboarded: true,
-        routineId: library.routines.first.id,
-        done: {
-          0: {for (final step in library.routines.first.steps.take(3)) step},
-        },
-        favourites: {library.cards.first.id},
-        boards: library.firstThen.take(6).toList(),
-        streak: 5,
-        lastDay: 0,
-      );
+        final library = await Library.load(_FileBundle());
+        final seed = BoardState(
+          childName: 'Adam',
+          onboarded: true,
+          routineId: library.routines.first.id,
+          done: {
+            0: {for (final step in library.routines.first.steps.take(3)) step},
+          },
+          favourites: {library.cards.first.id},
+          boards: library.firstThen.take(6).toList(),
+          streak: 5,
+          lastDay: 0,
+        );
 
-      final shots = <(String, Widget)>[
-        ('today', const Shell(tab: 0)),
-        ('routines', const Shell(tab: 1)),
-        ('firstthen', const Shell(tab: 2)),
-        ('cards', const Shell(tab: 3)),
-        ('settings', const Shell(tab: 4)),
-        ('detail', RoutinePage(id: library.routines.first.id)),
-        ('play', RoutinePlayer(id: library.routines.first.id)),
-        ('play2', RoutinePlayer(id: 'r25')),
-        ('welcome', const Onboarding()),
-        ('terms', const PolicyPage(terms: true)),
-        ('pro', const _ProShot()),
-      ];
+        final shots = <(String, Widget)>[
+          ('today', const Shell(tab: 0)),
+          ('routines', const Shell(tab: 1)),
+          ('firstthen', const Shell(tab: 2)),
+          ('cards', const Shell(tab: 3)),
+          ('settings', const Shell(tab: 4)),
+          ('detail', RoutinePage(id: library.routines.first.id)),
+          // Frame 5 sells bedtime, so the player it shows is a bedtime routine
+        // that opens on a bedtime step (turning the light off), not whatever
+        // routine happens to come first in the library.
+        ('play', RoutinePlayer(id: 'r79')),
+          ('play2', RoutinePlayer(id: 'r25')),
+          ('welcome', const Onboarding()),
+          ('terms', const PolicyPage(terms: true)),
+          ('pro', const _ProShot()),
+        ];
 
-      for (final (name, screen) in shots) {
-        await tester.pumpWidget(
-          ProviderScope(
-            overrides: [
-              boardProvider.overrideWith(() => _Seeded(seed)),
-              languageProvider.overrideWith(() => _FixedLanguage(locale)),
-              libraryProvider.overrideWith((ref) async => library),
-              // The pro frame is the one that sells the app, so it must show the
-              // plans and prices a buyer sees. With no offers the paywall renders
-              // its unavailable branch, which reads as an app that cannot take
-              // money. Seeded with the identifiers and prices the store serves.
-              proOffersProvider.overrideWith((ref) async => <StoreOffer>[
-                StoreOffer(
-                  id: 'pro_yearly',
-                  price: r'$19.99',
-                  benefits: const [],
-                  openPurchase: () async {},
+        for (final (name, screen) in shots) {
+          await tester.pumpWidget(
+            ProviderScope(
+              overrides: [
+                boardProvider.overrideWith(() => _Seeded(seed)),
+                languageProvider.overrideWith(() => _FixedLanguage(locale)),
+                libraryProvider.overrideWith((ref) async => library),
+                // The pro frame is the one that sells the app, so it must show the
+                // plans and prices a buyer sees. With no offers the paywall renders
+                // its unavailable branch, which reads as an app that cannot take
+                // money. Seeded with the identifiers and prices the store serves.
+                proOffersProvider.overrideWith(
+                  (ref) async => <StoreOffer>[
+                    StoreOffer(
+                      id: 'pro_yearly',
+                      price: r'$19.99',
+                      benefits: const [],
+                      openPurchase: () async {},
+                    ),
+                    StoreOffer(
+                      id: 'pro_lifetime',
+                      price: r'$49.99',
+                      benefits: const [],
+                      openPurchase: () async {},
+                    ),
+                  ],
                 ),
-                StoreOffer(
-                  id: 'pro_lifetime',
-                  price: r'$49.99',
-                  benefits: const [],
-                  openPurchase: () async {},
+                // The app overrides this with the real library, so the capture
+                // must too or the paywall shows its no-count fallback.
+                proLibraryCountsProvider.overrideWith(
+                  (ref) => (
+                    routines: library.routines.length,
+                    cards: library.cards.length,
+                  ),
                 ),
-              ]),
-              // The app overrides this with the real library, so the capture
-              // must too or the paywall shows its no-count fallback.
-              proLibraryCountsProvider.overrideWith(
-                (ref) => (
-                  routines: library.routines.length,
-                  cards: library.cards.length,
-                ),
+              ],
+              // A fresh key per shot, so each screen builds its own State
+              // instead of the previous shot's Shell being reused.
+              child: _Frame(
+                key: ValueKey('${name}_$locale'),
+                locale: locale,
+                child: screen,
               ),
-            ],
-            // A fresh key per shot, so each screen builds its own State
-            // instead of the previous shot's Shell being reused.
-            child: _Frame(
-              key: ValueKey('${name}_$locale'),
-              locale: locale,
-              child: screen,
             ),
-          ),
-        );
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 50));
-        if (name == 'pro') {
-          await tester.tap(find.text('Pro'));
+          );
           await tester.pump();
-          await tester.pump(const Duration(milliseconds: 400));
+          await tester.pump(const Duration(milliseconds: 50));
+          if (name == 'pro') {
+            await tester.tap(find.text('Pro'));
+            await tester.pump();
+            await tester.pump(const Duration(milliseconds: 400));
+          }
+          await expectLater(
+            find.byType(MaterialApp),
+            matchesGoldenFile('${device.dir}/${name}_$locale.png'),
+          );
         }
-        await expectLater(
-          find.byType(MaterialApp),
-          matchesGoldenFile('goldens/${name}_$locale.png'),
-        );
-      }
 
-      // Tear the tree down and let the ads SDK's init timeout expire, so no
-      // timer outlives the test.
-      await tester.pumpWidget(const SizedBox.shrink());
-      await tester.pump(const Duration(seconds: 30));
-    });
+        // Tear the tree down and let the ads SDK's init timeout expire, so no
+        // timer outlives the test.
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pump(const Duration(seconds: 30));
+      });
+    }
   }
 }
 
