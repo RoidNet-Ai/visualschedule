@@ -23,7 +23,7 @@ def committed_ids():
     gradle = open("android/gradle.properties", encoding="utf-8").read()
     xc = open("ios/Flutter/AdMob.xcconfig", encoding="utf-8").read()
     ids["_gradle"] = re.search(r"ADMOB_APP_ID_ANDROID=(\S+)", gradle).group(1)
-    ids["_xcconfig"] = re.search(r"ADMOB_APP_ID = (\S+)", xc).group(1)
+    ids["_xcconfig"] = re.search(r"ADMOB_APP_ID\s*=\s*(\S+)", xc).group(1)
     return ids
 
 def main():
