@@ -1789,6 +1789,19 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
                 title: Text(l.terms),
                 onTap: () => context.push('/terms'),
               ),
+              if (language != 'ar')
+                ListTile(
+                  leading: const Icon(Icons.mail_outline),
+                  title: Text(l.contact),
+                  subtitle: Text(l.emailCta),
+                  onTap: () async {
+                    if (!await showParentGate(context)) return;
+                    await launchUrl(
+                      AppConfig.supportEmailUri,
+                      mode: LaunchMode.externalApplication,
+                    );
+                  },
+                ),
               ListTile(
                 leading: const Icon(Icons.chat_outlined),
                 title: Text(l.contact),

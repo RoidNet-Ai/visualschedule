@@ -87,6 +87,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whatsappCta => 'Message us on WhatsApp';
 
   @override
+  String get emailCta => 'Email support';
+
+  @override
   String version(String v) {
     return 'Version $v';
   }

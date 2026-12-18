@@ -87,6 +87,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get whatsappCta => 'راسلنا على واتساب';
 
   @override
+  String get emailCta => 'راسلنا بالبريد';
+
+  @override
   String version(String v) {
     return 'الإصدار $v';
   }

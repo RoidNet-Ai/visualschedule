@@ -13,6 +13,7 @@ abstract final class AppConfig {
   static const localeKey = 'app.locale';
   static const appearanceKey = 'app.appearance';
   static const contactEmail = 'info@roidnet.com';
+  static Uri get supportEmailUri => Uri(scheme: 'mailto', path: contactEmail);
   // The owner's Syrian WhatsApp number. Never shown as text in the app.
   static const whatsappNumber = '+963933025098';
   static const appStoreId = '6848825482';
@@ -75,7 +76,7 @@ abstract final class AppConfig {
     final appName = isArabic ? nameAr : nameEn;
     final message = isArabic
         ? 'السلام عليكم، أنا قادم من تطبيق ($appName) وأرغب في الاستفسار عن خدمات تطوير التطبيقات مخصصة.'
-        : 'Hello, I am coming from ($appName) app and I want to inquire about custom app development services.';
+        : 'Hello, I need help with the ($appName) app.';
     return Uri.https('wa.me', '/${whatsappNumber.replaceAll('+', '')}', {
       'text': message,
     });

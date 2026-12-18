@@ -26,6 +26,7 @@
   "rateApp": "Rate this app",
   "contact": "Contact us",
   "whatsappCta": "Message us on WhatsApp",
+  "emailCta": "Email support",
   "version": "Version {v}",
   "@version": {
     "placeholders": {

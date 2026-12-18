@@ -148,7 +148,15 @@ def apply(apps,products,entitlements,offering_packages):
                     existing=p; break
             if existing:
                 wanted[(app["id"],suf)]=existing["id"]
-                print("product exists",app.get("type"),existing.get("store_identifier"),existing["id"])
+                print("product exists",app.get("type"),existing.get("store_identifier"),existing["id"],existing.get("type"))
+                if app is ios and existing.get("type")!=TYPES[suf]:
+                    # iOS subscriptions were registered non_consumable by an
+                    # earlier template. Try the update endpoint; log the
+                    # verdict either way instead of assuming it worked.
+                    cst,cdata=call("GET",f"/projects/{PROJECT}/customers?limit=5")
+                    print("CUSTOMERS_CHECK",cst,len(cdata.get("items",[])) if isinstance(cdata,dict) else cdata)
+                    ust,udata=call("POST",f"/projects/{PROJECT}/products/{existing['id']}",{"type":TYPES[suf]})
+                    print("TYPE_FIX",existing.get("store_identifier"),existing.get("type"),"->",TYPES[suf],ust,json.dumps(udata)[:300])
             else:
                 status,data=write(f"create product {app.get('type')} {store_id}","POST",f"/projects/{PROJECT}/products",{"store_identifier":store_id,"app_id":app["id"],"type":TYPES[suf],"display_name":suf+"_offer" if ".offer." in store_id else suf})
                 if status<300 and data.get("id"): wanted[(app["id"],suf)]=data["id"]
