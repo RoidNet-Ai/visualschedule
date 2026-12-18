@@ -11,8 +11,8 @@ import 'package:flutter/foundation.dart';
 /// [isConfigured] is the one thing the rest of the app reads, and an id that is
 /// missing, malformed or Google's test publisher turns ads off.
 ///
-/// Children view the boards, so every request is child-directed,
-/// under-age-of-consent, G-rated and non-personalised (see AdsInit).
+/// The user is an adult (18+ parent or caregiver), so requests are the
+/// normal adult ones the other apps use (see AdsInit).
 class AdConfig {
   AdConfig._();
 
@@ -46,11 +46,10 @@ class AdConfig {
   static const String iosAppOpenUnitId =
       'ca-app-pub-1953373847953177/9056602947';
 
-  /// Ads are non-personalised on both platforms, always: child-directed
-  /// treatment, no tracking permission is asked for and no advertising
-  /// identifier is used for personalisation, so the app needs no ATT prompt
-  /// and no tracking declaration.
-  static bool nonPersonalized = true;
+  /// Personalised on Android like the other apps; non-personalised on
+  /// iOS, where no tracking permission is asked for, so the app needs no
+  /// ATT prompt and no tracking declaration. AdsInit sets the live value.
+  static bool nonPersonalized = false;
 
   /// Capture builds only: the store set is photographed on a device, and a
   /// live ad is not part of the app a buyer is looking at. The screenshot job

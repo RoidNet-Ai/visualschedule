@@ -6,7 +6,7 @@ name: iOS build
 #     certificate ZJCMV85R8V (Muhammad, 2026-12-16): never create a
 #     certificate, never revoke one, no automatic/cloud signing.
 #   * AdMob ids are committed in lib/ads/ad_config.dart and
-#     ios/Flutter/AdMob.xcconfig (this app's own record, child-directed,
+#     ios/Flutter/AdMob.xcconfig (this app's own record, adult audience,
 #     non-personalised); no test ids are ever substituted.
 #   * Marketing version 1.0, build 4 (pubspec 1.0.0+4). This workflow only builds and
 #     exports an .ipa artifact; it never submits for review.

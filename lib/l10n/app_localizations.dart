@@ -231,6 +231,9 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Our other apps'**
+  String get aboutApp;
+  String get website;
+  String get adPrivacyOptions;
   String get ourApps;
 
   /// No description provided for @rateApp.

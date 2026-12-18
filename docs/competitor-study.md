@@ -28,7 +28,7 @@ stale. Our counted content: 85 ready routines, 652 picture cards in 14 groups,
 - Weak parent lock: Lil Planner parents report children solving the simple
   math gate and deleting important chores, and unanswered support emails about
   editing controls.
-  Our fix: a parent gate protects editing, settings and purchases, and support
+  Our fix: adult 18+ positioning like the other apps, and support
   is reachable from inside the app (email and a WhatsApp button; no phone
   number is shown as text).
 - Setup burden: Choiceworks and First Then are build-it-yourself board makers
