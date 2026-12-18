@@ -174,8 +174,7 @@ jobs:
         if: ${{ github.event.inputs.build_type == 'aab' || github.event.inputs.build_type == 'both' }}
         env:
           RC_ANDROID_KEY: ${{ secrets.RC_ANDROID_KEY }}
-          ADMOB_APP_ID_ANDROID: ${{ secrets.ADMOB_APP_ID_ANDROID }}
-        run: flutter build appbundle --release --dart-define=RC_ANDROID_KEY="$RC_ANDROID_KEY" --dart-define=ADMOB_BANNER_ANDROID="$ADMOB_BANNER_ANDROID"
+        run: flutter build appbundle --release --dart-define=RC_ANDROID_KEY="$RC_ANDROID_KEY"
 
 
       # --- Build APKs ---
@@ -183,8 +182,7 @@ jobs:
         if: ${{ github.event.inputs.build_type == 'apk' || github.event.inputs.build_type == 'both' }}
         env:
           RC_ANDROID_KEY: ${{ secrets.RC_ANDROID_KEY }}
-          ADMOB_APP_ID_ANDROID: ${{ secrets.ADMOB_APP_ID_ANDROID }}
-        run: flutter build apk --release --target-platform android-arm64 --dart-define=RC_ANDROID_KEY="$RC_ANDROID_KEY" --dart-define=ADMOB_BANNER_ANDROID="$ADMOB_BANNER_ANDROID"
+        run: flutter build apk --release --target-platform android-arm64 --dart-define=RC_ANDROID_KEY="$RC_ANDROID_KEY"
 
 
       # --- Create GitHub Release ---
