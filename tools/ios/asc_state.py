@@ -77,4 +77,11 @@ for iap in getall(f"/v1/apps/{app['id']}/inAppPurchasesV2"):
     print('  PRICE_SCHEDULE',st,(d.get('data') or {}).get('id'),[i['type'] for i in d.get('included',[])])
 for rs in getall(f"/v1/apps/{app['id']}/reviewSubmissions",**{'filter[platform]':'IOS','limit':20}):
     print('REVIEW_SUBMISSION',rs['id'],rs['attributes'])
+for b in getall('/v1/builds',**{'filter[app]':app['id'],'limit':20,'sort':'-uploadedDate'}):
+    ba=b['attributes']
+    st,pre=call('GET',f"/v1/builds/{b['id']}/preReleaseVersion")
+    print('ALL_BUILD',b['id'],'version=',ba.get('version'),'processingState=',ba.get('processingState'),'uploadedDate=',ba.get('uploadedDate'),'preRelease=',((pre.get('data') or {}).get('attributes') or {}).get('version'))
+st,bu=call('GET',f"/v1/apps/{app['id']}/buildUploads",limit=20)
+for u in bu.get('data',[]):
+    print('BUILD_UPLOAD',u['id'],u.get('attributes'))
 print('DONE inspect')
