@@ -248,7 +248,7 @@ jobs:
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist")" = "$BUNDLE_ID"
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")" = "$BUILD_NAME"
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Info.plist")" = "$BUILD_NUMBER"
-          EXPECTED_GAD=$(sed -n 's/^ADMOB_APP_ID=//p' ios/Flutter/AdMob.xcconfig)
+          EXPECTED_GAD=$(sed -n 's/^ADMOB_APP_ID[[:space:]]*=[[:space:]]*//p' ios/Flutter/AdMob.xcconfig)
           test -n "$EXPECTED_GAD" || { echo "::error::ADMOB_APP_ID empty in AdMob.xcconfig"; exit 1; }
           test "$(/usr/libexec/PlistBuddy -c 'Print :GADApplicationIdentifier' "$APP/Info.plist")" = "$EXPECTED_GAD"
           codesign -dv "$APP" 2>&1 | grep -E 'Authority|TeamIdentifier|Identifier' || true
