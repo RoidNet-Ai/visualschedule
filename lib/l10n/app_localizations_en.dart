@@ -293,7 +293,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get proBody =>
-      'All 85 routines, all 652 cards, all 133 first-then pairs and the printable list.';
+      'All 85 routines, all 652 cards, all 133 first-then pairs and no ads.';
 
   @override
   String get proActive => 'Pro is active';
@@ -440,13 +440,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get unitRooms => 'words';
-
-  @override
-  String get printable => 'Printable list';
-
-  @override
-  String get printableBody =>
-      'A plain list of today\'s steps to print or send to a grandparent.';
 
   @override
   String get shareList => 'Share the list';

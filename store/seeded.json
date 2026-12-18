@@ -1,7 +1,7 @@
 {
   "frames": {
     "10": {
-      "reason": "the paywall prices in this frame are seeded from the paywall render test, not read from the store",
+      "reason": "the paywall prices in this frame come from the paywall render test's seeded offers, not from the live store",
       "values": [
         "$19.99 yearly",
         "$49.99 lifetime"

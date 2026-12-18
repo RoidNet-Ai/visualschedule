@@ -617,7 +617,7 @@ abstract class AppLocalizations {
   /// No description provided for @proBody.
   ///
   /// In en, this message translates to:
-  /// **'All 85 routines, all 652 cards, all 133 first-then pairs and the printable list.'**
+  /// **'All 85 routines, all 652 cards, all 133 first-then pairs and no ads.'**
   String get proBody;
 
   /// No description provided for @proActive.
@@ -895,18 +895,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'words'**
   String get unitRooms;
-
-  /// No description provided for @printable.
-  ///
-  /// In en, this message translates to:
-  /// **'Printable list'**
-  String get printable;
-
-  /// No description provided for @printableBody.
-  ///
-  /// In en, this message translates to:
-  /// **'A plain list of today\'s steps to print or send to a grandparent.'**
-  String get printableBody;
 
   /// No description provided for @shareList.
   ///

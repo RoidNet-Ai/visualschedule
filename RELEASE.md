@@ -18,8 +18,10 @@ not mean every branch of every guard has ever executed.
   a later run ("Cache restored from key: gradle-Linux-3a5880db...", run
   49236312190).
 - The icon-name guard, the font-source guard and the glyph-coverage guard all
-  run as part of the suite on a runner, not only locally: the test count matches
-  the local suite exactly (84).
+  run as part of the suite, not only locally. The glyph-coverage guard is
+  `test/glyph_coverage_test.dart`: it parses the `cmap` of every font the theme
+  draws with and fails on any character in a shipped string, card title,
+  routine name, store line or code literal that no font carries.
 - The English face: NotoLatin is named as the family rather than left to the
   device, so a capture cannot stand in a system face.
 
@@ -37,9 +39,11 @@ not mean every branch of every guard has ever executed.
 - The frame-check step's `if: always()` path, that is, what it does when the
   walk itself failed and left partial frames.
 - The failure branches of the font-source guard, the icon-name guard and the
-  glyph-coverage guard. All three were watched failing locally - the glyph one
-  by planting a character no shipped face carries (U+4E00, in an English
-  string), and it named the file and the key - but none has failed on a runner.
+  glyph-coverage guard. All three were watched failing locally, and the glyph
+  one names the file and the code point: planting U+2190 (the arrow that used to
+  join the two cards of a saved first-then pair) in `lib/main.dart` made it fail
+  with `lib/main.dart: U+2190`, and removing it made it pass. None has failed on
+  a runner yet.
 
 ## Not proven by anything visual
 

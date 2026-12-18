@@ -448,7 +448,12 @@ class _ShellState extends ConsumerState<Shell> {
       body: library.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, _) => Center(child: Text(l.tryAgain)),
-        data: (data) => IndexedStack(
+        data: (data) => Center(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: AppConfig.pageWidthFor(context),
+            ),
+            child: IndexedStack(
           index: _tab,
           children: [
             TodayTab(
@@ -460,6 +465,8 @@ class _ShellState extends ConsumerState<Shell> {
             CardsTab(library: data),
             const SettingsTab(),
           ],
+            ),
+          ),
         ),
       ),
       bottomNavigationBar: Column(
@@ -519,7 +526,7 @@ class _OnboardingState extends ConsumerState<Onboarding> {
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: AppConfig.pageWidth),
+            constraints: BoxConstraints(maxWidth: AppConfig.pageWidthFor(context)),
             child: SingleChildScrollView(
               padding: const EdgeInsets.all(AppConfig.pagePadding),
               child: Column(
@@ -1594,9 +1601,15 @@ class _SavedBoardLabel extends StatelessWidget {
       TextSpan(
         children: [
           TextSpan(text: first ?? ''),
-          TextSpan(text: '  ←  ', style: style.copyWith(
-            color: Theme.of(context).colorScheme.primary,
-          )),
+          TextSpan(
+            // A middot, not an arrow: U+2190 is in neither shipped font, so it
+            // drew an empty box between the two cards, and a directionless
+            // separator is right for both languages anyway.
+            text: '  ·  ',
+            style: style.copyWith(
+              color: Theme.of(context).colorScheme.primary,
+            ),
+          ),
           TextSpan(text: then ?? ''),
         ],
       ),
@@ -1854,7 +1867,8 @@ class _CardGrid extends StatelessWidget {
     if (cards.isEmpty) return const SizedBox.shrink();
     return LayoutBuilder(
       builder: (context, box) {
-        final width = (box.maxWidth - _gap * 2) / 3;
+        final columns = box.maxWidth >= AppConfig.wideBreakpoint ? 5 : 3;
+        final width = (box.maxWidth - _gap * (columns - 1)) / columns;
         return Wrap(
           spacing: _gap,
           runSpacing: _gap,

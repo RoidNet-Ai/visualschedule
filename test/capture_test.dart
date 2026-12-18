@@ -33,10 +33,20 @@ void main() {
     await _loadFont('MaterialIcons', ['MaterialIcons-Regular.otf']);
   });
 
+  // Two devices, because the two stores ask for both and a tablet is not a
+  // big phone: the same widget tree is rendered at a tablet size, where the
+  // page widens and the grids take more columns, and those renders are the
+  // tablet store set. The phone set keeps its own golden folder.
+  const devices = [
+    (label: 'phone', size: Size(1320, 3000), ratio: 3.0, dir: 'goldens'),
+    (label: 'tablet', size: Size(2064, 2752), ratio: 2.0, dir: 'goldens-ipad'),
+  ];
+  for (final device in devices) {
   for (final locale in ['en', 'ar']) {
-    testWidgets('captures the app screens in $locale', (tester) async {
-      tester.view.physicalSize = const Size(1320, 3000);
-      tester.view.devicePixelRatio = 3.0;
+    testWidgets('captures the app screens in $locale on the ${device.label}',
+        (tester) async {
+      tester.view.physicalSize = device.size;
+      tester.view.devicePixelRatio = device.ratio;
       addTearDown(tester.view.reset);
 
       final library = await Library.load(_FileBundle());
@@ -60,8 +70,15 @@ void main() {
         ('cards', const Shell(tab: 3)),
         ('settings', const Shell(tab: 4)),
         ('detail', RoutinePage(id: library.routines.first.id)),
-        ('play', RoutinePlayer(id: library.routines.first.id)),
+        // Frame 5 sells bedtime, so the player it shows is a bedtime routine
+        // that opens on a bedtime step (turning the light off), not whatever
+        // routine happens to come first in the library.
+        ('play', RoutinePlayer(id: 'r79')),
         ('play2', RoutinePlayer(id: 'r25')),
+        // A third player screen: the frames may not show Settings or the terms
+        // page (the developer name lives there), so the privacy frame shows a
+        // real routine instead.
+        ('play3', RoutinePlayer(id: 'r29')),
         ('welcome', const Onboarding()),
         ('terms', const PolicyPage(terms: true)),
         ('pro', const _ProShot()),
@@ -120,7 +137,7 @@ void main() {
         }
         await expectLater(
           find.byType(MaterialApp),
-          matchesGoldenFile('goldens/${name}_$locale.png'),
+          matchesGoldenFile('${device.dir}/${name}_$locale.png'),
         );
       }
 
@@ -129,6 +146,7 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump(const Duration(seconds: 30));
     });
+  }
   }
 }
 
