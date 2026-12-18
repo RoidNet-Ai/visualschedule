@@ -186,6 +186,7 @@ ThemeData buildTheme(Brightness brightness, {bool arabic = false}) {
       height: 64,
       labelTextStyle: WidgetStatePropertyAll(
         TextStyle(
+          fontFamily: arabic ? 'Almarai' : 'NotoLatin',
           fontSize: 13,
           fontWeight: FontWeight.w700,
           color: colors.onSurface,
