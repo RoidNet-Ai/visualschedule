@@ -5,6 +5,7 @@ import os,sys,glob
 from google.oauth2 import service_account
 from google.auth.transport.requests import AuthorizedSession
 pkg=sys.argv[1] if len(sys.argv)>1 else 'com.roidnet.visualschedule'
+SHOTS_ONLY='--screenshots-only' in sys.argv
 c=service_account.Credentials.from_service_account_file('play-sa.json',scopes=['https://www.googleapis.com/auth/androidpublisher'])
 s=AuthorizedSession(c)
 B=f'https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{pkg}'
