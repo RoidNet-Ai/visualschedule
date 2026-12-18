@@ -456,3 +456,54 @@ class PolicyPage extends StatelessWidget {
 }
 
 /// The day's real numbers, counted from what was actually marked done.
+
+/// Parent gate (2026-12-18): children view the boards, so purchases and
+/// external links sit behind a simple sum only an adult answers quickly.
+/// Returns true when the adult solved it. Latin digits in both languages.
+Future<bool> showParentGate(BuildContext context) async {
+  final ar = Localizations.localeOf(context).languageCode == 'ar';
+  final now = DateTime.now();
+  final a = 6 + now.minute % 7;
+  final b = 5 + now.second % 8;
+  final controller = TextEditingController();
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      title: Text(ar ? 'للكبار فقط' : 'For grown-ups'),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            ar
+                ? 'اسأل ولي الأمر أن يحل هذا: $a + $b = ؟'
+                : 'Ask a parent to solve this: $a + $b = ?',
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: controller,
+            keyboardType: TextInputType.number,
+            autofocus: true,
+            decoration: InputDecoration(
+              labelText: ar ? 'الجواب' : 'Answer',
+            ),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(dialogContext).pop(false),
+          child: Text(ar ? 'إلغاء' : 'Cancel'),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.of(dialogContext).pop(
+            int.tryParse(controller.text.trim()) == a + b,
+          ),
+          child: Text(ar ? 'تأكيد' : 'Confirm'),
+        ),
+      ],
+    ),
+  );
+  controller.dispose();
+  return ok ?? false;
+}

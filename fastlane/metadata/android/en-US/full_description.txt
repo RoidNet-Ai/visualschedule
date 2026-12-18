@@ -1,27 +1,54 @@
 A day your child can see.
 
-Visual Schedule is a picture routine app for the ordinary parts of the day: the morning, bedtime, bath, school and the trip to the doctor. Each routine is a row of cards in the order things happen, so a child who cannot read yet can still see what comes next.
+Visual Schedule for Kids is a picture routine app for parents. It shows the day as simple picture cards, in the order things happen: wake up, wash, dress, eat, school, play, bath, bed. Your child does not need to read. The pictures say what comes now, and what comes next.
+
+Made for busy parents. Pick a ready routine, show it to your child, and tick each step as you finish it. Setup takes about a minute. No account, no sign-in.
 
 WHAT IS INSIDE
 
 85 ready routines
-Morning, bedtime, bath, getting dressed, school, after school, homework, dinner, tidy up, outings, doctor, dentist, haircut, weekend, sick day and evening, plus toilet training, handwashing, nap time, a shopping trip, a travel day and turning the screen off. Pick one, show it, follow it.
+Morning, bedtime, bath, getting dressed, school, after school, homework, dinner, tidy up, outings, doctor, dentist, haircut, weekend and sick day, plus toilet training, handwashing, nap time, a shopping trip, a travel day and turning the screen off. Every routine is ready to use. You do not build anything from zero.
 
 652 picture cards in 14 groups
-Every step has a picture and one plain word, in English and Arabic. Star the cards you use and they come first.
+Every card has a clear picture and one plain word, in English and Arabic. Star the cards you use most and they come first. Build your own routine from the cards when the ready ones do not fit your day.
 
-First, then
-Two cards and nothing else: the hard thing first, the good thing after. Save the pairs that work and reuse them.
+133 first-then pairs
+Two cards and nothing else: first the hard thing, then the good thing. First shoes, then park. First homework, then tablet. Save the pairs that work for your child and use them again.
 
-A full-screen routine player
-Hold the phone up and show one card at a time, with the step count and a Back and Next button. Each step is marked done as you pass it.
+Today board
+One board for the whole day. It shows now and next, your child ticks each step, and the day resets clean tomorrow. A simple streak shows the good days adding up.
 
-Two languages at home
-A full Arabic interface with Arabic cards, and every card written in both languages, so the same board works for both parents.
+Full-screen routine player
+Hold the phone up and show one big card at a time, with the step count and clear Back and Next buttons. Each step is marked done as you pass it.
 
-HOW IT WORKS
+English and Arabic, fully
+The whole app works in English and in Arabic with a full right-to-left layout. Every card is written in both languages, so the same board works for both parents, and for grandparents too.
 
-Choose a routine, or build one from the cards. The app works offline, keeps everything on the phone, and asks for no account.
+Works offline
+Routines and boards are saved on your phone. No internet is needed at home, at school or on a trip.
 
-A note on what this is
-This is visual support for everyday routines. It is not a medical device and it does not diagnose anything. If you are waiting for an assessment, a picture schedule is one of the things you can start today.
+FREE AND PRO
+
+Free, forever:
+- 4 ready routines
+- 60 picture cards
+- The today board
+- 1 first-then board
+
+Watch one rewarded ad to open the full library for 24 hours, free.
+
+Pro opens everything:
+- All 85 ready routines
+- All 652 picture cards in 14 groups
+- All 133 first-then pairs, with saved boards
+- No ads
+
+Pro plans: weekly, monthly, yearly and a one-time lifetime option. Prices are shown in the store before you buy. Subscriptions renew automatically until you cancel in your store account. You can restore your purchase in the app at any time.
+
+A NOTE ON WHAT THIS IS
+This is a daily organizing tool for parents. It is not a medical app, it does not diagnose anything, and it is not a treatment for autism or any other condition. If you are waiting for an assessment or working with a specialist, a picture routine is a simple thing you can start at home today, next to their advice.
+
+Start with one routine tomorrow morning. Show the first card, tick it together, and let the pictures carry the day.
+
+Terms of Use (EULA): https://roidnet.com/links/app-terms.html
+Privacy Policy: https://roidnet.com/links/app-privacy.html

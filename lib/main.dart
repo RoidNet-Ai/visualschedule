@@ -1793,10 +1793,13 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
                 leading: const Icon(Icons.chat_outlined),
                 title: Text(l.contact),
                 subtitle: Text(l.whatsappCta),
-                onTap: () => launchUrl(
-                  AppConfig.getWhatsappUrl(language),
-                  mode: LaunchMode.externalApplication,
-                ),
+                onTap: () async {
+                  if (!await showParentGate(context)) return;
+                  await launchUrl(
+                    AppConfig.getWhatsappUrl(language),
+                    mode: LaunchMode.externalApplication,
+                  );
+                },
               ),
             ],
           ),

@@ -23,18 +23,18 @@ NAMES = {WEEKLY_ID: 'Pro Weekly', MONTHLY_ID: 'Pro Monthly', YEARLY_ID: 'Pro Yea
 # Display name (<=30) + description (<=45 for subs, <=55 IAP) per locale,
 # in ORDER sequence.
 LOC = {
-    'en-US': ('Pro Weekly', 'Every room and checklist, 1 week',
-              'Pro Monthly', 'Every room and checklist, 1 month',
-              'Pro Yearly', 'Every room and checklist, 1 year',
-              'Pro Yearly Discount', 'Every room and checklist, 1 year',
-              'Pro Lifetime', 'Every room and checklist forever',
-              'Pro Lifetime Discount', 'Every room and checklist forever'),
-    'ar-SA': ('Pro أسبوعي', 'كل الغرف والقوائم لأسبوع',
-              'Pro شهري', 'كل الغرف والقوائم لشهر',
-              'Pro سنوي', 'كل الغرف والقوائم لسنة',
-              'Pro سنوي مخفض', 'كل الغرف والقوائم لسنة',
-              'Pro مدى الحياة', 'كل الغرف والقوائم للأبد',
-              'Pro مدى الحياة مخفض', 'كل الغرف والقوائم للأبد'),
+    'en-US': ('Pro Weekly', 'All routines and cards for 1 week',
+              'Pro Monthly', 'All routines and cards for 1 month',
+              'Pro Yearly', 'All routines and cards for 1 year',
+              'Pro Yearly Discount', 'All routines and cards, 1 year offer',
+              'Pro Lifetime', 'All routines and cards, pay once',
+              'Pro Lifetime Discount', 'All routines and cards, offer price'),
+    'ar-SA': ('Pro أسبوعي', 'كل الروتينات والبطاقات لأسبوع',
+              'Pro شهري', 'كل الروتينات والبطاقات لشهر',
+              'Pro سنوي', 'كل الروتينات والبطاقات لسنة',
+              'Pro سنوي مخفّض', 'كل الروتينات والبطاقات، عرض سنة',
+              'Pro مدى الحياة', 'كل الروتينات والبطاقات، دفعة واحدة',
+              'Pro مدى الحياة مخفّض', 'كل الروتينات والبطاقات، سعر العرض'),
 }
 ORDER = [WEEKLY_ID, MONTHLY_ID, YEARLY_ID, YEARLY_DISCOUNT_ID, LIFETIME_ID, LIFETIME_DISCOUNT_ID]
 SUB_IDS = set(SUB_PERIODS)

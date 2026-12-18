@@ -15,7 +15,7 @@ abstract final class IAPConfig {
   static const entitlementId = 'pro';
 
   /// Free tier: 4 ready routines, 60 picture cards, today's board and one
-  /// first-then board. Pro opens all 24 routines, all 363 cards, unlimited
+  /// first-then board. Pro opens all 85 routines, all 652 cards, unlimited
   /// first-then boards and the printable list.
   static const int freeRoutines = 4;
   static const int freeCards = 60;

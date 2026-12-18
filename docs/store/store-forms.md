@@ -1,37 +1,41 @@
-# Store record: Room-by-Room Cleaning (visualschedule)
+# Store record: Visual Schedule for Kids / جدول طفلي المصور (visualschedule)
 
-Updated 2026-12-15. Copy-ready answers for every store field; API-fillable fields are filled by the workflows in this repo and verified by read-back. Listing copy lives in `fastlane/metadata/`.
+Updated 2026-12-18. Copy-ready answers for every store field; API-fillable fields are filled by the workflows in this repo and verified by read-back. Listing copy lives in `fastlane/metadata/`.
 
 ## Identity
-- Package/bundle: `com.roidnet.visualschedule`
+- Package/bundle: `com.roidnet.visualschedule` · Apple app id: 6848825482
 - Version: 1.0.0+3 (Apple version 1.0, build 3)
-- Category: Lifestyle (Play + Apple primary; no Apple secondary)
+- Category: Education (Play + Apple primary; no Apple secondary). Parent-facing tool; NOT the Apple Kids Category and NOT Play Designed for Families.
+- Content: 85 ready routines, 652 picture cards in 14 groups, 133 first-then pairs, English + Arabic (RTL). Latin digits (0-9) in both languages.
 - Copyright (Apple): `2026 RoidNet`
 - Contact: info@roidnet.com · +905510185488 · https://roidnet.com/
 - Privacy: https://roidnet.com/links/app-privacy.html
 - Terms of Use (EULA): https://roidnet.com/links/app-terms.html
-- Apple release type: MANUAL. Availability: all territories.
+- Apple release type: MANUAL. Availability: all territories (175/175).
 
 ## Ads and purchases
-- Contains ads: yes (Google AdMob banner + rewarded; UMP consent before SDK start; non-personalized where required). Pro removes ads.
+- Contains ads: yes (Google AdMob banner, interstitial, app-open, native labelled "Ad", rewarded; UMP consent flow before SDK start). Children view the boards, so every request is child-directed + under-age-of-consent, G-rated ceiling, non-personalized on both platforms. No ATT prompt, no tracking. Pro removes all ads.
+- Parent gate (simple sum) before purchases and external links (WhatsApp button; no phone number shown as text anywhere).
 - In-app purchases: yes, six products, one Pro entitlement:
   pro_weekly $1.99/week, pro_monthly $3.99/month, pro_yearly $19.99/year,
   pro_yearly_discount $12.99/year, pro_lifetime $49.99, pro_lifetime_discount $29.99 (USD base; stores localize).
-- Free tier: 4/10 rooms (46 tasks) + 2/6 checklists (12 tasks) = 58/142 tasks. Rewarded ad opens one more room/checklist for 24 hours.
+- Free tier: 4 ready routines, 60 picture cards, today board, 1 first-then board. One rewarded ad opens the full library for 24 hours. Closing the first paywall shows the real discount offer; closing that returns to the app.
 
 ## Google Play declarations
+- Category: Education. Contains ads: yes. In-app purchases: yes.
 - Content rating (IARC): all content questions No; digital purchases Yes; contains ads Yes. Expected Everyone.
-- Target audience: 18+ / general adult household audience; not directed at children; no Families program.
-- Data safety: Advertising ID collected+shared with Google (AdMob) for advertising/marketing, optional where consent applies; approximate location collected+shared with Google for advertising (AdMob); purchase history collected+shared with RevenueCat/Google for app functionality (entitlement). No personal info, messages, photos, files, contacts, health, browsing or precise location. Encrypted in transit: yes. Deletion request: info@roidnet.com; on-device schedule can be cleared in app settings/device storage.
+- Target audience: parents/caregivers (adult account holder); the app is a parent tool, not Designed for Families. Ad treatment is child-directed regardless, because children view the boards.
+- Data safety: Advertising ID / device identifiers collected+shared with Google (AdMob) for advertising, non-personalized child-directed requests; approximate location collected+shared with Google for advertising (AdMob); purchase history collected+shared with RevenueCat/Google for app functionality (entitlement). No personal info, messages, photos, files, contacts, health, browsing or precise location. Encrypted in transit: yes. Deletion request: info@roidnet.com; on-device data can be cleared in app settings/device storage.
 - Ads declaration: contains ads yes. App access: all functionality available without account/login (free tier + rewarded unlock; Pro via store purchase).
-- Government/financial/health declarations: none apply.
+- Government/financial/health declarations: none apply. Not a medical device; not a treatment for autism or any condition (stated in the listing).
 
 ## Apple declarations
+- Primary category: Education. Not in the Kids Category.
 - Age rating: 4+ (all questionnaire items None/No; no unrestricted web access, no UGC).
-- App Privacy: Device ID collected, linked to user? No — used for third-party advertising and analytics via AdMob/RevenueCat; Coarse Location collected for third-party advertising (AdMob); Purchase History collected for app functionality (RevenueCat entitlement). Tracking: yes per PrivacyInfo.xcprivacy (googleads.g.doubleclick.net, pagead2.googlesyndication.com) — declare tracking consistently with the privacy manifest.
-- Content rights: does not use third-party content (original task text).
+- App Privacy: Tracking: No. Linked to user: none. Not linked: Device ID (third-party advertising, AdMob non-personalized), Coarse Location (third-party advertising, AdMob), Purchase History (app functionality, RevenueCat entitlement). Matches PrivacyInfo.xcprivacy (NSPrivacyTracking=false, no tracking domains).
+- Content rights: does not use third-party content (original routine/card text).
 - Export compliance: no non-exempt encryption (standard HTTPS only).
-- Sign-in: none. Demo account: not required.
+- Sign-in: none. Demo account: not required. App Review Notes: `docs/store/review_notes.txt`.
 
-## Pricing study (2026-12-15)
-Direct competitors (US App Store): Sweepy $3.99/mo, $19.99/yr; Tody $9.99/yr solo; Spotless $1.99/mo, $9.99/yr, $49.99 lifetime; Home Routines $1.99/mo, $19.99/yr; FlyLady $1.99/wk, $3.99/mo, $37.99/yr; Nipto $1.99/mo, $12.99/yr. Category yearly ceiling is low; our edge is ready EN/AR content (142 tasks). Adopted best-value set above: yearly matches the $19.99 ceiling, discounted yearly $12.99 is the paywall hero, lifetime matches Spotless $49.99 with a $29.99 discount option. Before: no products existed in Play/Apple/RevenueCat.
+## Pricing study (2026-12-18)
+See `docs/competitor-study.md`. Direct competitors charge far more (Lil Planner Plus $5.99/week-$59.99/year with 7 overlapping offers; Visual Schedule Daily Routine from $5.99/week, $119.99 lifetime; Choiceworks and First Then are pay-up-front with no free tier, English-first, no Arabic library). Our ladder (weekly $1.99, monthly $3.99, yearly $19.99, discounted yearly $12.99, lifetime $49.99, discounted lifetime $29.99) is best value with a real free tier, rewarded unlock, and the only full Arabic card library + RTL layout.

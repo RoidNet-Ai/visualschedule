@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Upload Play images: 8 phone screenshots + feature graphic + icon per locale.
-en/ar designed sets; es from store/frames/google/es. Commit not sent for review."""
+en-US/ar from fastlane/metadata. Commit not sent for review."""
 import os,sys,glob
 from google.oauth2 import service_account
 from google.auth.transport.requests import AuthorizedSession
@@ -12,8 +12,8 @@ U=f'https://androidpublisher.googleapis.com/upload/androidpublisher/v3/applicati
 e=s.post(B+'/edits',json={}); print('EDIT',e.status_code); e.raise_for_status(); eid=e.json()['id']
 ICON='fastlane/metadata/android/en-US/images/icon.png'
 JOBS={
- 'en-US':[('icon',[ICON]),('featureGraphic',['fastlane/metadata/android/en-US/images/featureGraphic.png']),('phoneScreenshots',sorted(glob.glob('fastlane/metadata/android/en-US/images/phoneScreenshots/designed/*.png'))[:8])],
- 'ar':[('icon',[ICON]),('featureGraphic',['fastlane/metadata/android/ar/images/featureGraphic.png']),('phoneScreenshots',sorted(glob.glob('fastlane/metadata/android/ar/images/phoneScreenshots/designed/*.png'))[:8])],
+ 'en-US':[('icon',[ICON]),('featureGraphic',['fastlane/metadata/android/en-US/images/featureGraphic.png']),('phoneScreenshots',sorted(glob.glob('fastlane/metadata/android/en-US/images/phoneScreenshots/*.png'))[:8])],
+ 'ar':[('icon',[ICON]),('featureGraphic',['fastlane/metadata/android/ar/images/featureGraphic.png']),('phoneScreenshots',sorted(glob.glob('fastlane/metadata/android/ar/images/phoneScreenshots/*.png'))[:8])],
 }
 allok=True
 for code,jobs in JOBS.items():

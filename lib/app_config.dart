@@ -15,7 +15,7 @@ abstract final class AppConfig {
   static const contactEmail = 'info@roidnet.com';
   // The owner's Syrian WhatsApp number. Never shown as text in the app.
   static const whatsappNumber = '+963933025098';
-  static const appStoreId = '';
+  static const appStoreId = '6848825482';
 
   // The app's own identity: deep morning teal on a cool paper, with coral and
   // marigold as the two drawing colours. Nothing here is shared with another
