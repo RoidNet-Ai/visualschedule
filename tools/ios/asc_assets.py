@@ -148,12 +148,11 @@ def apply_metadata(app,ver):
         st,d=call('GET',f"/v1/appInfos/{iid}/ageRatingDeclaration")
         decl=d.get('data') or {}
         if decl.get('id'):
-            attrs={}
-            for k,v in (decl.get('attributes') or {}).items():
-                if isinstance(v,bool): attrs[k]=False
-                elif isinstance(v,str) and v in ('NONE','INFREQUENT_OR_MILD','FREQUENT_OR_INTENSE'): attrs[k]='NONE'
-            if 'unrestrictedWebAccess' in (decl.get('attributes') or {}): attrs['unrestrictedWebAccess']=False
-            if 'gambling' in (decl.get('attributes') or {}): attrs['gambling']=False
+            present=set((decl.get('attributes') or {}).keys())
+            enum_fields=['alcoholTobaccoOrDrugUseOrReferences','contests','datingAndRelationships','gamblingSimulated','gunsOrOtherWeapons','healthOrWellnessTopics','lootBox','medicalOrTreatmentInformation','messagingAndChat','parentalControls','profanityOrCrudeHumor','sexualContentGraphicAndNudity','sexualContentOrNudity','horrorOrFearThemes','matureOrSuggestiveThemes','violenceCartoonOrFantasy','violenceRealisticProlongedGraphicOrSadistic','violenceRealistic','advertising','ageAssurance','sharedLocation','socialMedia','socialMediaAgeRestricted','userGeneratedContent']
+            bool_fields=['gambling','unrestrictedWebAccess']
+            attrs={k:'NONE' for k in enum_fields if k in present}
+            attrs.update({k:False for k in bool_fields if k in present})
             st,d=call('PATCH',f"/v1/ageRatingDeclarations/{decl['id']}",{'data':{'type':'ageRatingDeclarations','id':decl['id'],'attributes':attrs}})
             print('AGE_RATING_CLEAN',st,attrs); ok=ok and st<300
             st,d=call('GET',f"/v1/appInfos/{iid}/ageRatingDeclaration")
