@@ -26,6 +26,7 @@
   "rateApp": "قيّم التطبيق",
   "contact": "تواصل معنا",
   "whatsappCta": "راسلنا على واتساب",
+  "emailCta": "راسلنا بالبريد",
   "version": "الإصدار {v}",
   "@version": {
     "placeholders": {
