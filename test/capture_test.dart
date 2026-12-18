@@ -139,6 +139,17 @@ void main() {
         );
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 50));
+        // The rewarded-unlock card sits at the top of the routines, first-then
+        // and cards screens. One frame may show it; the rest scroll past it so
+        // the content leads, rather than cropping it out of the picture.
+        if (name == 'firstthen' || name == 'cards') {
+          // Enough to clear the card completely: a sliver of it at the top edge
+          // reads as a crop.
+          final by = name == 'cards' ? -560.0 : -340.0;
+          await tester.drag(find.byType(Scrollable).first, Offset(0, by));
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 300));
+        }
         if (name == 'search') {
           await tester.enterText(
               find.byType(TextField).first, locale == 'en' ? 'teeth' : 'أسنان');

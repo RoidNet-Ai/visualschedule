@@ -1748,9 +1748,14 @@ class _CardsTabState extends ConsumerState<CardsTab> {
           ),
           onChanged: (v) => setState(() => _query = v.trim()),
         ),
-        const SizedBox(height: 16),
-        const RewardedEntry(),
-        if (favouriteCards.isNotEmpty) ...[
+        // While a search is running the results are the answer. The promo card
+        // and the favourites strip would push them below the fold, so they step
+        // aside until the query is cleared.
+        if (_query.isEmpty) ...[
+          const SizedBox(height: 16),
+          const RewardedEntry(),
+        ],
+        if (_query.isEmpty && favouriteCards.isNotEmpty) ...[
           Text(
             l.favourites,
             style: theme.textTheme.titleMedium!.copyWith(
