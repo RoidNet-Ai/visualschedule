@@ -29,7 +29,7 @@ def committed_ids():
 def main():
     ids = committed_ids()
     print("COMMITTED", json.dumps(ids, sort_keys=True))
-    assert len([v for k, v in ids.items() if not k.startswith("_")]) == 12, "expected 12 ids"
+    assert len([v for k, v in ids.items() if not k.startswith("_") and k != "testPublisher"]) == 12, "expected 12 ids"
     assert ids["_gradle"] == ids["androidAppId"], "gradle app id mismatch"
     assert ids["_xcconfig"] == ids["iosAppId"], "xcconfig app id mismatch"
     missing = [n for n in ("ADMOB_CLIENT_ID", "ADMOB_CLIENT_SECRET", "ADMOB_REFRESH_TOKEN") if not os.environ.get(n, "").strip()]
