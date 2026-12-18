@@ -14,7 +14,7 @@ PACKAGE=os.environ.get("PACKAGE_NAME","com.roidnet.visualschedule")
 MODE=sys.argv[1] if len(sys.argv)>1 else "inspect"
 SUFFIXES=["pro_weekly","pro_monthly","pro_yearly","pro_yearly_discount","pro_lifetime","pro_lifetime_discount"]
 TYPES={"pro_weekly":"subscription","pro_monthly":"subscription","pro_yearly":"subscription","pro_yearly_discount":"subscription","pro_lifetime":"non_consumable","pro_lifetime_discount":"non_consumable"}
-PACKAGES={"pro_weekly":"$rc_weekly","pro_monthly":"$rc_monthly","pro_yearly":"$rc_yearly","pro_yearly_discount":"$rc_yearly_discount","pro_lifetime":"$rc_lifetime","pro_lifetime_discount":"$rc_lifetime_discount"}
+PACKAGES={"pro_weekly":"$rc_weekly","pro_monthly":"$rc_monthly","pro_yearly":"$rc_annual","pro_yearly_discount":"yearly_discount","pro_lifetime":"$rc_lifetime","pro_lifetime_discount":"lifetime_discount"}
 FAILURES=[]
 def call(method,path,body=None):
     url=path if path.startswith("http") else API+path
@@ -139,11 +139,12 @@ def apply(apps,products,entitlements,offering_packages):
     wanted={}  # (app_id, suffix) -> rc product id
     for suf in SUFFIXES:
         play_id=suf if "lifetime" in suf else f"{suf}:{suf[4:].replace(chr(95),chr(45))}"
-        for app,store_id in ((ios,f"{BUNDLE}.{suf}"),(play,play_id)):
+        ios_id=f"{BUNDLE}.offer.{suf}" if suf.endswith("_discount") else f"{BUNDLE}.{suf}"  # plain Apple discount ids already used (409)
+        for app,store_id in ((ios,ios_id),(play,play_id)):
             if not app: continue
             existing=None
             for p in products:
-                if p.get("app_id")==app["id"] and suffix_of(p.get("store_identifier",""))==suf:
+                if p.get("app_id")==app["id"] and suffix_of(p.get("store_identifier",""))==suf and (app is not ios or p.get("store_identifier")==store_id):
                     existing=p; break
             if existing:
                 wanted[(app["id"],suf)]=existing["id"]
@@ -152,7 +153,7 @@ def apply(apps,products,entitlements,offering_packages):
                 status,data=write(f"create product {app.get('type')} {store_id}","POST",f"/projects/{PROJECT}/products",{"store_identifier":store_id,"app_id":app["id"],"type":TYPES[suf],"display_name":suf})
                 if status<300 and data.get("id"): wanted[(app["id"],suf)]=data["id"]
     # Detach legacy sec_* Play products (wrong ids, superseded by pro_*).
-    legacy=[p for p in products if suffix_of(p.get("store_identifier") or "") is None]
+    legacy=[p for p in products if suffix_of(p.get("store_identifier") or "") is None or (p.get("store_identifier") or "") in (f"{BUNDLE}.pro_yearly_discount",f"{BUNDLE}.pro_lifetime_discount")]
     pro=next((e for e in entitlements if e.get("lookup_key")=="pro"),None)
     if pro and legacy:
         write("detach legacy products from entitlement pro","POST",f"/projects/{PROJECT}/entitlements/{pro['id']}/actions/detach_products",{"product_ids":[p["id"] for p in legacy]})

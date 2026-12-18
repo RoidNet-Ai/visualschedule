@@ -80,7 +80,7 @@ final proOffersProvider = FutureProvider<List<StoreOffer>>((ref) async {
   return offers;
 });
 
-/// Rewarded unlocks: one locked room/checklist for 24 hours per ad.
+/// Rewarded unlocks: the full library for 24 hours per ad.
 /// Stored on device as zoneId -> expiry epoch millis.
 final rewardedUnlocksProvider =
     NotifierProvider<RewardedUnlocksNotifier, Map<String, int>>(
