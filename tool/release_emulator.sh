@@ -149,29 +149,31 @@ fi
 shot 05-paywall; save_dump 05-paywall
 assert_no_eastern paywall; assert_no_phone paywall
 if grep -qE '[0-9]+[.,][0-9]{2}' /tmp/ui.xml; then echo "paywall shows a real store price"; else echo "PAYWALL PRICE NOT VISIBLE (store unavailable on emulator?)"; fi
-# Parent gate: tapping a plan/buy must ask the sum first.
-if tap_exact '^متابعة$|^Continue$|أسبوعي|Weekly|شهري|Monthly|سنوي|Yearly' 4; then
-  if wait_node 'للكبار فقط|For grown-ups' 20; then
-    echo "parent gate shown before purchase"
-    shot 06-parent-gate-purchase; save_dump 06-parent-gate
-    tap_exact '^إلغاء$|^Cancel$' 3 || back 2
-  else
-    echo "PARENT GATE MISSING BEFORE PURCHASE"; fail=1; back 2
+# Parent gate before purchase: only testable when store offers loaded
+# (emulator has no Play billing, so offers may be empty there; the gate is
+# then proven on the WhatsApp link in settings below).
+if has_node 'أسبوعي|Weekly|شهري|Monthly'; then
+  if tap_exact '^متابعة$|^Continue$' 4; then
+    if wait_node 'للكبار فقط|For grown-ups' 20; then
+      echo "parent gate shown before purchase"
+      shot 06-parent-gate-purchase; save_dump 06-parent-gate
+      tap_exact '^إلغاء$|^Cancel$' 3 || true
+    else
+      echo "PARENT GATE MISSING BEFORE PURCHASE"; fail=1
+    fi
   fi
 else
-  echo "no plan row tapped; parent gate purchase check skipped"
+  echo "no store offers on emulator (billing unavailable); purchase gate not testable here"
 fi
-# Close paywall -> discount offer with real discount products.
-if has_node 'تابع بالخطة المجانية|Continue with the free plan'; then
-  tap_exact '^تابع بالخطة المجانية$|^Continue with the free plan$' 4 || fail=1
-  if wait_node 'شيء أخير|One more thing' 20; then
-    echo "discount offer shown after closing paywall"
-    shot 07-discount-offer; save_dump 07-discount
-    assert_no_eastern discount; assert_no_phone discount
-    tap_exact '^تابع بالخطة المجانية$|^Continue with the free plan$' 3 || fail=1
-  else
-    echo "DISCOUNT OFFER MISSING AFTER PAYWALL CLOSE"; fail=1
-  fi
+# Close paywall -> discount offer page.
+tap_exact '^تابع بالخطة المجانية$|^Continue with the free plan$' 4 || fail=1
+if wait_node 'شيء أخير|One more thing' 20; then
+  echo "discount offer shown after closing paywall"
+  shot 07-discount-offer; save_dump 07-discount
+  assert_no_eastern discount; assert_no_phone discount
+  tap_exact '^تابع بالخطة المجانية$|^Continue with the free plan$' 3 || fail=1
+else
+  echo "DISCOUNT OFFER MISSING AFTER PAYWALL CLOSE"; fail=1
 fi
 sleep 2; shot 08-back-in-app
 # First-then tab (free board) and cards tab (free cards + native ad).
@@ -190,12 +192,12 @@ if has_node 'اختر جدولاً|Choose a routine'; then
   back 3
 fi
 sleep 2; shot 13-today-board; save_dump 13-today-board; assert_no_eastern today-board
-adb shell input swipe 540 1900 540 600 300; sleep 2
-wait_log 'AdsInit: native loaded' 60 || echo "native not loaded yet (no-fill?)"
+for i in 1 2 3 4; do adb shell input swipe 540 1900 540 600 300; sleep 1; done
+wait_log 'AdsInit: native loaded' 90 || echo "native not loaded yet (no-fill?)"
 shot 14-today-native-ad; save_dump 14-native
 if has_node '^إعلان$|^Ad$'; then echo "native ad label visible"; else echo "native label not in dump (ad may be below fold)"; fi
 # Settings via app-bar gear (content-desc الإعدادات/Settings).
-tap_exact '^الإعدادات$|^Settings$' 4 || fail=1
+tap_exact 'الإعدادات|Settings' 4 || fail=1
 wait_node 'المظهر|Appearance|اللغة|Language' 30 || { echo "SETTINGS NOT REACHED"; fail=1; }
 shot 15-settings; save_dump 15-settings
 assert_no_eastern settings; assert_no_phone settings

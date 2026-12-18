@@ -81,6 +81,7 @@ jobs:
             adb exec-out screencap -p > build/ads-shots/00_before.png
             timeout 150 sh -c 'while ! adb logcat -d | grep -q "AdsInit: ready"; do sleep 3; done' || { echo "::error::the ads SDK never reached ready with the committed ids"; adb logcat -d | grep -i AdsInit | tail -20; exit 1; }
             echo "the ads SDK reported ready"
+            sleep 10
             adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
             adb exec-out cat /sdcard/ui.xml > /tmp/ui.xml 2>/dev/null || true
             python3 -c "import xml.etree.ElementTree as ET; print('UI_TEXTS', [(n.get('text'),n.get('bounds')) for n in ET.parse('/tmp/ui.xml').getroot().iter('node') if (n.get('text') or '').strip()])" || true

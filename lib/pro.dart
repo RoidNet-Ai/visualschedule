@@ -435,7 +435,7 @@ class _ProPageState extends ConsumerState<_ProPage> {
           ),
         if (widget.offers.isEmpty) ...[
           const SizedBox(height: 12),
-          Text(l.proError, style: Theme.of(context).textTheme.bodyLarge),
+          Text(l.purchaseUnavailable, style: Theme.of(context).textTheme.bodyLarge),
         ],
         const SizedBox(height: 12),
         RadioGroup<String>(
