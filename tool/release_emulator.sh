@@ -266,9 +266,13 @@ for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
   else break; fi
 done
 sleep 5; shot 19-interstitial-after-routine
-if adb logcat -d 2>/dev/null | grep -q 'AdsInit: interstitial shown'; then echo "interstitial shown: yes"; back 3; else echo "interstitial not shown (no-fill/cap)"; fi
+if adb logcat -d 2>/dev/null | grep -q 'AdsInit: interstitial shown'; then
+  echo "interstitial shown: yes"
+  tap_maybe 'إغلاق|^Close$' 3
+  adb shell input tap 115 190; sleep 3
+  wait_log 'AdsInit: interstitial closed' 30 || back 3
+else echo "interstitial not shown (no-fill/cap)"; fi
 ensure_app
-back 3; ensure_app
 # Rewarded entry: parent gate sum, confirm, ad shows.
 tap_exact '^الجداول(\n|$)|^Routines(\n|$)' 4 || true
 for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
@@ -290,7 +294,11 @@ print(int(m.group(1))+int(m.group(2)) if m else '')")
   tap_exact '^شاهد$|^Watch$' 6 || true
   sleep 8; shot 20-rewarded-shown
   if adb logcat -d 2>/dev/null | grep -q 'AdsInit: rewarded shown'; then echo "rewarded shown: yes"; else echo "rewarded not shown (no-fill?)"; fi
-  back 3; ensure_app
+  sleep 10
+  tap_maybe 'إغلاق|^Close$' 3
+  adb shell input tap 115 190; sleep 3
+  wait_log 'AdsInit: rewarded closed' 30 || back 3
+  ensure_app
 else
   echo "rewarded entry not tappable (already unlocked?)"
 fi
