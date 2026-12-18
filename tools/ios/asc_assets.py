@@ -149,7 +149,7 @@ def apply_metadata(app,ver):
         decl=d.get('data') or {}
         if decl.get('id'):
             present=set((decl.get('attributes') or {}).keys())
-            enum_fields=['alcoholTobaccoOrDrugUseOrReferences','contests','gamblingSimulated','gunsOrOtherWeapons','medicalOrTreatmentInformation','profanityOrCrudeHumor','sexualContentGraphicAndNudity','sexualContentOrNudity','horrorOrFearThemes','matureOrSuggestiveThemes','violenceCartoonOrFantasy','violenceRealisticProlongedGraphicOrSadistic','violenceRealistic','userGeneratedContent']
+            enum_fields=['alcoholTobaccoOrDrugUseOrReferences','contests','gamblingSimulated','gunsOrOtherWeapons','medicalOrTreatmentInformation','profanityOrCrudeHumor','sexualContentGraphicAndNudity','sexualContentOrNudity','horrorOrFearThemes','matureOrSuggestiveThemes','violenceCartoonOrFantasy','violenceRealisticProlongedGraphicOrSadistic','violenceRealistic']
             bool_fields=['gambling','unrestrictedWebAccess','advertising','datingAndRelationships','messagingAndChat','parentalControls','healthOrWellnessTopics','lootBox','ageAssurance','sharedLocation','socialMedia','socialMediaAgeRestricted','userGeneratedContent']
             attrs={k:'NONE' for k in enum_fields if k in present}
             attrs.update({k:False for k in bool_fields if k in present})
