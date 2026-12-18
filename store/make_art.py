@@ -23,6 +23,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from sheet import render  # noqa: E402
 from sheet_config import CONFIG  # noqa: E402
+import make_tablet_art  # noqa: E402
 
 if __name__ == '__main__':
     render.run(ROOT, CONFIG)
+    # The kit draws every size from one capture per frame, which leaves the
+    # iPad set showing a phone screen in a tablet canvas. This redraws it from
+    # the app's own tablet renders.
+    make_tablet_art.run(ROOT, CONFIG)
