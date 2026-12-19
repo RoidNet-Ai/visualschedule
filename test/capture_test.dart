@@ -68,8 +68,26 @@ void main() {
         lastDay: 0,
       );
 
+      // The same board with the whole routine ticked, for the frame that shows
+      // the payoff rather than the start.
+      final seedDone = BoardState(
+        childName: 'Adam',
+        onboarded: true,
+        routineId: library.routines.first.id,
+        done: {
+          // Today, not day zero: done is keyed by day number.
+          dayNumber(DateTime.now()):
+              {for (final step in library.routines.first.steps) step},
+        },
+        favourites: {library.cards.first.id},
+        boards: library.firstThen.take(6).toList(),
+        streak: 5,
+        lastDay: dayNumber(DateTime.now()),
+      );
+
       final shots = <(String, Widget)>[
         ('today', const Shell(tab: 0)),
+        ('alldone', const Shell(tab: 0)),
         ('routines', const Shell(tab: 1)),
         ('firstthen', const Shell(tab: 2)),
         ('cards', const Shell(tab: 3)),
@@ -104,8 +122,13 @@ void main() {
       for (final (name, screen) in shots) {
         await tester.pumpWidget(
           ProviderScope(
+            // A fresh container per shot. Without the key the scope is reused
+            // from the previous screen, the new overrides never take effect,
+            // and a shot silently renders the previous shot's seeded board.
+            key: ValueKey('scope_${name}_$locale'),
             overrides: [
-              boardProvider.overrideWith(() => _Seeded(seed)),
+              boardProvider.overrideWith(
+                  () => _Seeded(name == 'alldone' ? seedDone : seed)),
               languageProvider.overrideWith(() => _FixedLanguage(locale)),
               libraryProvider.overrideWith((ref) async => library),
               // The pro frame is the one that sells the app, so it must show the
