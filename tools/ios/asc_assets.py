@@ -92,8 +92,9 @@ def apply_iphone(app,ver):
         sset,shots=ensure_set(loc['id'],dt)
         if sset is None: ok=False; continue
         cur=len(shots)
-        print('IPHONE existing',locale,cur)
-        for path in files[cur:10]:
+        print('IPHONE existing',locale,cur,'replacing set with approved art')
+        for sh in shots: call('DELETE',f"/v1/appScreenshots/{sh['id']}")
+        for path in files[:10]:
             ok=upload_shot(sset['id'],os.path.basename(path),open(path,'rb').read()) and ok
     inspect(app,ver)
     return 0 if ok else 1
@@ -107,12 +108,12 @@ def apply_ipad(app,ver):
     for locale,loc in sorted(locs(ver).items()):
         ss=sets(loc['id']); cur=len(ss.get('APP_IPAD_PRO_3GEN_129',(None,[]))[1])
         print('IPAD',locale,'existing=',cur,'src=',len(src.get(locale,[])))
-        if cur>=10: continue
         files=src.get(locale,[])
         if len(files)<10: print('BLOCKER no ipad source for',locale); ok=False; continue
         sset,shots=ensure_set(loc['id'],'APP_IPAD_PRO_3GEN_129')
         if sset is None: ok=False; continue
-        for f in files[cur:10]:
+        for sh in ss.get('APP_IPAD_PRO_3GEN_129',(None,[]))[1]: call('DELETE',f"/v1/appScreenshots/{sh['id']}")
+        for f in files[:10]:
             print(' IPAD_UPLOAD',locale,f)
             ok=upload_shot(sset['id'],os.path.basename(f),open(f,'rb').read()) and ok
     inspect(app,ver)
