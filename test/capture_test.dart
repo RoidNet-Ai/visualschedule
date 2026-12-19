@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:visualschedule/l10n/app_localizations.dart';
 import 'package:visualschedule/ads/ad_config.dart';
@@ -24,6 +26,9 @@ void main() {
     // whether an AdMob id happens to exist: the store frames must be the same
     // picture whether or not the app has a record.
     AdConfig.forceAdsOff = true;
+    // Stepping through a routine writes today's board to preferences; in the
+    // test there is no platform behind them, so the store is in memory.
+    SharedPreferencesAsyncPlatform.instance = InMemorySharedPreferencesAsync.empty();
     await _loadFont('NotoLatin', ['NotoSans-Regular.ttf', 'NotoSans-Bold.ttf']);
     await _loadFont('Almarai', [
       'Almarai-Regular.ttf',
@@ -33,10 +38,20 @@ void main() {
     await _loadFont('MaterialIcons', ['MaterialIcons-Regular.otf']);
   });
 
+  // Two devices, because the two stores ask for both and a tablet is not a
+  // big phone: the same widget tree is rendered at a tablet size, where the
+  // page widens and the grids take more columns, and those renders are the
+  // tablet store set. The phone set keeps its own golden folder.
+  const devices = [
+    (label: 'phone', size: Size(1320, 3000), ratio: 3.0, dir: 'goldens'),
+    (label: 'tablet', size: Size(2064, 2752), ratio: 2.0, dir: 'goldens-ipad'),
+  ];
+  for (final device in devices) {
   for (final locale in ['en', 'ar']) {
-    testWidgets('captures the app screens in $locale', (tester) async {
-      tester.view.physicalSize = const Size(1320, 3000);
-      tester.view.devicePixelRatio = 3.0;
+    testWidgets('captures the app screens in $locale on the ${device.label}',
+        (tester) async {
+      tester.view.physicalSize = device.size;
+      tester.view.devicePixelRatio = device.ratio;
       addTearDown(tester.view.reset);
 
       final library = await Library.load(_FileBundle());
@@ -60,8 +75,27 @@ void main() {
         ('cards', const Shell(tab: 3)),
         ('settings', const Shell(tab: 4)),
         ('detail', RoutinePage(id: library.routines.first.id)),
-        ('play', RoutinePlayer(id: library.routines.first.id)),
+        // Frame 5 sells bedtime, so the player it shows is a bedtime routine
+        // that opens on a bedtime step (turning the light off), not whatever
+        // routine happens to come first in the library.
+        // Frame 5 sells bedtime, so the player it shows is the bedtime routine,
+        // and it must be a free one: a locked routine renders the unlock
+        // screen, and a frame may not show a paywall it is not selling. The
+        // bedtime routine is second in the library, inside the free 30.
+        ('play', RoutinePlayer(id: 'bedtime')),
         ('play2', RoutinePlayer(id: 'r25')),
+        // A third player screen: the frames may not show Settings or the terms
+        // page (the developer name lives there), so the privacy frame shows a
+        // real routine instead.
+        ('play3', RoutinePlayer(id: 'r29')),
+        // A card search with results: a real screen state that carries no
+        // price, so a frame can show the library without baking in a number
+        // that is only right in one store and stale the next time a plan
+        // changes.
+        ('search', const Shell(tab: 3)),
+        // The same screen with no query, so the filtered list can be compared
+        // against the browse list instead of being taken on trust.
+        ('searchclear', const Shell(tab: 3)),
         ('welcome', const Onboarding()),
         ('terms', const PolicyPage(terms: true)),
         ('pro', const _ProShot()),
@@ -113,6 +147,31 @@ void main() {
         );
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 50));
+        // One frame may show the rewarded-unlock card; the rest scroll past
+        // it so the content leads rather than the offer. The scroll is
+        // measured from the card itself, not a pixel count, because the two
+        // languages wrap differently and a fixed drag left half a card
+        // showing under the header in one language and a whole one in the
+        // other.
+        if (name == 'firstthen' || name == 'cards' || name == 'routines') {
+          await _scrollPastPromo(tester);
+        }
+
+        if (name == 'search') {
+          await tester.enterText(
+              find.byType(TextField).first, locale == 'en' ? 'teeth' : 'أسنان');
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 300));
+        }
+        // The bedtime routine opens on tidying the toys, which does not read
+        // as bedtime in a picture; step three is pyjamas.
+        if (name == 'play') {
+          for (var i = 0; i < 2; i++) {
+            await tester.tap(find.byType(FilledButton).last);
+            await tester.pump();
+            await tester.pump(const Duration(milliseconds: 200));
+          }
+        }
         if (name == 'pro') {
           await tester.tap(find.text('Pro'));
           await tester.pump();
@@ -120,7 +179,7 @@ void main() {
         }
         await expectLater(
           find.byType(MaterialApp),
-          matchesGoldenFile('goldens/${name}_$locale.png'),
+          matchesGoldenFile('${device.dir}/${name}_$locale.png'),
         );
       }
 
@@ -130,6 +189,22 @@ void main() {
       await tester.pump(const Duration(seconds: 30));
     });
   }
+  }
+}
+
+/// Scrolls the list until the rewarded-unlock card is just above the viewport,
+/// so the frame opens on a whole element whatever the language does to the
+/// layout. Measured from the card, not guessed: a fixed drag left half a card
+/// showing under the header in one language and a whole one in the other.
+Future<void> _scrollPastPromo(WidgetTester tester) async {
+  final promo = find.byType(RewardedEntry);
+  if (promo.evaluate().isEmpty) return;
+  final list = find.byType(Scrollable).first;
+  final gap = tester.getBottomLeft(promo).dy - tester.getTopLeft(list).dy;
+  if (gap <= 0) return;
+  await tester.drag(list, Offset(0, -(gap + 8)));
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 300));
 }
 
 class _ProShot extends ConsumerWidget {

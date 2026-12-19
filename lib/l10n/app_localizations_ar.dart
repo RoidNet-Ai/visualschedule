@@ -76,8 +76,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aboutApp => 'عن التطبيق';
+
+  @override
   String get website => 'موقعنا';
+
+  @override
   String get adPrivacyOptions => 'خيارات خصوصية الإعلانات';
+
+  @override
   String get ourApps => 'تطبيقاتنا الأخرى';
 
   @override
@@ -497,5 +503,20 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String freeOfTotal(String free, String total) {
     return '$free من $total مجانًا';
+  }
+
+  @override
+  String matchesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مطابقة',
+      many: '$count مطابقة',
+      few: '$count مطابقات',
+      two: 'مطابقتان',
+      one: 'مطابقة واحدة',
+      zero: 'لا مطابقة',
+    );
+    return '$_temp0';
   }
 }
