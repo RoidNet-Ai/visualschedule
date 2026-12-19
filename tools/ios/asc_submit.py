@@ -132,14 +132,29 @@ st, d = call('PATCH', f'/v1/apps/{app}', {'data': {
                    'DOES_NOT_USE_THIRD_PARTY_CONTENT'}}})
 print('CONTENT_RIGHTS', st)
 
-# Export compliance: standard HTTPS only, no non-exempt encryption.
+# Export compliance: standard HTTPS only, no non-exempt encryption. This is a
+# one-time declaration on the build, so writing it twice answers 409
+# ENTITY_ERROR.ATTRIBUTE.INVALID ("You cannot update when the value is already
+# set"). That 409 used to sit in every submit log looking like a failure while
+# the value it wanted was already there, so read the build first and write only
+# when the declaration is not set.
 st, bd = call('GET', f"/v1/appStoreVersions/{ver['id']}/build")
 build_id = (bd.get('data') or {}).get('id')
 if build_id:
-    st, d = call('PATCH', f'/v1/builds/{build_id}', {'data': {
-        'type': 'builds', 'id': build_id,
-        'attributes': {'usesNonExemptEncryption': False}}})
-    print('USES_NON_EXEMPT_ENCRYPTION False', st)
+    st, cur = call('GET', f'/v1/builds/{build_id}')
+    declared = ((cur.get('data') or {}).get('attributes') or {}).get(
+        'usesNonExemptEncryption')
+    if declared is False:
+        print('USES_NON_EXEMPT_ENCRYPTION False already declared, no write')
+    else:
+        st, d = call('PATCH', f'/v1/builds/{build_id}', {'data': {
+            'type': 'builds', 'id': build_id,
+            'attributes': {'usesNonExemptEncryption': False}}})
+        # A build whose value another run set between the read and the write
+        # answers the same 409; that is the state we wanted either way.
+        raced = 'already set' in json.dumps(d)
+        print('USES_NON_EXEMPT_ENCRYPTION False', st,
+              'SKIPPED, already set' if raced else '')
 # Free app: ensure an app price schedule exists (Apple blocker otherwise).
 st, d = call('GET', f'/v1/apps/{app}/appPriceSchedule',
              **{'include': 'manualPrices,automaticPrices,baseTerritory'})
