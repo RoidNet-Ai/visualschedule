@@ -49,7 +49,7 @@ class AdConfig {
   /// Personalised on Android like the other apps; non-personalised on
   /// iOS, where no tracking permission is asked for, so the app needs no
   /// ATT prompt and no tracking declaration. AdsInit sets the live value.
-  static bool nonPersonalized = false;
+  static bool nonPersonalized = true;
 
   /// Capture builds only: the store set is photographed on a device, and a
   /// live ad is not part of the app a buyer is looking at. The screenshot job
