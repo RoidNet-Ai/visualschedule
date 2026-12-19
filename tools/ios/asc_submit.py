@@ -132,6 +132,14 @@ st, d = call('PATCH', f'/v1/apps/{app}', {'data': {
                    'DOES_NOT_USE_THIRD_PARTY_CONTENT'}}})
 print('CONTENT_RIGHTS', st)
 
+# Export compliance: standard HTTPS only, no non-exempt encryption.
+st, bd = call('GET', f"/v1/appStoreVersions/{ver['id']}/build")
+build_id = (bd.get('data') or {}).get('id')
+if build_id:
+    st, d = call('PATCH', f'/v1/builds/{build_id}', {'data': {
+        'type': 'builds', 'id': build_id,
+        'attributes': {'usesNonExemptEncryption': False}}})
+    print('USES_NON_EXEMPT_ENCRYPTION False', st)
 # Free app: ensure an app price schedule exists (Apple blocker otherwise).
 st, d = call('GET', f'/v1/apps/{app}/appPriceSchedule',
              **{'include': 'manualPrices,automaticPrices,baseTerritory'})
