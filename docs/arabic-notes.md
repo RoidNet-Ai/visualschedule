@@ -38,8 +38,8 @@ without a test failing. Read the card you are changing, not just the key.
 
 ## How much was looked at
 
-738 pairs were extracted and compared against their English, out of
-1,145 Arabic strings in this repo - about 64%. Everything outside the
-pair set was not read at all. Inside it, the strings in the sections above are
-the ones that failed a check; the rest passed a comparison against their
-English, which is not the same as a full review by a reader.
+738 pairs were extracted into the review set, out of 1145 Arabic strings
+in this repo - about 64%. The 84 routine titles were read against their
+English. The 652 card strings were scanned mechanically for garbled words and
+for Latin letters inside Arabic, not read one by one, so a card that is spelled
+correctly and says the wrong thing would survive this pass.
