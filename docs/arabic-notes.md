@@ -35,3 +35,11 @@ as a clean bill.
 
 `cards.json` is data the app ships, so a wrong word here reaches children
 without a test failing. Read the card you are changing, not just the key.
+
+## How much was looked at
+
+738 pairs were extracted and compared against their English, out of
+1,145 Arabic strings in this repo - about 64%. Everything outside the
+pair set was not read at all. Inside it, the strings in the sections above are
+the ones that failed a check; the rest passed a comparison against their
+English, which is not the same as a full review by a reader.
