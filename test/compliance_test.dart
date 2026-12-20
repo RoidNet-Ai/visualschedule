@@ -92,16 +92,72 @@ void main() {
       }
     }
 
-    final plist = File('ios/Runner/Info.plist');
-    if (plist.existsSync() && plist.readAsStringSync().contains('NSUserTrackingUsageDescription')) {
-      offenders.add('ios/Runner/Info.plist: NSUserTrackingUsageDescription');
+    for (final path in [
+      'ios/Runner/Info.plist',
+      'ios/Runner/en.lproj/InfoPlist.strings',
+      'ios/Runner/ar.lproj/InfoPlist.strings',
+    ]) {
+      final f = File(path);
+      if (f.existsSync() &&
+          f.readAsStringSync().contains('NSUserTrackingUsageDescription')) {
+        offenders.add('$path: NSUserTrackingUsageDescription');
+      }
+    }
+    final runner = Directory('ios/Runner');
+    if (runner.existsSync()) {
+      for (final f in runner.listSync(recursive: true).whereType<File>()) {
+        if (!f.path.endsWith('.swift') && !f.path.endsWith('.m')) continue;
+        final t = f.readAsStringSync();
+        if (t.contains('ATTrackingManager') ||
+            t.contains('requestTrackingAuthorization') ||
+            t.contains('AppTrackingTransparency')) {
+          offenders.add('${f.path}: native App Tracking Transparency');
+        }
+      }
     }
 
     final manifest = File('ios/Runner/PrivacyInfo.xcprivacy');
-    if (manifest.existsSync()) {
+    if (!manifest.existsSync()) {
+      offenders.add('PrivacyInfo.xcprivacy: missing');
+    } else {
       final m = manifest.readAsStringSync();
-      if (RegExp(r'<key>NSPrivacyTracking</key>\s*<true\s*/>').hasMatch(m)) {
-        offenders.add('PrivacyInfo.xcprivacy: NSPrivacyTracking true');
+      if (!RegExp(r'<key>NSPrivacyTracking</key>\s*<false\s*/>').hasMatch(m)) {
+        offenders.add('PrivacyInfo.xcprivacy: NSPrivacyTracking must be false');
+      }
+      // Mobile Ads + RevenueCat collect these 9 types (fleet rule
+      // 2026-12-19): all Not Linked, Tracking No. A shorter manifest
+      // (the old 3-type one) blocks the App Privacy answers matching it.
+      const expectedTypes = {
+        'NSPrivacyCollectedDataTypeDeviceID',
+        'NSPrivacyCollectedDataTypeAdvertisingData',
+        'NSPrivacyCollectedDataTypeProductInteraction',
+        'NSPrivacyCollectedDataTypeCoarseLocation',
+        'NSPrivacyCollectedDataTypePerformanceData',
+        'NSPrivacyCollectedDataTypeCrashData',
+        'NSPrivacyCollectedDataTypeOtherDiagnosticData',
+        'NSPrivacyCollectedDataTypeUserID',
+        'NSPrivacyCollectedDataTypePurchaseHistory',
+      };
+      final declared = RegExp(
+        r'<key>NSPrivacyCollectedDataType</key>\s*<string>([^<]+)</string>',
+      ).allMatches(m).map((x) => x.group(1)!).toSet();
+      if (declared.length != expectedTypes.length ||
+          !declared.containsAll(expectedTypes)) {
+        offenders.add(
+          'PrivacyInfo.xcprivacy: collected types $declared, want the 9 SDK types',
+        );
+      }
+      final linkedFalse = RegExp(
+        r'<key>NSPrivacyCollectedDataTypeLinked</key>\s*<false\s*/>',
+      ).allMatches(m).length;
+      final trackingFalse = RegExp(
+        r'<key>NSPrivacyCollectedDataTypeTracking</key>\s*<false\s*/>',
+      ).allMatches(m).length;
+      if (linkedFalse != expectedTypes.length ||
+          trackingFalse != expectedTypes.length) {
+        offenders.add(
+          'PrivacyInfo.xcprivacy: every type must be Linked=false and Tracking=false',
+        );
       }
       if (m.contains('NSPrivacyAccessedAPICategoryFileTimestamp')) {
         offenders.add('PrivacyInfo.xcprivacy: FileTimestamp declared, no app reads timestamps');
