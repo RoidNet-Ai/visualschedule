@@ -21,7 +21,7 @@ on:
       build_number:
         description: 'CFBundleVersion (build number)'
         required: false
-        default: '4'
+        default: '7'
 
 permissions:
   contents: read
@@ -256,6 +256,28 @@ jobs:
           test -n "$EXPECTED_GAD" || { echo "::error::ADMOB_APP_ID empty in AdMob.xcconfig"; exit 1; }
           test "$(/usr/libexec/PlistBuddy -c 'Print :GADApplicationIdentifier' "$APP/Info.plist")" = "$EXPECTED_GAD"
           codesign -dv "$APP" 2>&1 | grep -E 'Authority|TeamIdentifier|Identifier' || true
+          python3 - "$APP" <<'PY'
+          import os, plistlib, sys
+          app = sys.argv[1]
+          with open(os.path.join(app, 'Info.plist'), 'rb') as fh:
+              info = plistlib.load(fh)
+          assert 'NSUserTrackingUsageDescription' not in info, 'tracking usage key in IPA Info.plist'
+          for loc in ('en.lproj', 'ar.lproj'):
+              p = os.path.join(app, loc, 'InfoPlist.strings')
+              if os.path.exists(p):
+                  raw = open(p, 'rb').read()
+                  assert b'NSUserTrackingUsageDescription' not in raw, 'tracking usage key in ' + p
+          with open(os.path.join(app, 'PrivacyInfo.xcprivacy'), 'rb') as fh:
+              priv = plistlib.load(fh)
+          assert priv.get('NSPrivacyTracking') is False, priv.get('NSPrivacyTracking')
+          types = priv.get('NSPrivacyCollectedDataTypes') or []
+          names = sorted(x['NSPrivacyCollectedDataType'] for x in types)
+          assert len(types) == 9, names
+          assert all(x.get('NSPrivacyCollectedDataTypeLinked') is False for x in types), names
+          assert all(x.get('NSPrivacyCollectedDataTypeTracking') is False for x in types), names
+          print('IPA privacy proof: no NSUserTrackingUsageDescription, NSPrivacyTracking=false, 9 types Not Linked Tracking No')
+          print('IPA privacy types:', ', '.join(names))
+          PY
           COUNT=$(strings "$APP/Frameworks/App.framework/App" | grep -c 'appl_' || true)
           echo "appl_ occurrences in App binary: $COUNT"
           test "$COUNT" -ge 1 || { echo "::error::RevenueCat iOS key not in binary"; exit 1; }
