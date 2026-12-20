@@ -46,9 +46,9 @@ class AdConfig {
   static const String iosAppOpenUnitId =
       'ca-app-pub-1953373847953177/9056602947';
 
-  /// Personalised on Android like the other apps; non-personalised on
-  /// iOS, where no tracking permission is asked for, so the app needs no
-  /// ATT prompt and no tracking declaration. AdsInit sets the live value.
+  /// Non-personalised on every platform; no tracking permission is
+  /// asked for, so the app needs no ATT prompt and declares no tracking.
+  /// Every AdRequest also hardcodes nonPersonalizedAds: true.
   static bool nonPersonalized = true;
 
   /// Capture builds only: the store set is photographed on a device, and a
