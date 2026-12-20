@@ -61,9 +61,9 @@ class AdsInit {
       _finish(AdsState.unconfigured);
       return state;
     }
-    // Adult audience (18+), same as the working apps: personalised on
-    // Android, non-personalised on iOS where no tracking prompt is shown.
-    AdConfig.nonPersonalized = AdConfig.isIos;
+    // Adult audience (18+). Ads are non-personalised on every platform
+    // and no tracking prompt is shown (fleet rule, 2026-12-19).
+    AdConfig.nonPersonalized = true;
     final check =
         canRequestAds ?? () => ConsentInformation.instance.canRequestAds();
     var allowed = false;

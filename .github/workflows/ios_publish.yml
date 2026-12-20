@@ -28,13 +28,13 @@ on:
         required: false
         default: false
       short_version:
-        description: 'App Store version the build attaches to (pubspec is 1.0.0+4, ASC version is 1.0)'
+        description: 'App Store version the build attaches to (pubspec is 1.0.0+7, ASC version is 1.0)'
         required: false
         default: '1.0'
       build_number:
         description: 'Build number inside the .ipa'
         required: false
-        default: '4'
+        default: '7'
 
 permissions:
   contents: read
