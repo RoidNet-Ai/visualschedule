@@ -5,3 +5,5 @@ build/
 *.iml
 .idea/
 store/__pycache__/
+
+test/failures/
