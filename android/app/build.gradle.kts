@@ -15,23 +15,19 @@ val admobAppId: String =
     (project.findProperty("ADMOB_APP_ID_ANDROID") as String?)
         ?.trim()
         ?.takeIf { it.startsWith("ca-app-pub-") && !it.startsWith("ca-app-pub-3940256099942544") }
-        ?: "ca-app-pub-3940256099942544~3347511713"
+        ?: ""
 
 if (admobAppId.isEmpty()) {
     val admobMessage = listOf(
         "==============================================================",
         "ADMOB: this build has NO AdMob application id.",
-        "  Nothing supplied ADMOB_APP_ID_ANDROID (environment or -P).",
-        "  The SDK will not initialise, the app shows no ads, and no",
-        "  error appears at runtime: it earns nothing and looks fine.",
+        "  Nothing supplied ADMOB_APP_ID_ANDROID (-P or the environment).",
+        "  A build that goes out without it either crashes on the first",
+        "  ad or shows Google's test ads, so this build stops here.",
         "  Set ADMOB_APP_ID_ANDROID to this app's app id from AdMob.",
-        "  Pass -PrequireAdmobAppId=true to make this a build failure.",
         "==============================================================",
     ).joinToString("\n")
-    if ((project.findProperty("requireAdmobAppId") as String?) == "true") {
-        throw GradleException(admobMessage)
-    }
-    logger.warn(admobMessage)
+    throw GradleException(admobMessage)
 } else {
     logger.lifecycle("ADMOB: application id $admobAppId")
 }
