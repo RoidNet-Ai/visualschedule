@@ -1,4 +1,3 @@
-import 'core/clock.dart';
 import 'dart:async';
 
 import 'package:flutter/services.dart';
@@ -16,6 +15,7 @@ import 'ads/banner_ad_bar.dart';
 import 'ads/fullscreen_ads.dart';
 import 'ads/native_ad_card.dart';
 import 'app_config.dart';
+import 'core/clock.dart';
 import 'art.dart';
 import 'l10n/app_localizations.dart';
 import 'pro.dart';
