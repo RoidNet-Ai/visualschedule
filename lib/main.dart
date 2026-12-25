@@ -1,3 +1,4 @@
+import 'core/clock.dart';
 import 'dart:async';
 
 import 'package:flutter/services.dart';
@@ -100,7 +101,7 @@ class BoardNotifier extends Notifier<BoardState> {
 
   void removeBoard(String id) => _save(state.withoutBoard(id));
 
-  void resetDay() => _save(state.resetDay(DateTime.now()));
+  void resetDay() => _save(state.resetDay(AppClock.now()));
 }
 
 Future<bool> watchRewardedForPro(BuildContext context, WidgetRef ref) async {
@@ -703,7 +704,7 @@ class TodayTab extends ConsumerWidget {
     final theme = Theme.of(context);
     final locale = Localizations.localeOf(context).languageCode;
     final board = ref.watch(boardProvider);
-    final now = DateTime.now();
+    final now = AppClock.now();
     final routine = library.routine(board.routineId);
     final steps = library.stepsOf(routine);
     final done = board.doneCount(now, steps);
