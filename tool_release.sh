@@ -8,7 +8,7 @@ pkg=com.roidnet.visualschedule
 out=build/release-emulator
 mkdir -p "$out"
 fail=0
-shot() { adb exec-out screencap -p > "$out/$1.png" || true; echo "captured $1"; }
+shot() { local f="$out/$1.png"; for i in 1 2; do adb exec-out screencap -p > "$f" 2>/dev/null; [ -s "$f" ] && break; sleep 2; done; [ -s "$f" ] || { echo "::error::screencap wrote nothing for $1 after two attempts; this lane's evidence would be missing that frame"; exit 1; }; echo "captured $1"; }
 back() { adb shell input keyevent 4 || true; sleep "${1:-2}"; }
 dump_ui() {
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true

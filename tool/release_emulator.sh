@@ -14,7 +14,7 @@ pkg=com.roidnet.visualschedule
 out=build/release-emulator
 mkdir -p "$out"
 fail=0
-shot() { timeout 20 adb exec-out screencap -p > "$out/$1.png" || true; echo "captured $1 $(date +%T)"; }
+shot() { local f="$out/$1.png"; for i in 1 2; do timeout 20 adb exec-out screencap -p > "$f" 2>/dev/null; [ -s "$f" ] && break; sleep 2; done; [ -s "$f" ] || { echo "::error::screencap wrote nothing for $1 after two attempts; this lane's evidence would be missing that frame"; exit 1; }; echo "captured $1"; }
 back() { adb shell input keyevent 4 || true; sleep "${1:-2}"; }
 ensure_app() {
   if ! adb shell dumpsys window 2>/dev/null | grep -q "mCurrentFocus.*$pkg"; then
